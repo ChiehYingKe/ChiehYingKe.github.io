@@ -240,7 +240,7 @@ TOPIC_KW = {
     'retrieval': r'Retriev|Barrier-Jet|反演',
     'da': r'Assimilat|同化|Forecast Errors|預報誤差',
     'ensemble': r'Ensemble Simulation|Ensemble Sensitivity|Clustering|k-Means|Cluster Analysis|Unsupervised|Multi-Microphysics Ensemble|系集模擬',
-    'arctic': r'Arctic|Polar|Vertical Atmospheric Coupl|極地',
+    'arctic': r'Arctic|Polar Region|Vertical Atmospheric Coupl|極地',  # 注意：不可只寫 Polar（會誤判 Polarimetric）
 }
 
 

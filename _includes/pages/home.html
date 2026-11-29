@@ -1,5 +1,6 @@
 {% include lang-setup.html %}
-{% assign n_journal = site.data.publications | where: "type", "journal" | size %}
+{% assign n_journal = 0 %}{% assign n_review = 0 %}
+{% for p in site.data.publications %}{% if p.type == "journal" %}{% if p.venue_en contains "under review" %}{% assign n_review = n_review | plus: 1 %}{% else %}{% assign n_journal = n_journal | plus: 1 %}{% endif %}{% endif %}{% endfor %}
 {% assign n_conf = 0 %}{% for y in site.data.conferences %}{% assign n_conf = n_conf | plus: y.items.size %}{% endfor %}
 {% assign n_camp = site.data.campaigns | size %}
 
@@ -41,7 +42,7 @@
 
 <section class="stats">
   <div class="container stats-inner">
-    <div class="stat c-amber"><b>{{ n_journal }}</b><span>{{ L.stat_journal }}</span></div>
+    <div class="stat c-amber"><b>{{ n_journal }}</b><span>{{ L.stat_journal }}</span>{% if n_review > 0 %}<small>{% if lang == 'en' %}+{{ n_review }} under review{% else %}另 {{ n_review }} 篇審查中{% endif %}</small>{% endif %}</div>
     <div class="stat c-coral"><b>{{ n_conf }}</b><span>{{ L.stat_conf }}</span></div>
     <div class="stat c-green"><b>{{ n_camp }}</b><span>{{ L.stat_camp }}</span></div>
     <div class="stat c-teal"><b>10+</b><span>{{ L.stat_years }}</span></div>
