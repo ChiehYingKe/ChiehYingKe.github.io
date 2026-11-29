@@ -232,25 +232,42 @@ def pick(item, key, lang):
     return item.get(key) or item.get(key + '_en') or ''
 
 
-RADAR_AXES = [  # (資料鍵, 英文, 中文)
-    ('journal', 'Journal', '期刊論文'),
-    ('intl', "Int'l conf.", '國際研討會'),
-    ('dom', 'Domestic conf.', '國內研討會'),
-    ('book', 'Book chapter', '專書章節'),
-    ('preprint', 'Preprint', '預印本'),
-    ('thesis', 'Thesis', '學位論文'),
-]
+research = load('research.yml')
+
+# 研討會依標題關鍵字歸入研究主題（論文則使用 publications.yml 的 topics）
+TOPIC_KW = {
+    'radar': r'Doppler|Polarimetric|Nowcast|Storm-Based|Tracking Error|Convective Cells|S-PolKa|對流胞|雷達資料分析',
+    'retrieval': r'Retriev|Barrier-Jet|反演',
+    'da': r'Assimilat|同化|Forecast Errors|預報誤差',
+    'ensemble': r'Ensemble Simulation|Ensemble Sensitivity|Clustering|k-Means|Cluster Analysis|Unsupervised|Multi-Microphysics Ensemble|系集模擬',
+    'arctic': r'Arctic|Polar|Vertical Atmospheric Coupl|極地',
+}
+
+
+def topic_counts():
+    papers = {r['topic']: 0 for r in research}
+    talks = {r['topic']: 0 for r in research}
+    for p in pubs:
+        for t in p.get('topics', []):
+            if t in papers:
+                papers[t] += 1
+    for _, it in conf_items:
+        txt = (it.get('text_en') or '') + ' ' + it['text']
+        ts = {k for k, rx in TOPIC_KW.items() if re.search(rx, txt, re.I)} | set(it.get('topics', []))
+        for t in ts:
+            if t in talks:
+                talks[t] += 1
+    return papers, talks
 
 
 def radar_svg(lang):
-    """發表類型雷達圖（徑向為平方根刻度，讓 1 篇與 20 多篇都看得見；頂點標示實際篇數）。"""
+    """研究主題分布雷達圖：論文與研討會兩組（徑向為平方根刻度；頂點標示實際篇數）。"""
     import math
-    counts = {'journal': len(published), 'intl': len(intl), 'dom': len(domestic),
-              'book': sum(p['type'] == 'book' for p in pubs), 'preprint': sum(p['type'] == 'preprint' for p in pubs),
-              'thesis': sum(p['type'] == 'thesis' for p in pubs)}
+    papers, talks = topic_counts()
+    axes = [(r['topic'], r['label_en'] if lang == 'en' else r['label']) for r in research]
     vmax = 25
-    cx, cy, R = 130, 116, 66
-    n = len(RADAR_AXES)
+    cx, cy, R = 145, 116, 70
+    n = len(axes)
     ang = [-math.pi / 2 + 2 * math.pi * k / n for k in range(n)]
     pt = lambda r, a: (cx + r * math.cos(a), cy + r * math.sin(a))
     rad = lambda v: R * math.sqrt(min(v, vmax) / vmax)
@@ -263,24 +280,28 @@ def radar_svg(lang):
     for a in ang:
         x, y = pt(R, a)
         g.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" class="spoke"/>')
-    vals = [counts[k] for k, _, _ in RADAR_AXES]
-    poly = ' '.join('%.1f,%.1f' % pt(rad(v), a) for v, a in zip(vals, ang))
-    g.append(f'<polygon points="{poly}" class="area"/>')
-    for v, a in zip(vals, ang):
-        x, y = pt(rad(v), a)
-        g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" class="dot"/>')
-    for (k, en_, zh), a in zip(RADAR_AXES, ang):
+    for data, cls in [(talks, 's2'), (papers, 's1')]:
+        poly = ' '.join('%.1f,%.1f' % pt(rad(data[k]), a) for (k, _), a in zip(axes, ang))
+        g.append(f'<polygon points="{poly}" class="area {cls}"/>')
+        for (k, _), a in zip(axes, ang):
+            x, y = pt(rad(data[k]), a)
+            g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.8" class="dot {cls}"/>')
+    for (k, label), a in zip(axes, ang):
         x, y = pt(R + 12, a)
-        anchor = 'middle' if abs(math.cos(a)) < .3 else ('start' if math.cos(a) > 0 else 'end')
+        c = math.cos(a)
+        anchor = 'middle' if abs(c) < .3 else ('start' if c > 0 else 'end')
         dy = -14 if math.sin(a) < -.5 else (9 if math.sin(a) > .5 else -3)
-        label = en_ if lang == 'en' else zh
         g.append(f'<text x="{x:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}" class="lab">{label}'
-                 f'<tspan class="num" x="{x:.1f}" dy="11">{counts[k]}</tspan></text>')
-    title = 'Publication profile' if lang == 'en' else '發表類型分布'
-    note = 'Radial scale: √count' if lang == 'en' else '徑向刻度：篇數平方根'
+                 f'<tspan x="{x:.1f}" dy="11" class="num n1">{papers[k]}</tspan><tspan class="sl"> / </tspan>'
+                 f'<tspan class="num n2">{talks[k]}</tspan></text>')
+    if lang == 'en':
+        title, l1, l2, note = 'Research topics', 'Publications', 'Conference talks', 'Radial scale: √count · an item may cover several topics'
+    else:
+        title, l1, l2, note = '研究主題分布', '論文著作', '研討會發表', '徑向刻度：篇數平方根；一篇可屬多個主題'
+    legend = (f'<div class="rleg"><span><i class="k1"></i>{l1}</span><span><i class="k2"></i>{l2}</span></div>')
     return (f'<figure class="radar"><figcaption>{title}</figcaption>'
-            f'<svg viewBox="0 0 260 240" role="img" aria-label="{title}">{"".join(g)}</svg>'
-            f'<p class="rnote">{note}</p></figure>')
+            f'<svg viewBox="0 0 290 236" role="img" aria-label="{title}">{"".join(g)}</svg>'
+            f'{legend}<p class="rnote">{note}</p></figure>')
 
 
 def build(lang):
@@ -387,17 +408,23 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; opacity: .8; margin-left: 8px; 
 .m span {{ display: block; font-size: 8.2pt; font-weight: 600; }}
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
-.two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: start; }}
+.two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
 .radar {{ margin: 11px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 6px 6px; break-inside: avoid; }}
 .radar figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; }}
 .radar svg {{ display: block; width: 100%; height: auto; }}
 .radar .ring {{ fill: none; stroke: #c9d4df; stroke-width: .7; }}
 .radar .spoke {{ stroke: #c9d4df; stroke-width: .7; }}
 .radar .tick {{ font-size: 6.5px; fill: #8a96a3; }}
-.radar .area {{ fill: rgba(15,155,142,.22); stroke: #0f9b8e; stroke-width: 2; stroke-linejoin: round; }}
-.radar .dot {{ fill: #0f9b8e; stroke: #fff; stroke-width: 1.5; }}
+.radar .area {{ stroke-width: 2; stroke-linejoin: round; }}
+.radar .area.s1 {{ fill: rgba(15,155,142,.25); stroke: #0f9b8e; }}
+.radar .area.s2 {{ fill: rgba(224,87,58,.10); stroke: #e0573a; stroke-dasharray: 4 2.5; }}
+.radar .dot {{ stroke: #fff; stroke-width: 1.4; }} .radar .dot.s1 {{ fill: #0f9b8e; }} .radar .dot.s2 {{ fill: #e0573a; }}
+.radar .sl {{ fill: #8a96a3; font-size: 9px; }}
+.rleg {{ display: flex; justify-content: center; gap: 12px; font-size: 7.6pt; color: #1a2433; margin-top: 2px; }}
+.rleg i {{ display: inline-block; width: 14px; height: 0; border-top: 2.5px solid #0f9b8e; vertical-align: middle; margin-right: 4px; }}
+.rleg i.k2 {{ border-top: 2.5px dashed #e0573a; }}
 .radar .lab {{ font-size: 8.6px; fill: #1a2433; font-weight: 600; }}
-.radar .num {{ fill: #0b7f74; font-weight: 800; font-size: 11px; }}
+.radar .num {{ font-weight: 800; font-size: 10.5px; fill: #1a2433; }}
 .rnote {{ margin: 0; font-size: 6.8pt; color: var(--muted); text-align: center; }}
 h2 {{ display: flex; align-items: center; gap: 7px; font-size: 10.6pt; text-transform: uppercase; letter-spacing: .8px; color: var(--navy);
   margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1.5px solid var(--line); }}
