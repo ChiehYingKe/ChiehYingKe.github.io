@@ -1,0 +1,58 @@
+# 論文、研討會、野外觀測等資料或 CV 產生程式有變動時，自動重新產生中英文 CV（PDF）並提交。
+name: Update CV PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_data/**"
+      - "tools/make_cv.py"
+      - "tools/cv_to_pdf.js"
+      - "tools/cv_photo.jpg"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cv
+  cancel-in-progress: true
+
+jobs:
+  build-cv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install fonts and Playwright
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-inter
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Build CV
+        run: |
+          python3 tools/make_cv.py
+          node tools/cv_to_pdf.js
+
+      - name: Commit updated PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cv/*.pdf
+          if git diff --cached --quiet; then
+            echo "CV unchanged"
+          else
+            git commit -m "Update CV PDFs from site data"
+            git push
+          fi

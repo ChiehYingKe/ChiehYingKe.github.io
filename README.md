@@ -42,3 +42,7 @@ node tools/cv_to_pdf.js       # 產生 assets/cv/Chieh-Ying_Ke_CV.pdf、Chieh-Yi
 ```
 
 個人資訊、學歷、研究興趣與技能（中英各一份）寫在 `tools/make_cv.py` 的 `TEXT`；論文數、研討會數、國家數等數字由資料自動計算。照片為 `tools/cv_photo.jpg`，投遞不收照片的單位時可把 `SHOW_PHOTO` 設為 `False`。
+
+### 自動更新
+
+`.github/workflows/update-cv.yml`：只要 `_data/` 的資料（論文、研討會、野外觀測…）或 CV 產生程式有變動並推上 `main`，GitHub Actions 會自動重新產生中英文 CV 並提交，網站上的下載檔隨之更新。也可以在 GitHub 的 Actions 頁面手動執行（Run workflow）。
