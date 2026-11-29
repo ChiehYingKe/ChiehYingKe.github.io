@@ -48,5 +48,5 @@
   icon: <path d="M12 2v20M4 6l16 12M20 6L4 18"/>
   title: 北極大氣研究
   title_en: Arctic Atmosphere
-  desc: 投入極地區域大氣垂直耦合研究，以 WRF 模擬並評估衛星觀測，並參與 TaiArctic 台灣北極研究相關活動。
-  desc_en: Studying vertical atmospheric coupling in polar regions, using WRF simulations and evaluating satellite observations, and participating in TaiArctic (Taiwan Arctic research) activities.
+  desc: 投入極地區域大氣垂直耦合研究，以 WRF 模擬並評估衛星觀測，並參與<a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">中央大學台灣極地研究中心（TaiPI）</a>的 TaiArctic 北極研究相關活動。
+  desc_en: Studying vertical atmospheric coupling in polar regions, using WRF simulations and evaluating satellite observations, and participating in TaiArctic activities of the <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">Taiwan Polar Institute (TaiPI), NCU</a>.
