@@ -245,6 +245,7 @@ p { margin: 0 0 1em; }
 /* About */
 .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
 .prose p { color: var(--text); }
+.prose a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .info-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: var(--radius); padding: 8px 24px; }
 .info-card dl { margin: 0; }
 .info-card div { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }

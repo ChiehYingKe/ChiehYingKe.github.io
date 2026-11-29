@@ -1,8 +1,5 @@
 {% include lang-setup.html %}
-{% assign n_journal = 0 %}{% assign n_review = 0 %}
-{% for p in site.data.publications %}{% if p.type == "journal" %}{% if p.venue_en contains "under review" %}{% assign n_review = n_review | plus: 1 %}{% else %}{% assign n_journal = n_journal | plus: 1 %}{% endif %}{% endif %}{% endfor %}
-{% assign n_conf = 0 %}{% for y in site.data.conferences %}{% assign n_conf = n_conf | plus: y.items.size %}{% endfor %}
-{% assign n_camp = site.data.campaigns | size %}
+{% include stats.html %}
 
 <section class="hero">
   <div class="container hero-inner">
@@ -13,17 +10,14 @@
         Department of Atmospheric Sciences, National Central University{% if lang == 'en' %}, Taiwan{% endif %}</p>
       {% if lang == 'en' %}
       <p class="lead">
-        I work on <strong>weather radar</strong> observation and <strong>numerical weather prediction</strong> —
-        from mobile-radar field campaigns and multiple-Doppler wind retrieval to radar data assimilation with
-        ensemble Kalman filters — to understand the dynamics and thermodynamics of severe weather and improve
-        convective-scale precipitation forecasts.
+        A radar meteorologist bridging <strong>observations</strong> and <strong>numerical models</strong>.
+        I combine mobile-radar field campaigns, multiple-Doppler wind and thermodynamic retrieval,
+        <strong>radar data assimilation</strong> (EnKF / WRF-LETKF) and ensemble analysis to understand heavy rainfall
+        and severe weather and to improve convective-scale precipitation forecasts — and I am extending this work
+        to the Arctic atmosphere.
       </p>
       {% else %}
-      <p class="lead">
-        專注於<strong>氣象雷達</strong>觀測與<strong>數值天氣預報模式</strong>。
-        從野外雷達觀測、多都卜勒風場反演，到系集卡爾曼濾波（EnKF）雷達資料同化，
-        研究劇烈天氣的動力與熱力結構，並提升對流尺度降水預報。
-      </p>
+      <p class="lead">專長<strong>雷達氣象</strong>，研究串連「觀測」與「數值模式」：以 TEAM-R 移動式雷達進行野外觀測，結合多都卜勒風場與熱動力反演、<strong>雷達資料同化</strong>（EnKF / WRF-LETKF）及系集分析，探討豪雨與劇烈天氣的動力與熱力機制，提升對流尺度降水預報；近年並將研究延伸至北極大氣。</p>
       {% endif %}
       <div class="cta">
         <a class="btn primary" href="mailto:{{ site.email }}">{{ L.email_btn }}</a>

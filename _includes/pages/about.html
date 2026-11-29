@@ -2,28 +2,47 @@
 <section class="section">
   <div class="container two-col">
     <div class="prose">
+      {% include stats.html %}
       {% if lang == 'en' %}
       <h2>Biography</h2>
       <p>
         I am a Postdoctoral Research Fellow at the Radar Laboratory, Department of Atmospheric Sciences,
-        National Central University, Taiwan, specializing in radar meteorology. My research covers weather radar
-        field observations, in-depth analysis of mesoscale severe weather, numerical model simulations, and
-        advanced data assimilation techniques.
+        National Central University (NCU), Taiwan. I received my B.S., M.S. and Ph.D. (2022) in Atmospheric
+        Sciences from NCU, and have worked in radar meteorology throughout — connecting radar observations with
+        numerical weather prediction.
       </p>
       <p>
-        My current work focuses on thermodynamic structures and the benefits of radar data assimilation for
-        cloud microphysics. I am also looking forward to investigating climate change, with a particular focus
-        on the dynamics of the Arctic climate.
+        <strong>In the field</strong>, I have taken part in {{ n_camp }} deployments of the TEAM-R mobile radar since 2014,
+        responsible for site survey, system setup, radar operation and data analysis. These include TAHOPE, YESRain
+        and TASSE in Taiwan, the ICE-POP campaign for the PyeongChang 2018 Winter Olympics in Korea, FAOSE 2025 and
+        CITEWARM 2026.
+      </p>
+      <p>
+        <strong>In research</strong>, I retrieve three-dimensional winds and thermodynamic fields from multiple-Doppler
+        radars to study Mei-Yu fronts, barrier jets and heavy rainfall over northern Taiwan; assimilate radar data
+        together with retrieved temperature and water vapour in EnKF / WRF-LETKF systems to evaluate their impact on
+        cloud microphysics and quantitative precipitation forecasts; and combine WRF ensemble simulations with
+        ensemble sensitivity analysis and k-means clustering to reveal what controls heavy rainfall.
+      </p>
+      <p>
+        I have published {{ n_journal }} journal papers, mainly in <em>Monthly Weather Review</em>{% if n_review > 0 %}
+        ({{ n_review }} more under review){% endif %}, and {{ n_book }} book chapter, and given {{ n_conf }} conference
+        presentations in {{ n_countries }} countries, including the AMS Conference on Radar Meteorology, ERAD and AOGS;
+        I received the Outstanding Ph.D. Award at the 2019 Taiwan Geosciences Assembly. I now also work with the
+        <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">Taiwan Polar Institute (TaiPI)</a>
+        on vertical atmospheric coupling in the Arctic, extending my research toward polar climate change.
       </p>
       {% else %}
       <h2>個人簡介</h2>
+      <p>我是國立中央大學大氣科學學系雷達實驗室的博士後研究員。從學士、碩士到博士（2022 年）都在中央大學大氣科學學系完成，一路專注於雷達氣象，研究串連雷達觀測與數值天氣預報。</p>
+      <p><strong>在野外觀測方面</strong>，自 2014 年起參與 TEAM-R 移動式雷達觀測共 {{ n_camp }} 次，負責場址勘查、系統架設、雷達操作與資料分析，包括 TAHOPE、YESRain、TASSE 等台灣大型觀測實驗、韓國平昌冬奧 ICE-POP 國際實驗，以及 2025 FAOSE 與 2026 CITEWARM。</p>
+      <p><strong>在研究方面</strong>，以多都卜勒雷達反演三維風場與熱動力場，分析梅雨鋒面、地形噴流與北台灣豪雨的演變機制；在 EnKF / WRF-LETKF 系統中同化雷達觀測與反演的溫度、水氣，評估其對雲微物理與定量降水預報的影響；並以 WRF 系集模擬結合系集敏感度分析（ESA）與 k-means 分群，解析豪雨的動力與熱力控制因子。</p>
       <p>
-        我是國立中央大學大氣科學系雷達實驗室的博士後研究員，專長為雷達氣象。
-        研究涵蓋氣象雷達野外觀測、中尺度劇烈天氣的深入分析、數值模式模擬，以及進階的資料同化技術。
-      </p>
-      <p>
-        目前的研究聚焦於熱動力結構的探討，以及雷達資料同化對雲微物理過程的影響。
-        未來也將投入氣候變遷研究，特別是北極氣候的動力過程。
+        已發表期刊論文 {{ n_journal }} 篇，主要刊登於 <em>Monthly Weather Review</em>{% if n_review > 0 %}（另 {{ n_review }} 篇審查中）{% endif %}，
+        專書章節 {{ n_book }} 篇，並於 AMS 雷達氣象研討會、ERAD、AOGS 等國內外會議發表 {{ n_conf }} 篇，足跡遍及 {{ n_countries }} 個國家；
+        2019 年獲台灣地球科學聯合學術研討會博士班特優。目前也參與
+        <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">中央大學台灣極地研究中心（TaiPI）</a>的北極大氣垂直耦合研究，
+        將研究延伸至極區氣候變遷。
       </p>
       {% endif %}
       <div class="cv-buttons">

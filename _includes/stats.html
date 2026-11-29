@@ -1,0 +1,16 @@
+{%- comment -%} 由資料計算的統計數字（首頁、關於我共用；新增論文／研討會／觀測後自動更新） {%- endcomment -%}
+{%- assign n_journal = 0 -%}{%- assign n_review = 0 -%}{%- assign n_book = 0 -%}
+{%- for p in site.data.publications -%}
+  {%- if p.type == "journal" -%}{%- if p.venue_en contains "under review" -%}{%- assign n_review = n_review | plus: 1 -%}{%- else -%}{%- assign n_journal = n_journal | plus: 1 -%}{%- endif -%}{%- endif -%}
+  {%- if p.type == "book" -%}{%- assign n_book = n_book | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign n_conf = 0 -%}{%- assign country_list = "" -%}
+{%- for y in site.data.conferences -%}{%- for it in y.items -%}
+  {%- assign n_conf = n_conf | plus: 1 -%}
+  {%- if it.place -%}{%- assign cc = site.data.places[it.place].country -%}
+    {%- assign tag = "|" | append: cc | append: "|" -%}
+    {%- unless country_list contains tag -%}{%- assign country_list = country_list | append: tag -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign n_countries = country_list | split: "||" | size -%}
+{%- assign n_camp = site.data.campaigns | size -%}
