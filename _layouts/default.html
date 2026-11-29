@@ -78,10 +78,20 @@
       {{ L.unit }}
     </div>
     <div class="footer-links">
-      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      <a href="https://github.com/{{ site.github }}">GitHub</a>
-      <a href="{{ other_url | relative_url }}">{{ L.switch_label }}</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+      <a href="https://scholar.google.com/citations?user=pxloPuUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0000-0001-8232-6407" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Chieh-Ying-Ke" target="_blank" rel="noopener">ResearchGate</a>
     </div>
+  </div>
+  <div class="container footer-bottom">
+    {%- assign m = site.time | date: "%-m" | plus: 0 -%}
+    <span>© {{ site.time | date: "%Y" }} {{ site.title }}{% if lang == 'zh' %} {{ site.title_zh }}{% endif %}</span>
+    <span>{% if lang == 'en' %}Last updated: {{ site.time | date: "%-d %B %Y" }}{% else %}最後更新：{{ site.time | date: "%Y" }} 年 {{ m }} 月 {{ site.time | date: "%-d" }} 日{% endif %}</span>
+    <span class="footer-actions">
+      <a href="{{ other_url | relative_url }}">{% if lang == 'en' %}中文版{% else %}English{% endif %}</a>
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">{% if lang == 'en' %}Back to top ↑{% else %}回到頁首 ↑{% endif %}</a>
+    </span>
   </div>
 </footer>
 

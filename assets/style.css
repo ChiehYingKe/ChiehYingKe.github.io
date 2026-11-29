@@ -463,7 +463,10 @@ p { margin: 0 0 1em; }
 .footer { background: var(--head-from); color: #b9cbe0; padding: 32px 0; font-size: 14px; }
 .footer strong { color: #fff; }
 .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
-.footer-links { display: flex; gap: 20px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #8fa3ba; }
+.footer-actions { display: flex; gap: 18px; }
 .footer a { color: #7fe0d4; }
 
 /* =========================================================
