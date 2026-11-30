@@ -5,8 +5,8 @@
   icon: <path d="M5 20h14"/><path d="M12 20v-6"/><path d="M6 10a6 6 0 0 0 12 0z"/><path d="M12 10l4-6"/>
   title: 野外觀測與儀器
   title_en: Field Observation & Instruments
-  items: [TEAM-R 移動式雙偏極化都卜勒雷達, 場址勘查與系統架設, 雷達操作與掃描策略測試, 微降雨雷達（MRR Pro）, 微型探空氣球施放, 極地野外儀器架設]
-  items_en: [TEAM-R mobile dual-pol Doppler radar, Site survey & system setup, Radar operation & scan-strategy tests, Micro Rain Radar (MRR Pro), Mini-radiosonde launches, Polar field instrument deployment]
+  items: [TEAM-R 移動式雙偏極化都卜勒雷達, NCU C-POL 雷達, 場址勘查與系統架設, 雷達操作與掃描策略測試, 地面觀測站架設, 微型探空氣球施放, 極地野外儀器架設]
+  items_en: [TEAM-R mobile dual-pol Doppler radar, NCU C-POL radar, Site survey & system setup, Radar operation & scan-strategy tests, Surface weather-station setup, Mini-radiosonde launches, Polar field instrument deployment]
   evidence: 29 次野外觀測：TAHOPE、YESRain、TASSE、ICE-POP（韓國）、FAOSE、CITEWARM；五分山、花蓮雷達站支援觀測；國科會北極計畫極區儀器建置
   evidence_en: 29 deployments incl. TAHOPE, YESRain, TASSE, ICE-POP (Korea), FAOSE, CITEWARM; CWB radar-station support; Arctic instrument deployment (NSTC)
 
@@ -15,8 +15,8 @@
   icon: <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 L19 6"/>
   title: 雷達資料分析
   title_en: Radar Data Analysis
-  items: [多都卜勒雷達風場反演, 熱動力場反演, 雙偏極化參數分析, 雷達資料品管, 對流胞追蹤與機率臨近預報]
-  items_en: [Multiple-Doppler wind retrieval, Thermodynamic retrieval, Dual-polarization analysis, Radar data quality control, Storm tracking & probabilistic nowcasting]
+  items: [多都卜勒雷達風場反演（WISSDOM）, 熱動力場反演（TPTRS）, 雙偏極化參數分析, 雷達資料品管（Rakit）, 對流胞追蹤與機率臨近預報]
+  items_en: [Multiple-Doppler wind retrieval (WISSDOM), Thermodynamic retrieval (TPTRS), Dual-polarization analysis, Radar data quality control (Rakit), Storm tracking & probabilistic nowcasting]
   evidence: 梅雨鋒面、地形噴流與北台灣豪雨個案分析（Tellus A 2019、MWR 2025）；對流胞統計與機率臨近預報（SSRN 預印本）
   evidence_en: Mei-Yu front, barrier jet and heavy-rain case studies (Tellus A 2019; MWR 2025); convective-cell nowcasting (SSRN preprint)
 
@@ -45,8 +45,8 @@
   icon: <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>
   title: 程式與運算環境
   title_en: Programming & Computing
-  items: [Fortran, Python, MATLAB, NCL, GrADS, Linux]
-  items_en: [Fortran, Python, MATLAB, NCL, GrADS, Linux]
+  items: [Fortran, Python, MATLAB, NCL, GrADS, Linux, 高效能運算（HPC）]
+  items_en: [Fortran, Python, MATLAB, NCL, GrADS, Linux, High-performance computing (HPC)]
   evidence: 模式與同化系統開發、雷達資料處理與視覺化
   evidence_en: Model / DA system development, radar data processing and visualization
 
