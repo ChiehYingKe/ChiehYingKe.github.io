@@ -121,10 +121,10 @@ TEXT = {
             'Radar meteorologist turning observations into better forecasts of heavy rainfall, working in radar meteorology since 2012. '
             'B.S. in Atmospheric Sciences (2012), M.S. from the Graduate Institute of Atmospheric Physics (2014) and Ph.D. in Atmospheric Sciences (2022), all from National Central University. '
             f"Field experience from {S['camps']} deployments with the TEAM-R mobile dual-polarization radar and the NCU C-POL radar "
-            '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM), and on-site instrument deployment in the Arctic. '
+            '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM). '
             'Research combines multiple-Doppler wind (WISSDOM) and thermodynamic (TPTRS) retrieval, radar data assimilation '
             '(EnKF / WRF-LETKF) of radar and retrieved temperature and water vapour, and ensemble sensitivity analysis with k-means '
-            f"clustering. Contributor to {N_PROJ} NSTC, CWB and MOE projects, including Arctic research with the Taiwan Polar Institute. "
+            f"clustering. Actively engaged in interdisciplinary NSTC joint projects — statistics for extreme weather and Arctic research with the Taiwan Polar Institute — among {N_PROJ} NSTC, CWB and MOE projects. "
             f"Author of {S['published']} peer-reviewed journal papers ({S['first']} first-author, mainly in <em>Monthly Weather Review</em>; "
             f"{S['review']} more under review) and {S['conf']} conference presentations in {S['countries'] + 1} countries."
         ),
@@ -180,9 +180,9 @@ TEXT = {
             '專長雷達氣象，自 2012 年起投入研究，致力將觀測轉化為更好的豪雨預報。'
             '2012 年取得中央大學大氣科學學系學士，2014 年取得同校大氣物理研究所碩士，2022 年取得大氣科學學系博士。'
             f"操作 TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達參與野外觀測 {S['camps']} 次"
-            '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM），並曾赴北極架設極地觀測儀器。'
+            '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM）。'
             '研究結合多都卜勒風場（WISSDOM）與熱動力（TPTRS）反演、雷達與反演溫度／水氣之資料同化（EnKF / WRF-LETKF），'
-            f"以及系集敏感度分析與 k-means 分群。參與國科會、中央氣象局與教育部計畫 {N_PROJ} 項，包括與台灣極地研究中心合作之北極研究。"
+            f"以及系集敏感度分析與 k-means 分群。積極投入跨領域的國科會助攻計畫，包括結合統計方法的極端天氣研究與北極研究聯合助攻計畫（與台灣極地研究中心合作），累計參與國科會、中央氣象局與教育部計畫 {N_PROJ} 項。"
             f"已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 <em>Monthly Weather Review</em>；"
             f"另 {S['review']} 篇審查中），研討會發表 {S['conf']} 篇，足跡遍及 {S['countries'] + 1} 個國家。"
         ),
