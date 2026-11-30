@@ -61,6 +61,7 @@
         {% endif %}
       </div>
     </div>
+    <div class="side-col">
     <aside class="info-card">
       <dl>
         {% if lang == 'en' %}
@@ -78,6 +79,8 @@
         {% endif %}
       </dl>
     </aside>
+    <div class="topic-radar">{% if lang == 'en' %}{% include topic-radar-en.html %}{% else %}{% include topic-radar-zh.html %}{% endif %}</div>
+    </div>
   </div>
 </section>
 

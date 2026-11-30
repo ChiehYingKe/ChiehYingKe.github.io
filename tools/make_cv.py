@@ -487,5 +487,11 @@ for lang, fname in [('en', 'cv.html'), ('zh', 'cv_zh.html')]:
     with open(out, 'w', encoding='utf-8') as f:
         f.write(build(lang))
     print('wrote', out)
+# 網站「關於我」頁使用的研究主題雷達圖（與 CV 相同資料）
+for lang in ['zh', 'en']:
+    out = os.path.join(ROOT, '_includes', f'topic-radar-{lang}.html')
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write('<!-- 由 tools/make_cv.py 自動產生，請勿手動修改 -->\n' + radar_svg(lang) + '\n')
+    print('wrote', out)
 print('stats', STATS)
 print('groups', [(g[0], g[1], g[3]) for g in GROUPED], 'ungrouped', [c.get('title_en') for c in OTHER])
