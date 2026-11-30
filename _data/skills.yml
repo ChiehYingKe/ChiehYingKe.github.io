@@ -1,0 +1,69 @@
+# 技術能力（網站「關於我」與 CV 共用）。依能力分組；items 為技能標籤，evidence 為實際應用經驗。
+
+- key: field
+  color: blue
+  icon: <path d="M5 20h14"/><path d="M12 20v-6"/><path d="M6 10a6 6 0 0 0 12 0z"/><path d="M12 10l4-6"/>
+  title: 野外觀測與儀器
+  title_en: Field Observation & Instruments
+  items: [TEAM-R 移動式雙偏極化都卜勒雷達, 場址勘查與系統架設, 雷達操作與掃描策略測試, 微降雨雷達（MRR Pro）, 微型探空氣球施放, 極地野外儀器架設]
+  items_en: [TEAM-R mobile dual-pol Doppler radar, Site survey & system setup, Radar operation & scan-strategy tests, Micro Rain Radar (MRR Pro), Mini-radiosonde launches, Polar field instrument deployment]
+  evidence: 29 次野外觀測：TAHOPE、YESRain、TASSE、ICE-POP（韓國）、FAOSE、CITEWARM；五分山、花蓮雷達站支援觀測；國科會北極計畫極區儀器建置
+  evidence_en: 29 deployments incl. TAHOPE, YESRain, TASSE, ICE-POP (Korea), FAOSE, CITEWARM; CWB radar-station support; Arctic instrument deployment (NSTC)
+
+- key: radar
+  color: teal
+  icon: <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 L19 6"/>
+  title: 雷達資料分析
+  title_en: Radar Data Analysis
+  items: [多都卜勒雷達風場反演, 熱動力場反演, 雙偏極化參數分析, 雷達資料品管, 對流胞追蹤與機率臨近預報]
+  items_en: [Multiple-Doppler wind retrieval, Thermodynamic retrieval, Dual-polarization analysis, Radar data quality control, Storm tracking & probabilistic nowcasting]
+  evidence: 梅雨鋒面、地形噴流與北台灣豪雨個案分析（Tellus A 2019、MWR 2025）；對流胞統計與機率臨近預報（SSRN 預印本）
+  evidence_en: Mei-Yu front, barrier jet and heavy-rain case studies (Tellus A 2019; MWR 2025); convective-cell nowcasting (SSRN preprint)
+
+- key: da
+  color: amber
+  icon: <path d="M4 17c3-6 5-6 8 0s5 6 8 0"/><path d="M4 9h6M14 9h6"/><circle cx="12" cy="9" r="2"/>
+  title: 數值模式與資料同化
+  title_en: Numerical Modeling & Data Assimilation
+  items: [WRF, EnKF, WRF-LETKF, 雷達資料同化, 溫度／水氣同化, 觀測系統模擬實驗（OSSE）, 系集模擬]
+  items_en: [WRF, EnKF, WRF-LETKF, Radar data assimilation, Temperature / water-vapour assimilation, OSSE, Ensemble simulation]
+  evidence: 博士論文與 MWR 2022、2026（審查中）論文；氣象局「先進觀測設備資料同化效益評估」計畫
+  evidence_en: Ph.D. dissertation; MWR 2022 and 2026 (under review); CWB project on data-assimilation benefits of advanced observing systems
+
+- key: stats
+  color: coral
+  icon: <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="9" r="1.5"/><circle cx="15" cy="8" r="1.5"/><circle cx="10" cy="15" r="1.5"/><circle cx="16" cy="15" r="1.5"/>
+  title: 統計與機器學習分析
+  title_en: Statistics & Machine Learning
+  items: [系集敏感度分析（ESA）, k-means 分群, 非監督式機器學習, 預報誤差統計]
+  items_en: [Ensemble sensitivity analysis (ESA), k-means clustering, Unsupervised machine learning, Forecast-error statistics]
+  evidence: TAO 2026、MWR 2025 論文；國科會「統計分群演算法於極端天氣預測與解釋」計畫；南區統計研討會發表
+  evidence_en: TAO 2026 and MWR 2025 papers; NSTC project on statistical clustering for extreme weather; statistics-conference talks
+
+- key: code
+  color: navy
+  icon: <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>
+  title: 程式與運算環境
+  title_en: Programming & Computing
+  items: [Fortran, Python, MATLAB, NCL, GrADS, Linux]
+  items_en: [Fortran, Python, MATLAB, NCL, GrADS, Linux]
+  evidence: 模式與同化系統開發、雷達資料處理與視覺化
+  evidence_en: Model / DA system development, radar data processing and visualization
+
+- key: comm
+  color: green
+  icon: <rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>
+  title: 研究執行與溝通
+  title_en: Research Management & Communication
+  items: [國科會／氣象局計畫執行, 期中／期末報告撰寫, 英文期刊論文撰寫, 國際研討會口頭／海報發表]
+  items_en: [NSTC / CWB project execution, Project reports, English journal writing, International conference presentations]
+  evidence: 參與 5 項研究計畫；36 篇研討會發表（23 篇國際、8 個國家），含 AMS 雷達氣象研討會 5 次
+  evidence_en: 5 research projects; 36 presentations (23 international, 8 countries), incl. 5 AMS Radar Conferences
+
+- key: lang
+  color: blue
+  icon: <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>
+  title: 語言
+  title_en: Languages
+  items: [中文（母語）, 台語, 英文（學術寫作與發表）]
+  items_en: [Mandarin (native), Taiwanese, English (academic writing & presentation)]

@@ -277,6 +277,15 @@ p { margin: 0 0 1em; }
 .aw-when { font-size: 13px; font-weight: 700; color: var(--amber); }
 .aw-body strong { display: block; font-size: 16px; }
 .aw-body span { font-size: 14px; color: var(--muted); }
+.skill-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.skill-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.skill-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.sk-head { display: flex; align-items: center; gap: 12px; }
+.sk-head h3 { font-size: 17px; margin: 0; color: var(--text); }
+.sk-icon { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.sk-icon svg { width: 21px; height: 21px; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sk-ev { margin: auto 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; padding-top: 10px; border-top: 1px dashed var(--line); }
+.sk-ev span { display: inline-block; margin-right: 8px; font-size: 12px; font-weight: 700; color: var(--c); }
 .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
 .skill h3 { font-size: 17px; margin-bottom: 12px; color: var(--c); }
@@ -540,7 +549,7 @@ p { margin: 0 0 1em; }
   .stats-inner { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .tiles, .skill-grid, .steps, .awards { grid-template-columns: 1fr; }
+  .tiles, .skill-grid, .steps, .awards, .skill-cards { grid-template-columns: 1fr; }
   .projects li { grid-template-columns: 1fr; gap: 4px; }
   .page-head { padding: 44px 0 40px; }
   .head-rings { width: 200px; height: 200px; right: -70px; }

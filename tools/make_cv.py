@@ -380,8 +380,13 @@ def build(lang):
                         f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
                         for c in camps)
     parts.append(section('field', H['camps_all'].format(n=len(camps)), f'<ol class="list small">{camp_rows}</ol>'))
-    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(
-        f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in T['skills']) + '</table>'))
+    sk_rows = []
+    for g in load('skills.yml'):
+        items = g['items_en'] if lang == 'en' else g['items']
+        ev = pick(g, 'evidence', lang)
+        sk_rows.append(f'<tr><th>{e(pick(g, "title", lang))}</th><td>{e(("; " if lang == "en" else "、").join(items))}'
+                       + (f'<br><span class="muted sk-ev">{e(ev)}</span>' if ev else '') + '</td></tr>')
+    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>'))
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
@@ -451,7 +456,7 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .role {{ margin: 0 0 5px; padding: 5px 9px; background: var(--soft); border-left: 3px solid var(--teal); border-radius: 4px; font-size: 8.8pt; }}
 .pill {{ display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 0 7px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; margin-left: 4px; }}
 .doi {{ color: var(--muted); font-size: 8pt; }}
-.skills {{ border-collapse: collapse; }} .skills th {{ text-align: left; padding: 1px 12px 1px 0; color: var(--navy); white-space: nowrap; vertical-align: top; }} .skills td {{ padding: 1px 0; }}
+.skills {{ border-collapse: collapse; }} .skills th {{ text-align: left; padding: 1px 12px 1px 0; color: var(--navy); white-space: nowrap; vertical-align: top; }} .skills td {{ padding: 2px 0 4px; }} .skills th {{ padding-top: 2px !important; }} .sk-ev {{ font-size: 8pt; }}
 b {{ font-weight: 700; }}
 </style></head><body>
 <header>

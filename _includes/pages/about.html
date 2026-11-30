@@ -125,22 +125,21 @@
 
 <section class="section">
   <div class="container">
-    {% if lang == 'en' %}
-    <h2>Skills</h2>
-    <div class="skill-grid">
-      <div class="skill c-teal"><h3>Modeling &amp; Data Assimilation</h3><ul class="pills"><li>WRF</li><li>EnKF</li><li>WRF-LETKF</li><li>Ensemble simulation</li><li>OSSE</li></ul></div>
-      <div class="skill c-blue"><h3>Radar Analysis</h3><ul class="pills"><li>Multiple-Doppler wind retrieval</li><li>Thermodynamic retrieval</li><li>Mobile radar operation</li></ul></div>
-      <div class="skill c-amber"><h3>Programming</h3><ul class="pills"><li>Fortran</li><li>Python</li><li>MATLAB</li><li>NCL</li><li>GrADS</li><li>Linux</li></ul></div>
-      <div class="skill c-coral"><h3>Analysis Methods</h3><ul class="pills"><li>Ensemble sensitivity analysis (ESA)</li><li>k-means clustering</li><li>Unsupervised machine learning</li></ul></div>
+    <h2>{% if lang == 'en' %}Skills{% else %}技術能力{% endif %}</h2>
+    <div class="skill-cards">
+      {% for g in site.data.skills %}
+      <article class="skill-card c-{{ g.color }}">
+        <div class="sk-head">
+          <span class="sk-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{{ g.icon }}</svg></span>
+          <h3>{% if lang == 'en' %}{{ g.title_en }}{% else %}{{ g.title }}{% endif %}</h3>
+        </div>
+        <ul class="pills">
+          {% if lang == 'en' %}{% assign its = g.items_en %}{% else %}{% assign its = g.items %}{% endif %}
+          {% for it in its %}<li>{{ it }}</li>{% endfor %}
+        </ul>
+        {% if g.evidence %}<p class="sk-ev"><span>{% if lang == 'en' %}Applied in{% else %}實際應用{% endif %}</span>{% if lang == 'en' %}{{ g.evidence_en }}{% else %}{{ g.evidence }}{% endif %}</p>{% endif %}
+      </article>
+      {% endfor %}
     </div>
-    {% else %}
-    <h2>技術工具</h2>
-    <div class="skill-grid">
-      <div class="skill c-teal"><h3>模式與資料同化</h3><ul class="pills"><li>WRF</li><li>EnKF</li><li>WRF-LETKF</li><li>系集模擬</li><li>OSSE</li></ul></div>
-      <div class="skill c-blue"><h3>雷達分析</h3><ul class="pills"><li>多都卜勒風場反演</li><li>熱動力反演</li><li>移動式雷達觀測</li></ul></div>
-      <div class="skill c-amber"><h3>程式語言</h3><ul class="pills"><li>Fortran</li><li>Python</li><li>MATLAB</li><li>NCL</li><li>GrADS</li><li>Linux</li></ul></div>
-      <div class="skill c-coral"><h3>資料分析方法</h3><ul class="pills"><li>系集敏感度分析（ESA）</li><li>k-means 分群</li><li>非監督式機器學習</li></ul></div>
-    </div>
-    {% endif %}
   </div>
 </section>
