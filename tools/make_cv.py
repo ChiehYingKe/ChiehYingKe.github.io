@@ -119,6 +119,7 @@ TEXT = {
         ],
         'summary': (
             'Radar meteorologist turning observations into better forecasts of heavy rainfall, working in radar meteorology since 2012. '
+            'B.S. in Atmospheric Sciences (2012), M.S. from the Graduate Institute of Atmospheric Physics (2014) and Ph.D. in Atmospheric Sciences (2022), all from National Central University. '
             f"Field experience from {S['camps']} deployments with the TEAM-R mobile dual-polarization radar and the NCU C-POL radar "
             '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM), and on-site instrument deployment in the Arctic. '
             'Research combines multiple-Doppler wind (WISSDOM) and thermodynamic (TPTRS) retrieval, radar data assimilation '
@@ -177,6 +178,7 @@ TEXT = {
         ],
         'summary': (
             '專長雷達氣象，自 2012 年起投入研究，致力將觀測轉化為更好的豪雨預報。'
+            '2012 年取得中央大學大氣科學學系學士，2014 年取得同校大氣物理研究所碩士，2022 年取得大氣科學學系博士。'
             f"操作 TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達參與野外觀測 {S['camps']} 次"
             '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM），並曾赴北極架設極地觀測儀器。'
             '研究結合多都卜勒風場（WISSDOM）與熱動力（TPTRS）反演、雷達與反演溫度／水氣之資料同化（EnKF / WRF-LETKF），'
