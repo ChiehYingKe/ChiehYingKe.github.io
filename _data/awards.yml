@@ -1,0 +1,23 @@
+# 獲獎紀錄（由新到舊）。網站「關於我」與 CV 共用。
+# when：顯示在左欄的年份；title / org 為中文，_en 為英文。
+
+- when: 2021–22
+  when_zh: 110 學年度
+  title: 地球科學學院院長獎
+  title_en: Dean's Award, College of Earth Sciences
+  org: 國立中央大學
+  org_en: National Central University
+
+- when: 2019–20
+  when_zh: 108 學年度
+  title: 校長獎學金
+  title_en: President's Scholarship
+  org: 國立中央大學
+  org_en: National Central University
+
+- when: "2019"
+  when_zh: "2019"
+  title: 博士班 特優
+  title_en: Outstanding Award, Ph.D. Category
+  org: 2019 臺灣地球科學聯合學術研討會（TGA）
+  org_en: 2019 Taiwan Geosciences Assembly (TGA)

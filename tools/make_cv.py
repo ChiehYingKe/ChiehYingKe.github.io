@@ -328,11 +328,8 @@ def build(lang):
                 f'{clean(pick(p, "authors", lang))}: <span class="ptitle">{e(pick(p, "title", lang))}</span>. {clean(pick(p, "venue", lang))}{doi}</div></li>')
         return '<ol class="list pubs">' + ''.join(rows) + '</ol>'
 
-    awards = []
-    for y, it in conf_items:
-        if it.get('award'):
-            venue = re.search(r'<em>(.*?)</em>', pick(it, 'text', lang)).group(1)
-            awards.append((y, pick(it, 'award', lang), venue))
+    awards = [(a['when_zh'] if lang == 'zh' else a['when'], pick(a, 'title', lang), pick(a, 'org', lang))
+              for a in load('awards.yml')]
 
     # header
     lab = T['labels']
@@ -365,7 +362,7 @@ def build(lang):
     parts.append(section('thesis', H['thesis'], pub_rows('thesis', 'T')))
     if awards:
         parts.append(section('awards', H['awards'], '<ol class="list">' + ''.join(
-            f'<li><span class="yr">{y}</span><div><b>{e(a)}</b>{T["sep"]}{e(v)}</div></li>' for y, a, v in awards) + '</ol>'))
+            f'<li><span class="yr">{e(str(y))}</span><div><b>{e(a)}</b>{T["sep"]}{e(v)}</div></li>' for y, a, v in awards) + '</ol>'))
 
     def conf_list(items, prefix):
         return '<ol class="list small">' + ''.join(

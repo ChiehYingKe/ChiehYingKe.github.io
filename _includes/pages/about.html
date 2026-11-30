@@ -28,7 +28,7 @@
         I have published {{ n_journal }} journal papers, mainly in <em>Monthly Weather Review</em>{% if n_review > 0 %}
         ({{ n_review }} more under review){% endif %}, and {{ n_book }} book chapter, and given {{ n_conf }} conference
         presentations in {{ n_countries }} countries, including the AMS Conference on Radar Meteorology, ERAD and AOGS;
-        I received the Outstanding Ph.D. Award at the 2019 Taiwan Geosciences Assembly. I now also work with the
+        I received the NCU President's Scholarship (2019–20), the Dean's Award of the College of Earth Sciences (2021–22) and an Outstanding Award (Ph.D. category) at the 2019 Taiwan Geosciences Assembly. I now also work with the
         <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">Taiwan Polar Institute (TaiPI)</a>
         on vertical atmospheric coupling in the Arctic, extending my research toward polar climate change.
       </p>
@@ -40,7 +40,7 @@
       <p>
         已發表期刊論文 {{ n_journal }} 篇，主要刊登於 <em>Monthly Weather Review</em>{% if n_review > 0 %}（另 {{ n_review }} 篇審查中）{% endif %}，
         專書章節 {{ n_book }} 篇，並於 AMS 雷達氣象研討會、ERAD、AOGS 等國內外會議發表 {{ n_conf }} 篇，足跡遍及 {{ n_countries }} 個國家；
-        2019 年獲台灣地球科學聯合學術研討會博士班特優。目前也參與
+        曾獲中央大學校長獎學金（108 學年度）、地球科學學院院長獎（110 學年度）及 2019 臺灣地球科學聯合學術研討會博士班特優。目前也參與
         <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">中央大學台灣極地研究中心（TaiPI）</a>的北極大氣垂直耦合研究，
         將研究延伸至極區氣候變遷。
       </p>
@@ -94,6 +94,18 @@
       <li><span class="when">2008 — 2012</span><strong>學士</strong><span class="where">國立中央大學 大氣科學系</span><p>大氣科學</p></li>
     </ol>
     {% endif %}
+
+    <h2 class="awards-h">{% if lang == 'en' %}Awards &amp; Honors{% else %}獲獎紀錄{% endif %}</h2>
+    <ul class="awards">
+      {% for a in site.data.awards %}
+      <li>
+        <span class="aw-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg></span>
+        <span class="aw-when">{% if lang == 'en' %}{{ a.when }}{% else %}{{ a.when_zh }}{% endif %}</span>
+        <span class="aw-body"><strong>{% if lang == 'en' %}{{ a.title_en }}{% else %}{{ a.title }}{% endif %}</strong>
+          <span>{% if lang == 'en' %}{{ a.org_en }}{% else %}{{ a.org }}{% endif %}</span></span>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
