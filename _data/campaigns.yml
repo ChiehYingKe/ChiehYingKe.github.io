@@ -10,7 +10,6 @@
   where_en: "Chiayi Weather Station"
   lat: 23.50
   lng: 120.42
-  url: https://exp.pccu.edu.tw/
 
 - when: 2025.07.17 — 08.06
   type: convection

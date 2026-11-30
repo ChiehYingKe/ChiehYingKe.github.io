@@ -83,9 +83,10 @@
 - type: thesis
   year: 2014
   topics: [radar, retrieval]
-  title: 2012年梅雨期間6月11日台灣北部豪大雨個案雷達資料分析
+  title: 2012年梅雨期間6月11日臺灣北部豪大雨個案雷達資料分析
   title_en: Radar Data Analysis of the Heavy Rainfall Event over Northern Taiwan on 11 June 2012 during the Mei-Yu Season
-  authors: <b>柯靜吟</b>
-  authors_en: <b>Ke, C.-Y.</b>
-  venue: 國立中央大學 碩士論文
-  venue_en: M.S. Thesis, National Central University (in Chinese)
+  authors: "<b>柯靜吟</b>（指導教授：陳台琦）"
+  authors_en: "<b>Ke, C.-Y.</b> (advisor: T.-C. Chen Wang)"
+  venue: 國立中央大學 大氣物理研究所 碩士論文
+  venue_en: M.S. Thesis, Graduate Institute of Atmospheric Physics, National Central University (in Chinese)
+  url: https://ncu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991008477079706773&context=L&vid=886UST_NCU:886UST_NCU&lang=zh-tw
