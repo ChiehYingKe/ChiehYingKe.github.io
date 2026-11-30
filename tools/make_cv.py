@@ -101,6 +101,7 @@ CONTACT = {
 }
 
 S = STATS
+N_PROJ = len(load('projects.yml'))
 TEXT = {
     'en': {
         'html_lang': 'en',
@@ -117,19 +118,21 @@ TEXT = {
             ('<em class="since">since</em> 2012', 'Radar meteorology', 'M.S. → Ph.D. → postdoc'),
         ],
         'summary': (
-            'Radar meteorologist bridging observations and numerical models, working in radar meteorology since 2012. Hands-on '
-            f"field work with the TEAM-R mobile radar ({S['camps']} deployments, including TAHOPE, YESRain, TASSE and the "
-            'ICE-POP 2018 Olympic campaign in Korea), combined with multiple-Doppler wind and thermodynamic retrieval, '
-            'radar data assimilation (EnKF / WRF-LETKF) and ensemble analysis to understand and better predict '
-            f"heavy rainfall. Author of {S['published']} peer-reviewed journal papers ({S['first']} first-author, mainly in "
-            f"<em>Monthly Weather Review</em>; {S['review']} more under review) and {S['conf']} conference presentations in {S['countries'] + 1} countries."
+            'Radar meteorologist turning observations into better forecasts of heavy rainfall, working in radar meteorology since 2012. '
+            f"Field experience from {S['camps']} deployments with the TEAM-R mobile dual-polarization radar and the NCU C-POL radar "
+            '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM) and Arctic instrument deployment. '
+            'Research combines multiple-Doppler wind (WISSDOM) and thermodynamic (TPTRS) retrieval, radar data assimilation '
+            '(EnKF / WRF-LETKF) of radar and retrieved temperature and water vapour, and ensemble sensitivity analysis with k-means '
+            f"clustering. Contributor to {N_PROJ} NSTC, CWB and MOE projects, including Arctic research with the Taiwan Polar Institute. "
+            f"Author of {S['published']} peer-reviewed journal papers ({S['first']} first-author, mainly in <em>Monthly Weather Review</em>; "
+            f"{S['review']} more under review) and {S['conf']} conference presentations in {S['countries'] + 1} countries."
         ),
         'h': {'summary': 'Profile', 'interests': 'Research Interests', 'edu': 'Education &amp; Positions',
               'field': 'Field Research Experience', 'journal': 'Journal Publications', 'book': 'Book Chapter',
               'preprint': 'Preprint', 'thesis': 'Thesis', 'awards': 'Awards', 'confs': 'Conference Presentations',
               'intl': 'International ({n})', 'dom': 'Domestic ({n})', 'camps_all': 'All field deployments ({n})',
               'skills': 'Skills'},
-        'field_role': 'Role: member of the TEAM-R mobile dual-polarization Doppler radar team — site survey, system setup, radar operation and data analysis.',
+        'field_role': 'Role: TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations, mini-radiosonde launches and data analysis.',
         'deploy': '{n} deployment(s)',
         'pub_note': 'Bold = C.-Y. Ke.',
         'interests': [
@@ -172,17 +175,19 @@ TEXT = {
             ('<em class="since">since</em> 2012', '投入雷達氣象研究', '碩士 → 博士 → 博士後'),
         ],
         'summary': (
-            '專長雷達氣象，連結觀測與數值模式，自 2012 年起投入雷達氣象研究。參與 TEAM-R 移動式雷達野外觀測'
-            f"（共 {S['camps']} 次，包含 TAHOPE、YESRain、TASSE 與韓國平昌冬奧 ICE-POP 國際實驗），"
-            '並結合多都卜勒風場與熱動力反演、雷達資料同化（EnKF / WRF-LETKF）及系集分析，'
-            f"研究並改善豪雨預報。已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 "
-            f"<em>Monthly Weather Review</em>；另 {S['review']} 篇審查中），研討會發表 {S['conf']} 篇，足跡遍及 {S['countries'] + 1} 個國家。"
+            '專長雷達氣象，自 2012 年起投入研究，致力將觀測轉化為更好的豪雨預報。'
+            f"操作 TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達參與野外觀測 {S['camps']} 次"
+            '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM），並參與極地觀測儀器架設。'
+            '研究結合多都卜勒風場（WISSDOM）與熱動力（TPTRS）反演、雷達與反演溫度／水氣之資料同化（EnKF / WRF-LETKF），'
+            f"以及系集敏感度分析與 k-means 分群。參與國科會、中央氣象局與教育部計畫 {N_PROJ} 項，包括與台灣極地研究中心合作之北極研究。"
+            f"已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 <em>Monthly Weather Review</em>；"
+            f"另 {S['review']} 篇審查中），研討會發表 {S['conf']} 篇，足跡遍及 {S['countries'] + 1} 個國家。"
         ),
         'h': {'summary': '簡介', 'interests': '研究專長', 'edu': '學歷與經歷', 'field': '野外觀測經驗',
               'journal': '期刊論文', 'book': '專書章節', 'preprint': '預印本', 'thesis': '學位論文', 'awards': '獲獎',
               'confs': '研討會發表', 'intl': '國際研討會（{n} 篇）', 'dom': '國內研討會（{n} 篇）',
               'camps_all': '野外觀測完整列表（{n} 次）', 'skills': '技術能力'},
-        'field_role': '工作內容：TEAM-R 移動式雙偏極化都卜勒雷達團隊成員，負責場址勘查、系統架設、雷達操作與資料分析。',
+        'field_role': '工作內容：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設、微型探空施放與資料分析。',
         'deploy': '{n} 次',
         'pub_note': '粗體為本人。',
         'interests': [
