@@ -114,9 +114,10 @@ TEXT = {
             (S['countries'], 'Countries', 'conferences abroad'),
             (S['ams'], 'AMS Radar Conf.', '2015 – 2025'),
             (S['camps'], 'Field deployments', f"{S['camp_from']} – {S['camp_to']}"),
+            ('<em class="since">since</em> 2012', 'Radar meteorology', 'M.S. → Ph.D. → postdoc'),
         ],
         'summary': (
-            'Radar meteorologist bridging observations and numerical models. Over a decade of hands-on '
+            'Radar meteorologist bridging observations and numerical models, working in radar meteorology since 2012. Hands-on '
             f"field work with the TEAM-R mobile radar ({S['camps']} deployments, including TAHOPE, YESRain, TASSE and the "
             'ICE-POP 2018 Olympic campaign in Korea), combined with multiple-Doppler wind and thermodynamic retrieval, '
             'radar data assimilation (EnKF / WRF-LETKF) and ensemble analysis to understand and better predict '
@@ -168,9 +169,10 @@ TEXT = {
             (S['countries'], '國外發表國家', '海外研討會'),
             (S['ams'], 'AMS 雷達氣象研討會', '2015 – 2025'),
             (S['camps'], '野外觀測', f"{S['camp_from']} – {S['camp_to']}"),
+            ('<em class="since">since</em> 2012', '投入雷達氣象研究', '碩士 → 博士 → 博士後'),
         ],
         'summary': (
-            '專長雷達氣象，連結觀測與數值模式。十餘年來參與 TEAM-R 移動式雷達野外觀測'
+            '專長雷達氣象，連結觀測與數值模式，自 2012 年起投入雷達氣象研究。參與 TEAM-R 移動式雷達野外觀測'
             f"（共 {S['camps']} 次，包含 TAHOPE、YESRain、TASSE 與韓國平昌冬奧 ICE-POP 國際實驗），"
             '並結合多都卜勒風場與熱動力反演、雷達資料同化（EnKF / WRF-LETKF）及系集分析，'
             f"研究並改善豪雨預報。已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 "
@@ -400,11 +402,13 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; opacity: .8; margin-left: 8px; 
 .contact {{ font-size: 8.2pt; line-height: 1.5; color: #d2deeb; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; }}
 .contact div {{ white-space: nowrap; }}
 .contact b {{ color: #fff; font-weight: 600; margin-right: 4px; }}
-.metrics {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 4px; }}
+.metrics {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin: 10px 0 4px; }}
+.m b .since {{ font-style: normal; font-size: .5em; font-weight: 600; margin-right: 3px; vertical-align: .3em; }}
+.m:nth-child(6) {{ border-top-color: #3a9d5d; }}
 .m {{ border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 8px; padding: 6px 8px; text-align: center; background: var(--soft); }}
 .m:nth-child(1) {{ border-top-color: var(--amber); }} .m:nth-child(2) {{ border-top-color: var(--coral); }}
 .m:nth-child(3) {{ border-top-color: var(--blue); }} .m:nth-child(4) {{ border-top-color: var(--navy); }}
-.m b {{ display: block; font-size: 17pt; line-height: 1.1; color: var(--navy); }}
+.m b {{ display: block; font-size: 17pt; line-height: 1.1; color: var(--navy); white-space: nowrap; }}
 .m span {{ display: block; font-size: 8.2pt; font-weight: 600; }}
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
