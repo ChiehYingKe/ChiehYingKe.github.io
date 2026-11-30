@@ -248,6 +248,8 @@ p { margin: 0 0 1em; }
 .prose p { color: var(--text); }
 .prose a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .side-col { display: grid; gap: 18px; align-content: start; }
+/* 電腦版：右側兩個區塊與個人簡介第一段對齊（下移到標題下方），且不超過簡介高度 */
+@media (min-width: 901px) { .two-col > .side-col { margin-top: 71px; } }
 .topic-radar { width: 100%; max-width: 460px; justify-self: center; }
 .topic-radar .radar { margin: 0; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: var(--radius); padding: 16px 12px 12px; }
 .topic-radar figcaption { font-size: 15px; font-weight: 700; color: var(--text); text-align: center; margin-bottom: 4px; }
