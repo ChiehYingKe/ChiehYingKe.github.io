@@ -140,6 +140,7 @@ TEXT = {
             'Multiple-Doppler wind and thermodynamic retrieval; mesoscale severe weather',
             'Radar data assimilation (EnKF, WRF-LETKF); thermodynamics and cloud microphysics',
             'Ensemble simulation, ensemble sensitivity analysis (ESA) and k-means clustering',
+            'Convective-cell tracking and probabilistic nowcasting',
             'Arctic atmosphere and vertical atmospheric coupling',
         ],
         'edu': [
@@ -195,6 +196,7 @@ TEXT = {
             '多都卜勒雷達風場與熱動力反演；中尺度劇烈天氣',
             '雷達資料同化（EnKF、WRF-LETKF）；熱動力與雲微物理',
             '系集模擬、系集敏感度分析（ESA）與 k-means 分群',
+            '對流胞追蹤與機率臨近預報',
             '北極大氣與大氣垂直耦合',
         ],
         'edu': [
@@ -243,7 +245,8 @@ research = load('research.yml')
 
 # 研討會依標題關鍵字歸入研究主題（論文則使用 publications.yml 的 topics）
 TOPIC_KW = {
-    'radar': r'Doppler|Polarimetric|Nowcast|Storm-Based|Tracking Error|Convective Cells|S-PolKa|對流胞|雷達資料分析',
+    'radar': r'Doppler|Polarimetric|S-PolKa|雷達資料分析',
+    'tracking': r'Nowcast|Storm-Based|Tracking Error|Convective Cells|對流胞|路徑預報',
     'retrieval': r'Retriev|Barrier-Jet|反演',
     'da': r'Assimilat|同化|Forecast Errors|預報誤差',
     'ensemble': r'Ensemble Simulation|Ensemble Sensitivity|Clustering|k-Means|Cluster Analysis|Unsupervised|Multi-Microphysics Ensemble|系集模擬',

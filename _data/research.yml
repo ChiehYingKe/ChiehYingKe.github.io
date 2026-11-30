@@ -41,6 +41,16 @@
   desc: 以 WRF 進行系集模擬，結合系集敏感度分析（ESA）與 k-means 等非監督式機器學習分群，探討南、北台灣豪雨的動力與熱力控制因子。
   desc_en: Conducting WRF ensemble simulations combined with ensemble sensitivity analysis (ESA) and unsupervised machine-learning clustering such as k-means to explore the dynamic and thermodynamic controls of heavy rainfall in northern and southern Taiwan.
 
+- topic: tracking
+  label: 對流追蹤
+  label_en: Convective Tracking
+  color: navy
+  icon: <circle cx="6" cy="17" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="18" cy="5" r="2"/><path d="M7.5 15.5l3-3M13.5 9.5l3-3" stroke-dasharray="2 2"/>
+  title: 對流追蹤與臨近預報
+  title_en: Convective Tracking & Nowcasting
+  desc: 統計對流胞的生命週期與移動特徵，並以質心追蹤誤差建立機率式臨近預報，作為短延時強降雨預警的參考。
+  desc_en: Characterizing the statistics of convective cells and their motion, and building centroid-based probabilistic nowcasts from tracking errors to support short-duration heavy-rainfall warnings.
+
 - topic: arctic
   label: 北極大氣
   label_en: Arctic

@@ -55,10 +55,6 @@
       desc: AAA-3895-2021
       desc_en: AAA-3895-2021
       url: https://www.webofscience.com/wos/author/record/AAA-3895-2021
-    - title: SSRN 作者頁
-      title_en: SSRN Author Page
-      url: https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=6529005
-
 - group: 野外實驗官網
   group_en: Field Campaign Websites
   color: green

@@ -1,7 +1,7 @@
 # 著作列表。新增一筆：複製一個 "- type:" 區塊並修改。
 # type: journal（期刊）/ preprint（預印本）/ book（專書章節）/ thesis（學位論文）
 # authors 中本人姓名用 <b>…</b> 標示；doi 只填 DOI 號碼，可省略。
-# topics: 對應研究專長（radar 雷達觀測 / retrieval 風場反演 / da 資料同化 / ensemble 系集 / arctic 北極），
+# topics: 對應研究專長（radar 雷達觀測 / retrieval 風場反演 / da 資料同化 / ensemble 系集 / tracking 對流追蹤 / arctic 北極），
 #         研究專長頁會自動列出相關論文。
 # 欄位加上 _en 為英文版文字（沒有就沿用原文）。
 
@@ -15,7 +15,7 @@
 
 - type: journal
   year: 2026
-  topics: [radar]
+  topics: [radar, tracking]
   title: Statistical Characteristics of Convective Cells and Centroid-Based Probability Nowcasts by Tracking Error
   authors: Chung, K.-S., T.-J. Lee, <b>C.-Y. Ke</b>, Y.-H. Tsou, S.-G. Chen, P.-Y. Lin, and T.-S. Huang
   venue: <em>Atmospheric Research</em>, 329, 108548.
