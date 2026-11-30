@@ -366,6 +366,11 @@ def build(lang):
     T['projects'] = [(pr.get('years_zh') if lang == 'zh' and pr.get('years_zh') else pr['years'],
                       f'<b>{e(pick(pr, "title", lang))}</b><br><span class="muted">{e(pick(pr, "funder", lang))}{T["dash"]}{e(pick(pr, "role", lang))}</span>')
                      for pr in load('projects.yml')]
+    T['invited'] = [(t.get('years') or ('Invited' if lang == 'en' else '受邀'),
+                     (f'<b>{e(pick(t, "talk", lang))}</b><br>{e(pick(t, "host", lang))}' if t.get('talk')
+                      else f'<b>{e(pick(t, "host", lang))}</b>')
+                     + f'<span class="muted">{T["dash"]}{e(pick(t, "note", lang))}</span>')
+                    for t in load('invited.yml')]
     T['teaching'] = [(pick(t, 'label', lang) + (f' {t["years"]}' if t.get('years') else ''),
                       f'<b>{e(pick(t, "title", lang))}</b><br><span class="muted">{e(pick(t, "desc", lang))}</span>')
                      for t in load('teaching.yml')]

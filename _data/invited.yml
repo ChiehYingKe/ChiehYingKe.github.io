@@ -1,0 +1,27 @@
+# 受邀演講。網站「關於我」與 CV 共用。
+# 之後可補：years（日期，例如 "2019-05"）、talk / talk_en（講題）。
+# mode：onsite 現場 / online 線上。
+
+- host: 瑞典哥德堡大學
+  host_en: University of Gothenburg, Sweden
+  mode: onsite
+  note: 短期訪問期間受邀演講
+  note_en: Invited seminar during a short-term research visit
+
+- host: 瑞典 Chalmers 理工大學
+  host_en: Chalmers University of Technology, Gothenburg, Sweden
+  mode: onsite
+  note: 短期訪問期間受邀演講
+  note_en: Invited seminar during a short-term research visit
+
+- host: 美國夏威夷大學
+  host_en: University of Hawaiʻi, USA
+  mode: online
+  note: 受邀線上演講
+  note_en: Invited online seminar
+
+- host: 東吳大學 統計學研究所
+  host_en: Graduate Institute of Statistics, Soochow University, Taiwan
+  mode: onsite
+  note: 受邀演講
+  note_en: Invited talk
