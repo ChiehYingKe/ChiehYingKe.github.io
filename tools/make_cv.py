@@ -367,7 +367,8 @@ def build(lang):
                 f'<li><span class="yr">{e(str(a))}</span><div>{b}</div></li>' for a, b in T[key]) + '</ol>'))
     parts.append(section('journal', H['journal'] + f' <span class="note">{T["pub_note"]}</span>', pub_rows('journal', 'J')))
     parts.append(section('book', H['book'], pub_rows('book', 'B')))
-    parts.append(section('preprint', H['preprint'], pub_rows('preprint', 'P')))
+    if any(p['type'] == 'preprint' for p in pubs):
+        parts.append(section('preprint', H['preprint'], pub_rows('preprint', 'P')))
     parts.append(section('thesis', H['thesis'], pub_rows('thesis', 'T')))
     if awards:
         parts.append(section('awards', H['awards'], '<ol class="list">' + ''.join(

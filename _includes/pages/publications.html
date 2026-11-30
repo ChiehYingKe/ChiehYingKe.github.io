@@ -5,7 +5,7 @@
     <div class="filter-row">
       <div class="filter" role="tablist" data-key="type">
         <button class="on" data-f="all">{{ L.all }}</button>
-        {% for t in types %}<button data-f="{{ t }}">{{ L[t] }}</button>{% endfor %}
+        {% for t in types %}{% assign nt = site.data.publications | where: "type", t | size %}{% if nt > 0 %}<button data-f="{{ t }}">{{ L[t] }}</button>{% endif %}{% endfor %}
       </div>
       <div class="filter topics" role="tablist" data-key="topics">
         <button class="on" data-f="all">{{ L.all_topics }}</button>

@@ -15,6 +15,14 @@
 
 - type: journal
   year: 2026
+  topics: [radar]
+  title: Statistical Characteristics of Convective Cells and Centroid-Based Probability Nowcasts by Tracking Error
+  authors: Chung, K.-S., T.-J. Lee, <b>C.-Y. Ke</b>, Y.-H. Tsou, S.-G. Chen, P.-Y. Lin, and T.-S. Huang
+  venue: <em>Atmospheric Research</em>, 329, 108548.
+  doi: 10.1016/j.atmosres.2025.108548
+
+- type: journal
+  year: 2026
   topics: [da]
   title: Evaluating the Impact of Temperature Data Assimilation on the Microphysical Evolution of Convective Precipitation Systems
   authors: <b>Ke, C.-Y.</b>, and K.-S. Chung
@@ -51,15 +59,6 @@
   authors: <b>Ke, C.-Y.</b>, K.-S. Chung, T.-C. Chen Wang, and Y.-C. Liou
   venue: "<em>Tellus A: Dynamic Meteorology and Oceanography</em>, 71, 1–21."
   doi: 10.1080/16000870.2019.1571369
-
-- type: preprint
-  year: 預印本
-  year_en: Preprint
-  topics: [radar]
-  title: Statistical Characteristics of Convective Cells and Centroid-Based Probability Nowcasts by Tracking Error
-  authors: Chung, K.-S., T.-J. Lee, <b>C.-Y. Ke</b>, Y.-H. Tsou, S.-G. Chen, P.-Y. Lin, and T.-S. Huang
-  venue: <em>SSRN</em>.
-  doi: 10.2139/ssrn.4736353
 
 - type: book
   year: 2023

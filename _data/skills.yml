@@ -17,8 +17,8 @@
   title_en: Radar Data Analysis
   items: [多都卜勒雷達風場反演（WISSDOM）, 熱動力場反演（TPTRS）, 雙偏極化參數分析, 雷達資料品管（Rakit）, 對流胞追蹤與機率臨近預報]
   items_en: [Multiple-Doppler wind retrieval (WISSDOM), Thermodynamic retrieval (TPTRS), Dual-polarization analysis, Radar data quality control (Rakit), Storm tracking & probabilistic nowcasting]
-  evidence: 梅雨鋒面、地形噴流與北台灣豪雨個案分析（Tellus A 2019、MWR 2025）；對流胞統計與機率臨近預報（SSRN 預印本）
-  evidence_en: Mei-Yu front, barrier jet and heavy-rain case studies (Tellus A 2019; MWR 2025); convective-cell nowcasting (SSRN preprint)
+  evidence: 梅雨鋒面、地形噴流與北台灣豪雨個案分析（Tellus A 2019、MWR 2025）；對流胞統計與機率臨近預報（Atmospheric Research 2026）
+  evidence_en: Mei-Yu front, barrier jet and heavy-rain case studies (Tellus A 2019; MWR 2025); convective-cell nowcasting (Atmospheric Research 2026)
 
 - key: da
   color: amber
