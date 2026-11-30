@@ -6,44 +6,50 @@
       {% if lang == 'en' %}
       <h2>Biography</h2>
       <p>
-        I am a Postdoctoral Research Fellow at the Radar Laboratory, Department of Atmospheric Sciences,
-        National Central University (NCU), Taiwan. I received my B.S. and Ph.D. (2022) in Atmospheric Sciences and my M.S. from the
-        Graduate Institute of Atmospheric Physics, all at NCU, and have worked in radar meteorology throughout — connecting radar observations with
-        numerical weather prediction.
+        I am a radar meteorologist and Postdoctoral Research Fellow at the Radar Laboratory, Department of Atmospheric
+        Sciences, National Central University (NCU), Taiwan. I received my B.S. and Ph.D. (2022) in Atmospheric Sciences
+        and my M.S. from the Graduate Institute of Atmospheric Physics, all at NCU. Since 2012 my work has connected
+        radar observations with numerical weather prediction — from collecting data in the field to turning it into better
+        forecasts of heavy rainfall.
       </p>
       <p>
-        <strong>In the field</strong>, I have taken part in {{ n_camp }} deployments of the <a href="https://radar.atm.ncu.edu.tw/topics/team-r" target="_blank" rel="noopener">TEAM-R mobile radar</a> since 2014,
-        responsible for site survey, system setup, radar operation and data analysis. These include <a href="https://rain.as.ntu.edu.tw/TAHOPE/TAHOPE-home.html" target="_blank" rel="noopener">TAHOPE</a>, YESRain
-        and TASSE in Taiwan, the <a href="https://science.nasa.gov/science-org-term/eo-field-campaigns-international-collaborative-experiments-for-pyeongchang-2018-olympic-and-paralympic-winter-games-ice-pop" target="_blank" rel="noopener">ICE-POP campaign</a> for the PyeongChang 2018 Winter Olympics in Korea, FAOSE 2025 and
-        CITEWARM 2026.
+        <strong>Field observation.</strong> I have taken part in {{ n_camp }} field deployments since 2014 with the
+        <a href="https://radar.atm.ncu.edu.tw/topics/team-r" target="_blank" rel="noopener">TEAM-R mobile dual-polarization radar</a> and the NCU C-POL radar — handling site survey, system setup,
+        radar operation and scan-strategy testing, as well as surface weather stations and mini-radiosonde launches.
+        Campaigns include <a href="https://rain.as.ntu.edu.tw/TAHOPE/TAHOPE-home.html" target="_blank" rel="noopener">TAHOPE</a>, YESRain and TASSE in Taiwan, the <a href="https://science.nasa.gov/science-org-term/eo-field-campaigns-international-collaborative-experiments-for-pyeongchang-2018-olympic-and-paralympic-winter-games-ice-pop" target="_blank" rel="noopener">ICE-POP campaign</a> for the PyeongChang 2018
+        Winter Olympics in Korea, FAOSE 2025 and CITEWARM 2026; I have also deployed instruments in the Arctic.
       </p>
       <p>
-        <strong>In research</strong>, I retrieve three-dimensional winds and thermodynamic fields from multiple-Doppler
-        radars to study Mei-Yu fronts, barrier jets and heavy rainfall over northern Taiwan; assimilate radar data
-        together with retrieved temperature and water vapour in EnKF / WRF-LETKF systems to evaluate their impact on
-        cloud microphysics and quantitative precipitation forecasts; and combine WRF ensemble simulations with
-        ensemble sensitivity analysis and k-means clustering to reveal what controls heavy rainfall.
+        <strong>Research.</strong> I retrieve three-dimensional winds (WISSDOM) and thermodynamic fields (TPTRS) from
+        quality-controlled (Rakit) multiple-Doppler radar data to study Mei-Yu fronts, barrier jets and heavy rainfall over
+        northern Taiwan. My Ph.D. developed the assimilation of retrieved thermodynamic fields together with radar data in
+        WRF-LETKF, and I continue to evaluate how temperature and water-vapour assimilation shapes cloud microphysics and
+        quantitative precipitation forecasts. I also combine WRF ensemble simulations with ensemble sensitivity analysis and
+        k-means clustering to reveal the dynamic and thermodynamic controls of extreme rainfall, running these workflows on
+        HPC systems.
       </p>
       <p>
-        I have published {{ n_journal }} journal papers, mainly in <em>Monthly Weather Review</em>{% if n_review > 0 %}
-        ({{ n_review }} more under review){% endif %}, and {{ n_book }} book chapter, and given {{ n_conf }} conference
-        presentations in {{ n_countries }} countries, including the AMS Conference on Radar Meteorology, ERAD and AOGS;
-        I received the NCU President's Scholarship (2019–20), the Dean's Award of the College of Earth Sciences (2021–22) and an Outstanding Award (Ph.D. category) at the 2019 Taiwan Geosciences Assembly. I now also work with the
-        <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">Taiwan Polar Institute (TaiPI)</a>
-        on vertical atmospheric coupling in the Arctic, extending my research toward polar climate change.
+        <strong>Projects.</strong> I have contributed to {{ site.data.projects | size }} funded projects, including two NSTC
+        projects (2024–2025) on statistical clustering for predicting and interpreting extreme weather, and on Arctic–Taiwan
+        teleconnections and vertical atmospheric coupling with the
+        <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">Taiwan Polar Institute (TaiPI)</a>, as well as Central Weather Bureau projects on the data-assimilation
+        benefits of advanced observing systems and boundary-layer observation facilities (2021–2023).
+      </p>
+      <p>
+        <strong>Output &amp; recognition.</strong> I have published {{ n_journal }} journal papers, mainly in
+        <em>Monthly Weather Review</em>{% if n_review > 0 %} ({{ n_review }} more under review){% endif %}, and {{ n_book }} book
+        chapter, and given {{ n_conf }} conference presentations in {{ n_countries }} countries, including the AMS Conference
+        on Radar Meteorology, ERAD and AOGS. Honours include the NCU President's Scholarship (2019–20), the Dean's Award of the
+        College of Earth Sciences (2021–22) and an Outstanding Award (Ph.D. category) at the 2019 Taiwan Geosciences Assembly.
+        Going forward, I aim to extend radar-based understanding of extreme rainfall toward polar and climate-change research.
       </p>
       {% else %}
       <h2>個人簡介</h2>
-      <p>我是國立中央大學大氣科學學系雷達實驗室的博士後研究員。學士與博士（2022 年）畢業於中央大學大氣科學學系，碩士畢業於中央大學大氣物理研究所，一路專注於雷達氣象，研究串連雷達觀測與數值天氣預報。</p>
-      <p><strong>在野外觀測方面</strong>，自 2014 年起參與<a href="https://radar.atm.ncu.edu.tw/topics/team-r" target="_blank" rel="noopener">TEAM-R 移動式雷達</a>觀測共 {{ n_camp }} 次，負責場址勘查、系統架設、雷達操作與資料分析，包括 <a href="https://rain.as.ntu.edu.tw/TAHOPE/TAHOPE-home.html" target="_blank" rel="noopener">TAHOPE</a>、YESRain、TASSE 等台灣大型觀測實驗、韓國平昌冬奧 <a href="https://science.nasa.gov/science-org-term/eo-field-campaigns-international-collaborative-experiments-for-pyeongchang-2018-olympic-and-paralympic-winter-games-ice-pop" target="_blank" rel="noopener">ICE-POP</a> 國際實驗，以及 2025 FAOSE 與 2026 CITEWARM。</p>
-      <p><strong>在研究方面</strong>，以多都卜勒雷達反演三維風場與熱動力場，分析梅雨鋒面、地形噴流與北台灣豪雨的演變機制；在 EnKF / WRF-LETKF 系統中同化雷達觀測與反演的溫度、水氣，評估其對雲微物理與定量降水預報的影響；並以 WRF 系集模擬結合系集敏感度分析（ESA）與 k-means 分群，解析豪雨的動力與熱力控制因子。</p>
-      <p>
-        已發表期刊論文 {{ n_journal }} 篇，主要刊登於 <em>Monthly Weather Review</em>{% if n_review > 0 %}（另 {{ n_review }} 篇審查中）{% endif %}，
-        專書章節 {{ n_book }} 篇，並於 AMS 雷達氣象研討會、ERAD、AOGS 等國內外會議發表 {{ n_conf }} 篇，足跡遍及 {{ n_countries }} 個國家；
-        曾獲中央大學校長獎學金（108 學年度）、地球科學學院院長獎（110 學年度）及 2019 臺灣地球科學聯合學術研討會博士班特優。目前也參與
-        <a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">中央大學台灣極地研究中心（TaiPI）</a>的北極大氣垂直耦合研究，
-        將研究延伸至極區氣候變遷。
-      </p>
+      <p>我是雷達氣象研究者，現為國立中央大學大氣科學學系雷達實驗室博士後研究員。學士與博士（2022 年）畢業於中央大學大氣科學學系，碩士畢業於中央大學大氣物理研究所。自 2012 年起投入雷達氣象研究，工作串連雷達觀測與數值天氣預報——從野外取得資料，到將觀測轉化為更好的豪雨預報。</p>
+      <p><strong>野外觀測</strong>：自 2014 年起參與野外觀測共 {{ n_camp }} 次，操作<a href="https://radar.atm.ncu.edu.tw/topics/team-r" target="_blank" rel="noopener">TEAM-R 移動式雙偏極化雷達</a>與 NCU C-POL 雷達，負責場址勘查、系統架設、雷達操作與掃描策略測試，並架設地面觀測站、施放微型探空氣球。參與的實驗包括 <a href="https://rain.as.ntu.edu.tw/TAHOPE/TAHOPE-home.html" target="_blank" rel="noopener">TAHOPE</a>、YESRain、TASSE 等台灣大型觀測實驗、韓國平昌冬奧 <a href="https://science.nasa.gov/science-org-term/eo-field-campaigns-international-collaborative-experiments-for-pyeongchang-2018-olympic-and-paralympic-winter-games-ice-pop" target="_blank" rel="noopener">ICE-POP</a> 國際實驗、2025 FAOSE 與 2026 CITEWARM，也曾赴北極架設極地觀測儀器。</p>
+      <p><strong>研究</strong>：以經品管（Rakit）的多都卜勒雷達資料反演三維風場（WISSDOM）與熱動力場（TPTRS），分析梅雨鋒面、地形噴流與北台灣豪雨的演變機制。博士論文建立 WRF-LETKF 同化反演熱動力場與雷達資料的方法，並持續評估溫度與水氣同化對雲微物理與定量降水預報的影響；同時以 WRF 系集模擬結合系集敏感度分析（ESA）與 k-means 分群，解析極端降雨的動力與熱力控制因子，相關計算於高效能運算（HPC）環境執行。</p>
+      <p><strong>研究計畫</strong>：曾參與 {{ site.data.projects | size }} 項研究計畫，包括 2024–2025 年兩項國科會助攻計畫——以統計分群演算法預測與解釋極端天氣，以及與<a href="https://taipi.ncu.edu.tw/" target="_blank" rel="noopener">中央大學台灣極地研究中心（TaiPI）</a>合作的北極與台灣遙相關、大氣垂直耦合觀測與模擬研究；以及 2021–2023 年中央氣象局「先進觀測設備資料同化效益評估」與「大氣邊界層觀測設施建置與效益評估」計畫。</p>
+      <p><strong>成果與榮譽</strong>：已發表期刊論文 {{ n_journal }} 篇，主要刊登於 <em>Monthly Weather Review</em>{% if n_review > 0 %}（另 {{ n_review }} 篇審查中）{% endif %}，專書章節 {{ n_book }} 篇，並於 AMS 雷達氣象研討會、ERAD、AOGS 等國內外會議發表 {{ n_conf }} 篇，足跡遍及 {{ n_countries }} 個國家；曾獲中央大學校長獎學金（108 學年度）、地球科學學院院長獎（110 學年度）及 2019 臺灣地球科學聯合學術研討會博士班特優。未來希望將雷達對極端降雨的研究延伸至極區大氣與氣候變遷。</p>
       {% endif %}
       <div class="cv-buttons">
         {% if lang == 'en' %}
