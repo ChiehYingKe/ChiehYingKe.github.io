@@ -159,7 +159,7 @@ TEXT = {
         ],
         # 之後補充：每筆 (年份, 內容)；空白時該段落不會出現
         'invited': [], 'projects': [], 'teaching': [], 'review': [],
-        'h_extra': {'invited': 'Invited Talks', 'projects': 'Research Projects', 'teaching': 'Teaching', 'review': 'Professional Service — Journal Reviewer'},
+        'h_extra': {'invited': 'Invited Talks', 'projects': 'Research Projects', 'teaching': 'Teaching, Mentoring & Academic Visits', 'review': 'Professional Service — Journal Reviewer'},
         'sep': ', ', 'dash': ' — ',
     },
     'zh': {
@@ -215,7 +215,7 @@ TEXT = {
             ('語言', '中文（母語）、台語、英文'),
         ],
         'invited': [], 'projects': [], 'teaching': [], 'review': [],
-        'h_extra': {'invited': '受邀演講', 'projects': '研究計畫參與', 'teaching': '教學經驗', 'review': '學術服務：期刊審稿'},
+        'h_extra': {'invited': '受邀演講', 'projects': '研究計畫參與', 'teaching': '教學、指導與學術交流', 'review': '學術服務：期刊審稿'},
         'sep': '，', 'dash': '｜',
     },
 }
@@ -366,6 +366,9 @@ def build(lang):
     T['projects'] = [(pr.get('years_zh') if lang == 'zh' and pr.get('years_zh') else pr['years'],
                       f'<b>{e(pick(pr, "title", lang))}</b><br><span class="muted">{e(pick(pr, "funder", lang))}{T["dash"]}{e(pick(pr, "role", lang))}</span>')
                      for pr in load('projects.yml')]
+    T['teaching'] = [(pick(t, 'label', lang) + (f' {t["years"]}' if t.get('years') else ''),
+                      f'<b>{e(pick(t, "title", lang))}</b><br><span class="muted">{e(pick(t, "desc", lang))}</span>')
+                     for t in load('teaching.yml')]
     for key in ['projects', 'invited', 'teaching', 'review']:
         if T[key]:
             parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(

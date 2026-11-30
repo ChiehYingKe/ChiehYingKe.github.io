@@ -1,0 +1,43 @@
+# 教學、指導與學術交流。網站「關於我」與 CV 共用。
+# kind：visit / teach / ta / mentor；label 為左欄類別；title / desc 為中文，_en 為英文。
+# 有年份時可加 years（例如 "2019"），會顯示在類別之後。
+
+- kind: visit
+  label: 學術訪問
+  label_en: Visit
+  title: 瑞典哥德堡 短期學術訪問
+  title_en: Short-term research visit, Gothenburg, Sweden
+  desc: 國際學術交流與研究合作
+  desc_en: International academic exchange and research collaboration
+
+- kind: teach
+  label: 教學
+  label_en: Teaching
+  title: 大氣科學系 數值模擬 WRF 模式教學
+  title_en: WRF model instruction for numerical simulation, Department of Atmospheric Sciences
+  desc: 教授 WRF 模式的設定、執行與模擬結果分析
+  desc_en: Teaching WRF model configuration, execution and analysis of simulation output
+
+- kind: mentor
+  label: 研究指導
+  label_en: Mentoring
+  title: 指導碩士生：2017 年豪雨個案之系集統計分析研究
+  title_en: "Mentoring an M.S. student: ensemble statistical analysis of a 2017 heavy-rainfall event"
+  desc: 帶領研究規劃、系集資料分析與結果討論
+  desc_en: Guiding research design, ensemble data analysis and interpretation of results
+
+- kind: ta
+  label: 課程助教
+  label_en: TA
+  title: 大學部「大氣科學概論」課程助教（多年）
+  title_en: Teaching Assistant, Introduction to Atmospheric Sciences (undergraduate; multiple years)
+  desc: 課堂協助、作業與考試批改、課後輔導
+  desc_en: Class support, grading of assignments and exams, tutoring
+
+- kind: ta
+  label: 課程助教
+  label_en: TA
+  title: 「雲微物理」課程助教（一年）
+  title_en: Teaching Assistant, Cloud Microphysics (one year)
+  desc: 課堂協助、作業與考試批改
+  desc_en: Class support and grading of assignments and exams

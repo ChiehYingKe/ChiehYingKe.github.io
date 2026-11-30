@@ -53,12 +53,12 @@
 - key: comm
   color: green
   icon: <rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>
-  title: 研究執行與溝通
-  title_en: Research Management & Communication
-  items: [國科會／氣象局計畫執行, 期中／期末報告撰寫, 英文期刊論文撰寫, 國際研討會口頭／海報發表]
-  items_en: [NSTC / CWB project execution, Project reports, English journal writing, International conference presentations]
-  evidence: 參與 5 項研究計畫；36 篇研討會發表（23 篇國際、8 個國家），含 AMS 雷達氣象研討會 5 次
-  evidence_en: 5 research projects; 36 presentations (23 international, 8 countries), incl. 5 AMS Radar Conferences
+  title: 研究執行、教學與溝通
+  title_en: Research Management, Teaching & Communication
+  items: [國科會／氣象局計畫執行, 期中／期末報告撰寫, 英文期刊論文撰寫, 國際研討會口頭／海報發表, WRF 模式教學, 課程助教, 碩士生研究指導]
+  items_en: [NSTC / CWB project execution, Project reports, English journal writing, International conference presentations, WRF model teaching, Teaching assistance, M.S. student mentoring]
+  evidence: 參與 5 項研究計畫；36 篇研討會發表（23 篇國際、8 個國家），含 AMS 雷達氣象研討會 5 次；瑞典哥德堡短期訪問
+  evidence_en: 5 research projects; 36 presentations (23 international, 8 countries), incl. 5 AMS Radar Conferences; short-term visit to Gothenburg, Sweden
 
 - key: lang
   color: blue

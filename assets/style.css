@@ -290,6 +290,12 @@ p { margin: 0 0 1em; }
 .pj-funder { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--teal); margin-bottom: 4px; }
 .projects strong { display: block; font-size: 15.5px; line-height: 1.55; }
 .pj-role { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.teaching li { --tk: var(--blue); border-left-color: var(--tk); }
+.teaching .pj-when { color: var(--tk); }
+.teaching .pj-when small { display: block; font-weight: 600; color: var(--muted); }
+.teaching .tk-visit { --tk: var(--coral); }
+.teaching .tk-mentor { --tk: var(--green); }
+.teaching .tk-ta { --tk: var(--amber); }
 .awards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .awards li { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr; column-gap: 12px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--amber); border-radius: var(--radius); }
 .aw-icon { grid-row: span 2; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--amber) 15%, transparent); }
