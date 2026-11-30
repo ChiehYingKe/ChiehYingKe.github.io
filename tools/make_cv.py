@@ -120,7 +120,7 @@ TEXT = {
         'summary': (
             'Radar meteorologist turning observations into better forecasts of heavy rainfall, working in radar meteorology since 2012. '
             f"Field experience from {S['camps']} deployments with the TEAM-R mobile dual-polarization radar and the NCU C-POL radar "
-            '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM) and Arctic instrument deployment. '
+            '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM), and on-site instrument deployment in the Arctic. '
             'Research combines multiple-Doppler wind (WISSDOM) and thermodynamic (TPTRS) retrieval, radar data assimilation '
             '(EnKF / WRF-LETKF) of radar and retrieved temperature and water vapour, and ensemble sensitivity analysis with k-means '
             f"clustering. Contributor to {N_PROJ} NSTC, CWB and MOE projects, including Arctic research with the Taiwan Polar Institute. "
@@ -177,7 +177,7 @@ TEXT = {
         'summary': (
             '專長雷達氣象，自 2012 年起投入研究，致力將觀測轉化為更好的豪雨預報。'
             f"操作 TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達參與野外觀測 {S['camps']} 次"
-            '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM），並參與極地觀測儀器架設。'
+            '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM），並曾赴北極架設極地觀測儀器。'
             '研究結合多都卜勒風場（WISSDOM）與熱動力（TPTRS）反演、雷達與反演溫度／水氣之資料同化（EnKF / WRF-LETKF），'
             f"以及系集敏感度分析與 k-means 分群。參與國科會、中央氣象局與教育部計畫 {N_PROJ} 項，包括與台灣極地研究中心合作之北極研究。"
             f"已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 <em>Monthly Weather Review</em>；"
