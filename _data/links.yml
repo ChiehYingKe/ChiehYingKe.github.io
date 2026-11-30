@@ -76,11 +76,11 @@
       desc: 收錄 CITE-WARM 2026 等台灣野外觀測實驗
       desc_en: Catalog of Taiwan field experiments, including CITE-WARM 2026
       url: https://exp.pccu.edu.tw/
-    - title: TEAM-R 移動式雷達：現況與過往計畫
-      title_en: TEAM-R Mobile Radar — Status and Programs
-      desc: 中央大學雷達氣象實驗室 TEAM-R 參與的觀測計畫
-      desc_en: Field programs supported by the NCU TEAM-R mobile radar
-      url: https://radar.atm.ncu.edu.tw/team-r-affairs/team-r-status-and-programs
+    - title: TEAM-R 移動式雷達
+      title_en: TEAM-R Mobile Radar
+      desc: 中央大學雷達氣象實驗室 TEAM-R 移動式雙偏極化都卜勒雷達
+      desc_en: NCU Radar Meteorology Lab's TEAM-R mobile dual-polarization Doppler radar
+      url: https://radar.atm.ncu.edu.tw/topics/team-r
     - title: ICE-POP 2018 平昌冬奧觀測實驗（NASA 計畫頁面）
       title_en: ICE-POP 2018 PyeongChang Winter Olympics Campaign (NASA page)
       url: https://science.nasa.gov/science-org-term/eo-field-campaigns-international-collaborative-experiments-for-pyeongchang-2018-olympic-and-paralympic-winter-games-ice-pop
