@@ -20,7 +20,6 @@
   where_en: "Minxiong levee, Chiayi"
   lat: 23.55
   lng: 120.42
-  url: https://exp.pccu.edu.tw/
 
 - when: 2025.04.16
   type: training
@@ -58,7 +57,6 @@
   where_en: "Lanyang Campus, Tamkang University, Yilan"
   lat: 24.8
   lng: 121.73
-  url: https://atmos.pccu.edu.tw/asWeb/wp-content/uploads/2021/03/2020%E5%AE%9C%E8%98%AD%E5%8A%87%E7%83%88%E9%99%8D%E9%9B%A8%E5%AF%A6%E9%A9%97%E7%B0%A1%E4%BB%8B-%E6%B0%A3%E8%B1%A1%E5%AD%B8%E6%9C%8362%E6%9C%9F%E6%9C%83%E5%88%8A%E5%B0%88%E9%A1%8C.pdf
 
 - when: 2021.11.18
   type: heavyrain
@@ -68,7 +66,6 @@
   where_en: "Lanyang Campus, Tamkang University, Yilan"
   lat: 24.8
   lng: 121.73
-  url: https://atmos.pccu.edu.tw/asWeb/wp-content/uploads/2021/03/2020%E5%AE%9C%E8%98%AD%E5%8A%87%E7%83%88%E9%99%8D%E9%9B%A8%E5%AF%A6%E9%A9%97%E7%B0%A1%E4%BB%8B-%E6%B0%A3%E8%B1%A1%E5%AD%B8%E6%9C%8362%E6%9C%9F%E6%9C%83%E5%88%8A%E5%B0%88%E9%A1%8C.pdf
 
 - when: 2021.11.01 — 11.04
   type: heavyrain
@@ -78,7 +75,6 @@
   where_en: "Lanyang Campus, Tamkang University, Yilan"
   lat: 24.8
   lng: 121.73
-  url: https://atmos.pccu.edu.tw/asWeb/wp-content/uploads/2021/03/2020%E5%AE%9C%E8%98%AD%E5%8A%87%E7%83%88%E9%99%8D%E9%9B%A8%E5%AF%A6%E9%A9%97%E7%B0%A1%E4%BB%8B-%E6%B0%A3%E8%B1%A1%E5%AD%B8%E6%9C%8362%E6%9C%9F%E6%9C%83%E5%88%8A%E5%B0%88%E9%A1%8C.pdf
 
 - when: 2020.11.19 — 11.23
   type: heavyrain
@@ -88,7 +84,6 @@
   where_en: "Lanyang Campus, Tamkang University, Yilan"
   lat: 24.8
   lng: 121.73
-  url: https://atmos.pccu.edu.tw/asWeb/wp-content/uploads/2021/03/2020%E5%AE%9C%E8%98%AD%E5%8A%87%E7%83%88%E9%99%8D%E9%9B%A8%E5%AF%A6%E9%A9%97%E7%B0%A1%E4%BB%8B-%E6%B0%A3%E8%B1%A1%E5%AD%B8%E6%9C%8362%E6%9C%9F%E6%9C%83%E5%88%8A%E5%B0%88%E9%A1%8C.pdf
 
 - when: 2020.09.24
   type: training
