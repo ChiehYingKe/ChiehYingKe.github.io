@@ -400,6 +400,9 @@ p { margin: 0 0 1em; }
 .camp-when { font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 18px; text-align: right; font-variant-numeric: tabular-nums; line-height: 1.4; }
 .camp-card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--t); border-radius: 12px; padding: 14px 20px; transition: box-shadow .2s, transform .2s; }
 .camp-card h3 { font-size: 16px; margin: 6px 0 2px; }
+.camp-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--t) 55%, transparent); text-underline-offset: 3px; }
+.camp-link:hover { color: var(--t); }
+.camp-link .ext { font-size: .8em; margin-left: 3px; color: var(--t); }
 .camp-card p { margin: 0; font-size: 14px; color: var(--muted); }
 .camp-list li.hl .camp-card { box-shadow: 0 8px 24px color-mix(in srgb, var(--t) 30%, transparent); transform: translateX(4px); }
 .camp-list li.dim { opacity: .3; }
