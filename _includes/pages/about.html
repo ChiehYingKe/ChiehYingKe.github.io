@@ -95,6 +95,20 @@
     </ol>
     {% endif %}
 
+    <h2 class="awards-h">{% if lang == 'en' %}Research Projects{% else %}研究計畫參與{% endif %}</h2>
+    <ol class="projects">
+      {% for pr in site.data.projects %}
+      <li>
+        <span class="pj-when">{% if lang == 'zh' and pr.years_zh %}{{ pr.years_zh }}{% else %}{{ pr.years }}{% endif %}</span>
+        <div>
+          <span class="pj-funder">{% if lang == 'en' %}{{ pr.funder_en }}{% else %}{{ pr.funder }}{% endif %}</span>
+          <strong>{% if lang == 'en' %}{{ pr.title_en }}{% else %}{{ pr.title }}{% endif %}</strong>
+          <span class="pj-role">{% if lang == 'en' %}{{ pr.role_en }}{% else %}{{ pr.role }}{% endif %}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
     <h2 class="awards-h">{% if lang == 'en' %}Awards &amp; Honors{% else %}獲獎紀錄{% endif %}</h2>
     <ul class="awards">
       {% for a in site.data.awards %}

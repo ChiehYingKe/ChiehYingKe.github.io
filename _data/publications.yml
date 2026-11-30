@@ -70,6 +70,17 @@
   doi: 10.1007/978-3-031-40567-9_9
 
 - type: thesis
+  year: 2022
+  topics: [da, retrieval]
+  title: "WRF-LETKF系統同化反演熱動力場與雷達資料：鋒面雨帶個案之分析探討"
+  title_en: "Assimilating Retrieved Thermodynamic Fields and Radar Data with the WRF-LETKF System: Analysis of a Frontal Rainband Case"
+  authors: "<b>柯緁盈</b>（指導教授：鍾高陞）"
+  authors_en: "<b>Ke, C.-Y.</b> (advisor: K.-S. Chung)"
+  venue: 國立中央大學 大氣科學學系 博士論文
+  venue_en: Ph.D. Dissertation, Department of Atmospheric Sciences, National Central University (in Chinese)
+  url: https://ncu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991010975834906773&context=L&vid=886UST_NCU:886UST_NCU&lang=zh-tw
+
+- type: thesis
   year: 2014
   topics: [radar, retrieval]
   title: 2012年梅雨期間6月11日台灣北部豪大雨個案雷達資料分析

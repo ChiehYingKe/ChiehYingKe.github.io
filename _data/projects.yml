@@ -1,0 +1,43 @@
+# 研究計畫參與（由新到舊）。網站「關於我」與 CV 共用。
+# years：年份；funder / title / role 為中文，_en 為英文。
+
+- years: 2024–2025
+  funder: 國科會助攻計畫
+  funder_en: NSTC
+  title: 「Innovative Approaches in Statistics for Climate Change and Extreme Events」之 Topic 3「Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events」
+  title_en: "Topic 3: Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events, of “Innovative Approaches in Statistics for Climate Change and Extreme Events”"
+  role: 研究執行、計畫期中報告
+  role_en: Research and interim reports
+
+- years: 2024–2025
+  funder: 國科會助攻計畫
+  funder_en: NSTC
+  title: 「北極研究聯合助攻：北極加速暖化之機制與環境衝擊跨域整合研究」子計畫二「氣候變遷下北極與台灣地區之遙相關—大氣垂直耦合之觀測與模擬分析：極區觀測儀器之建置與監測」
+  title_en: "Subproject 2 — Arctic–Taiwan Teleconnections under Climate Change: Observation and Simulation of Vertical Atmospheric Coupling (Deployment and Monitoring of Polar Instruments), of the joint Arctic research project on the mechanisms and environmental impacts of accelerated Arctic warming"
+  role: 極地野外儀器架設、計畫期中報告
+  role_en: Polar field instrument deployment and interim reports
+
+- years: 2022–2023
+  funder: 中央氣象局委託計畫
+  funder_en: Central Weather Bureau (contract)
+  title: 先進觀測設備資料同化效益評估
+  title_en: Assessment of the Data Assimilation Benefits of Advanced Observing Instruments
+  role: 研究執行、計畫期末報告
+  role_en: Research and final reports
+
+- years: "2021"
+  funder: 中央氣象局委託計畫
+  funder_en: Central Weather Bureau (contract)
+  title: 大氣邊界層觀測設施建置與效益評估（1/2）
+  title_en: Construction and Benefit Evaluation of Atmospheric Boundary Layer Observation Facilities (1/2)
+  role: 研究執行、計畫期末報告
+  role_en: Research and final report
+
+- years: 2009–10
+  years_zh: 98 學年度
+  funder: 教育部顧問室
+  funder_en: MOE Advisory Office
+  title: 大學跨學門科學人才培育銜接計畫
+  title_en: University Interdisciplinary Science Talent Cultivation Bridging Program
+  role: 計畫參與（大學部）
+  role_en: Undergraduate participant

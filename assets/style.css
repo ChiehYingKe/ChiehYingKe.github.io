@@ -264,7 +264,13 @@ p { margin: 0 0 1em; }
 .steps p { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 
 .awards-h { margin-top: 44px; }
-.awards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.projects li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 12px; }
+.pj-when { font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; }
+.pj-funder { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--teal); margin-bottom: 4px; }
+.projects strong { display: block; font-size: 15.5px; line-height: 1.55; }
+.pj-role { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.awards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .awards li { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr; column-gap: 12px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--amber); border-radius: var(--radius); }
 .aw-icon { grid-row: span 2; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--amber) 15%, transparent); }
 .aw-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--amber); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -532,6 +538,7 @@ p { margin: 0 0 1em; }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .tiles, .skill-grid, .steps, .awards { grid-template-columns: 1fr; }
+  .projects li { grid-template-columns: 1fr; gap: 4px; }
   .page-head { padding: 44px 0 40px; }
   .head-rings { width: 200px; height: 200px; right: -70px; }
   .section { padding: 44px 0; }

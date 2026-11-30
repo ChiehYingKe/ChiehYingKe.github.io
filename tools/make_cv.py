@@ -352,6 +352,10 @@ def build(lang):
         for yr, en_, zh, n in GROUPED) + '</ol>'
     parts.append(section('field', H['field'], field))
 
+    T = dict(T)
+    T['projects'] = [(pr.get('years_zh') if lang == 'zh' and pr.get('years_zh') else pr['years'],
+                      f'<b>{e(pick(pr, "title", lang))}</b><br><span class="muted">{e(pick(pr, "funder", lang))}{T["dash"]}{e(pick(pr, "role", lang))}</span>')
+                     for pr in load('projects.yml')]
     for key in ['projects', 'invited', 'teaching', 'review']:
         if T[key]:
             parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(
