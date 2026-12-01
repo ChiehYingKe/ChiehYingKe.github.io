@@ -420,20 +420,22 @@ def build(lang):
 :root {{ --navy: #0b2545; --teal: #0f9b8e; --blue: #1f6fb2; --coral: #e0573a; --amber: #d98e04; --muted: #5b6878; --line: #dbe3ec; --soft: #f1f6f9; }}
 body {{ font-family: {fonts}; color: #1a2433; font-size: 9.4pt; line-height: {lh}; margin: 0; }}
 header {{ display: grid; grid-template-columns: {'96px ' if SHOW_PHOTO else ''}1fr; gap: 18px; align-items: center;
-  padding: 14px 16px; border-radius: 12px; color: #fff;
-  background: linear-gradient(120deg, #0b2545 0%, #13406b 60%, #0f7f78 100%); }}
-.photo {{ width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); }}
-h1 {{ font-size: 21pt; margin: 0; letter-spacing: .2px; line-height: 1.15; white-space: nowrap; }}
-h1 small {{ font-size: 11.5pt; font-weight: 500; opacity: .8; margin-left: 8px; }}
-.role-line {{ margin: 4px 0 0; font-weight: 600; color: #8fe3d8; }}
-.unit {{ margin: 1px 0 0; color: #d2deeb; font-size: 8.8pt; }}
-.contact {{ font-size: 8.2pt; line-height: 1.5; color: #d2deeb; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; }}
+  padding: 14px 16px 12px; border-radius: 12px; color: #1a2433; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #f4f9fb 0%, #ffffff 100%); border: 1px solid var(--line); }}
+header::before {{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--teal) 35%, #3a9d5d 55%, var(--amber) 78%, var(--coral)); }}
+.photo {{ width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); }}
+h1 {{ font-size: 21pt; margin: 0; color: var(--navy); letter-spacing: .2px; line-height: 1.15; white-space: nowrap; }}
+h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-left: 8px; }}
+.role-line {{ margin: 4px 0 0; font-weight: 600; color: var(--teal); }}
+.unit {{ margin: 1px 0 0; color: var(--muted); font-size: 8.8pt; }}
+.contact {{ font-size: 8.2pt; line-height: 1.5; color: #33404f; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; padding-top: 6px; border-top: 1px dashed var(--line); }}
 .contact div {{ white-space: nowrap; }}
-.contact b {{ color: #fff; font-weight: 600; margin-right: 4px; }}
+.contact b {{ color: var(--teal); font-weight: 600; margin-right: 4px; }}
 .metrics {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin: 10px 0 4px; }}
 .m b .since {{ font-style: normal; font-size: .5em; font-weight: 600; margin-right: 3px; vertical-align: .3em; }}
 .m:nth-child(6) {{ border-top-color: #3a9d5d; }}
-.m {{ border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 8px; padding: 6px 8px; text-align: center; background: var(--soft); }}
+.m {{ border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 8px; padding: 6px 8px; text-align: center; background: #fff; }}
 .m:nth-child(1) {{ border-top-color: var(--amber); }} .m:nth-child(2) {{ border-top-color: var(--coral); }}
 .m:nth-child(3) {{ border-top-color: var(--blue); }} .m:nth-child(4) {{ border-top-color: var(--navy); }}
 .m b {{ display: block; font-size: 17pt; line-height: 1.1; color: var(--navy); white-space: nowrap; }}
