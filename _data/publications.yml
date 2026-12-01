@@ -37,6 +37,14 @@
   venue: <em>Monthly Weather Review</em>, 153, 617–635.
 
 - type: journal
+  year: 2025
+  topics: [radar, da]
+  title: Intercomparison of Radar Data Assimilation Systems for Snowfall Cases during the ICE-POP 2018
+  authors: Lee, J.-W., K.-H. Min, K.-S. Chung, C.-R. You, <b>C.-Y. Ke</b>, and G. Lee
+  venue: <em>Atmospheric Research</em>, 314, 107804.
+  doi: 10.1016/j.atmosres.2024.107804
+
+- type: journal
   year: 2022
   topics: [da, retrieval]
   title: "Impact of Assimilating Radar Data with 3D Thermodynamic Fields in an Ensemble Kalman Filter: Proof of Concept and Feasibility"

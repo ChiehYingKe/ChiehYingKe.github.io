@@ -1,0 +1,18 @@
+{%- comment -%} 著作頁開頭說明：各類篇數、第一作者篇數、MWR 篇數、年份範圍皆由 _data/publications.yml 自動計算。 {%- endcomment -%}
+{%- include stats.html -%}
+{%- assign n_first = 0 -%}{%- assign n_mwr = 0 -%}{%- assign n_thesis = 0 -%}{%- assign y0 = 9999 -%}{%- assign y1 = 0 -%}
+{%- for p in site.data.publications -%}
+  {%- if p.type == "thesis" -%}{%- assign n_thesis = n_thesis | plus: 1 -%}{%- endif -%}
+  {%- if p.type == "journal" -%}
+    {%- unless p.venue_en contains "under review" -%}
+      {%- assign a = p.authors | strip -%}{%- if a contains "<b>" -%}{%- assign a2 = a | slice: 0, 3 -%}{%- if a2 == "<b>" -%}{%- assign n_first = n_first | plus: 1 -%}{%- endif -%}{%- endif -%}
+      {%- if p.venue contains "Monthly Weather Review" -%}{%- assign n_mwr = n_mwr | plus: 1 -%}{%- endif -%}
+      {%- assign yy = p.year | plus: 0 -%}{%- if yy < y0 -%}{%- assign y0 = yy -%}{%- endif -%}{%- if yy > y1 -%}{%- assign y1 = yy -%}{%- endif -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if page.lang == 'en' -%}
+{{ n_journal }} peer-reviewed journal papers ({{ y0 }}–{{ y1 }}; {{ n_first }} as first author, {{ n_mwr }} in <em>Monthly Weather Review</em>){% if n_review > 0 %}, {{ n_review }} under review{% endif %}, {{ n_book }} book chapter{% if n_book > 1 %}s{% endif %} and {{ n_thesis }} theses. Filter by type or research topic; my name is shown in bold.
+{%- else -%}
+已發表期刊論文 {{ n_journal }} 篇（{{ y0 }}–{{ y1 }}，第一作者 {{ n_first }} 篇，刊登於 <em>Monthly Weather Review</em> {{ n_mwr }} 篇）{% if n_review > 0 %}，另 {{ n_review }} 篇審查中{% endif %}；專書章節 {{ n_book }} 篇、學位論文 {{ n_thesis }} 篇。可依類型與研究主題篩選，粗體為本人。
+{%- endif -%}
