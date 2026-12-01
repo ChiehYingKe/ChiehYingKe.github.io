@@ -147,6 +147,7 @@ TEXT = {
         'edu': [
             ('2022 – present', 'Postdoctoral Research Fellow', 'Radar Laboratory, National Central University', 'Thermodynamic retrieval; radar data assimilation'),
             ('2022', 'Ph.D., Atmospheric Sciences', 'National Central University', 'Radar meteorology; radar data assimilation; EnKF'),
+            ('2014 – 2015', 'Research Assistant (full-time)', 'Department of Atmospheric Sciences, National Central University', 'Radar meteorology; wind retrieval; radar data assimilation; VDRAS'),
             ('2014', 'M.S., Atmospheric Physics', 'Graduate Institute of Atmospheric Physics, National Central University', 'Radar meteorology; wind retrieval; case analysis'),
             ('2012', 'B.S., Atmospheric Sciences', 'National Central University', ''),
         ],
@@ -204,6 +205,7 @@ TEXT = {
         'edu': [
             ('2022 – 現在', '博士後研究員', '國立中央大學 大氣科學學系 雷達實驗室', '熱動力反演、雷達資料同化'),
             ('2022', '博士，大氣科學', '國立中央大學', '雷達氣象、雷達資料同化、系集卡爾曼濾波（EnKF）'),
+            ('2014 – 2015', '專任助理', '國立中央大學 大氣科學學系', '雷達氣象、風場反演、雷達資料同化、VDRAS'),
             ('2014', '碩士，大氣物理', '國立中央大學 大氣物理研究所', '雷達氣象、風場反演、個案分析'),
             ('2012', '學士，大氣科學', '國立中央大學', ''),
         ],

@@ -274,9 +274,9 @@ p { margin: 0 0 1em; }
 .info-card dt { color: var(--muted); }
 .info-card dd { margin: 0; overflow-wrap: anywhere; }
 
-.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.steps li { background: var(--surface); border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); position: relative; }
-.steps li::before { content: ""; position: absolute; left: 22px; top: 0; width: 36px; height: 4px; background: var(--blue); border-radius: 0 0 3px 3px; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.steps li { background: var(--surface); border-radius: var(--radius); padding: 20px 18px; border: 1px solid var(--line); position: relative; }
+.steps li::before { content: ""; position: absolute; left: 18px; top: 0; width: 36px; height: 4px; background: var(--blue); border-radius: 0 0 3px 3px; }
 .steps li:first-child { border-color: var(--blue); }
 .steps .when { display: block; font-size: 13px; color: var(--blue); font-weight: 600; margin-bottom: 6px; }
 .steps strong { display: block; font-size: 19px; }

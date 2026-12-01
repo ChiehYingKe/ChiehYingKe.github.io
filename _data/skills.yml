@@ -25,8 +25,8 @@
   icon: <path d="M4 17c3-6 5-6 8 0s5 6 8 0"/><path d="M4 9h6M14 9h6"/><circle cx="12" cy="9" r="2"/>
   title: 數值模式與資料同化
   title_en: Numerical Modeling & Data Assimilation
-  items: [WRF, EnKF, WRF-LETKF, 雷達資料同化, 溫度／水氣同化, 觀測系統模擬實驗（OSSE）, 系集模擬]
-  items_en: [WRF, EnKF, WRF-LETKF, Radar data assimilation, Temperature / water-vapour assimilation, OSSE, Ensemble simulation]
+  items: [WRF, EnKF, WRF-LETKF, VDRAS, 雷達資料同化, 溫度／水氣同化, 觀測系統模擬實驗（OSSE）, 系集模擬]
+  items_en: [WRF, EnKF, WRF-LETKF, VDRAS, Radar data assimilation, Temperature / water-vapour assimilation, OSSE, Ensemble simulation]
   evidence: 博士論文與 MWR 2022、2026（審查中）論文；氣象局「先進觀測設備資料同化效益評估」計畫
   evidence_en: Ph.D. dissertation; MWR 2022 and 2026 (under review); CWB project on data-assimilation benefits of advanced observing systems
 
