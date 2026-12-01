@@ -186,7 +186,7 @@ p { margin: 0 0 1em; }
 .country-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
 .country-chips span { padding: 1px 9px; border-radius: 999px; background: var(--bg-alt); font-size: 12px; }
 .country-chips b { color: var(--coral); }
-.hmap-foot.types { gap: 6px; }
+.hmap-foot.types { flex-direction: column; align-items: flex-start; gap: 6px; width: fit-content; margin: 0 auto; }
 .tlg { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--t); padding: 1px 8px 1px 5px; border-radius: 999px; background: color-mix(in srgb, var(--t) 10%, transparent); }
 .tlg svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hmap-card .go { font-size: 14px; font-weight: 600; color: var(--c); margin-top: auto; }
@@ -375,11 +375,12 @@ p { margin: 0 0 1em; }
 
 /* Conference map (static SVG) */
 .map-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 32px; }
-.map-wrap { position: relative; display: grid; grid-template-columns: 1fr 150px; gap: 14px; padding: 16px; }
+.map-wrap { position: relative; display: grid; grid-template-columns: 2.5355fr 0.7314fr; gap: 14px; padding: 16px; align-items: start; } /* 欄寬依兩張圖長寬比，使台灣圖與世界地圖等高 */
 .map-world svg, .map-taiwan svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.map-taiwan { display: flex; flex-direction: column; }
+.map-taiwan { position: relative; }
 .map-taiwan.empty { opacity: .55; }
 .inset-title { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
+.map-taiwan .inset-title { position: absolute; right: 8px; bottom: 6px; margin: 0; pointer-events: none; }
 .wmap .sea, .tmap .sea { fill: color-mix(in srgb, var(--blue) 7%, var(--bg)); }
 .wmap .land, .tmap .land { fill: color-mix(in srgb, var(--muted) 28%, var(--bg)); stroke: var(--bg); stroke-width: .6; }
 .tmap .land { stroke-width: 1.2; }
@@ -657,12 +658,12 @@ p { margin: 0 0 1em; }
   .country-chips span { font-size: 11px; padding: 1px 8px; }
   /* 野外觀測足跡：地圖在左、圖例在右 */
   .hmap-card.c-green {
-    display: grid; grid-template-columns: 58% minmax(0, 1fr); column-gap: 10px; row-gap: 8px;
+    display: grid; grid-template-columns: 39% minmax(0, 1fr); column-gap: 14px; row-gap: 8px;
     grid-template-areas: "head head" "fig foot"; align-items: start;
   }
   .hmap-card.c-green .hmap-head { grid-area: head; }
   .hmap-card.c-green .hmap-fig { grid-area: fig; width: 100%; max-width: none; margin: 0; }
-  .hmap-card.c-green .hmap-foot.types { grid-area: foot; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .hmap-card.c-green .hmap-foot.types { grid-area: foot; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; }
   .hmap-card.c-green .tlg { font-size: 11px; padding: 1px 7px 1px 4px; white-space: nowrap; }
   .lang-en .hmap-card.c-green .tlg { white-space: normal; }
 }
