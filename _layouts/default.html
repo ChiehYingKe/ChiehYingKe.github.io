@@ -49,7 +49,7 @@
     <div class="container">
       <p class="eyebrow">{{ page.eyebrow }}</p>
       <h1>{{ page.title }}</h1>
-      {% if page.lead %}<p class="page-lead">{{ page.lead }}</p>{% endif %}
+      {% if page.lead_include %}<p class="page-lead">{% include {{ page.lead_include }} %}</p>{% elsif page.lead %}<p class="page-lead">{{ page.lead }}</p>{% endif %}
     </div>
     <svg class="head-rings" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="14"/><path d="M100 100 L170 40"/></svg>
   </section>

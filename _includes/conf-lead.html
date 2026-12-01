@@ -1,0 +1,13 @@
+{%- comment -%} 研討會頁開頭說明：篇數、國際篇數、國家數、起始年份、AMS 雷達研討會次數皆由 _data 自動計算，新增研討會不需修改此段文字。 {%- endcomment -%}
+{%- include stats.html -%}
+{%- assign n_intl = 0 -%}{%- assign n_ams = 0 -%}
+{%- for y in site.data.conferences -%}{%- for it in y.items -%}
+  {%- if it.intl -%}{%- assign n_intl = n_intl | plus: 1 -%}{%- endif -%}
+  {%- if it.text contains "Conference on Radar Meteorology" and it.intl -%}{%- unless it.text contains "KNU" -%}{%- assign n_ams = n_ams | plus: 1 -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign first_year = site.data.conferences | last -%}
+{%- if page.lang == 'en' -%}
+Since {{ first_year.year }}, {{ n_conf }} presentations ({{ n_intl }} international) in {{ n_countries }} countries — including {{ n_ams }} AMS Conferences on Radar Meteorology, ERAD and AOGS — on radar observation, wind retrieval, data assimilation and ensemble analysis.
+{%- else -%}
+自 {{ first_year.year }} 年起於國內外研討會發表 {{ n_conf }} 篇（國際 {{ n_intl }} 篇），足跡遍及 {{ n_countries }} 個國家，包括 {{ n_ams }} 屆 AMS 雷達氣象研討會、ERAD、AOGS 等會議，主題涵蓋雷達觀測、風場反演、資料同化與系集分析。
+{%- endif -%}
