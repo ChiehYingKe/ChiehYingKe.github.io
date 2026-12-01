@@ -658,8 +658,8 @@ p { margin: 0 0 1em; }
   .country-chips span { font-size: 11px; padding: 1px 8px; }
   /* 野外觀測足跡：地圖在左、圖例在右 */
   .hmap-card.c-green {
-    display: grid; grid-template-columns: 39% minmax(0, 1fr); column-gap: 14px; row-gap: 8px;
-    grid-template-areas: "head head" "fig foot"; align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr) 39% auto minmax(0, 1fr); column-gap: 14px; row-gap: 8px;
+    grid-template-areas: "head head head head" ". fig foot ."; align-items: start; /* 左右留白相等 */
   }
   .hmap-card.c-green .hmap-head { grid-area: head; }
   .hmap-card.c-green .hmap-fig { grid-area: fig; width: 100%; max-width: none; margin: 0; }
