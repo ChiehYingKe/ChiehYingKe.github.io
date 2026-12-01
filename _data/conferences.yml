@@ -5,6 +5,10 @@
 
 - year: 2026
   items:
+    - text: "<b>Ke, C.-Y.</b>, and K.-S. Chung: Impact of Ensemble-Based Temperature Assimilation on Microphysical Processes in Convective Precipitation: A TAHOPE Study Using OSSE and Real Case Experiments. <em>ERAD 2026 — 13th European Conference on Radar in Meteorology and Hydrology</em>, Belgrade, Serbia."
+      place: belgrade
+      intl: true
+      topics: [da]
     - text: "<b>Ke, C.-Y.</b>, and K.-S. Chung: Impact of Temperature Data Assimilation on Microphysical Process Representation in Convective Precipitation. <em>ICMCS-XVII</em>, Penghu, Taiwan."
       place: penghu
       intl: true

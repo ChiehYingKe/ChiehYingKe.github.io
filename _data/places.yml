@@ -22,3 +22,4 @@ singapore:   { zh: 新加坡, en: Singapore, lat: 1.35, lng: 103.82, country: SG
 seattle:     { zh: 西雅圖, en: Seattle, lat: 47.61, lng: -122.33, country: US }
 norman:      { zh: 諾曼, en: Norman, lat: 35.22, lng: -97.44, country: US }
 nanjing:     { zh: 南京, en: Nanjing, lat: 32.06, lng: 118.80, country: CN }
+belgrade:    { zh: 貝爾格勒, en: Belgrade, lat: 44.79, lng: 20.45, country: RS }
