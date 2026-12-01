@@ -133,7 +133,7 @@
     <ol class="projects teaching invited">
       {% for t in site.data.invited %}
       <li class="tk-{{ t.mode }}">
-        <span class="pj-when">{% if t.years %}{{ t.years }}{% elsif lang == 'en' %}Invited{% else %}受邀演講{% endif %}<small>{% if t.mode == 'online' %}{% if lang == 'en' %}Online{% else %}線上{% endif %}{% else %}{% if lang == 'en' %}On site{% else %}現場{% endif %}{% endif %}</small></span>
+        <span class="pj-when">{% if t.years %}{{ t.years }}{% elsif lang == 'en' %}Invited{% else %}受邀演講{% endif %}{% if t.mode == 'online' %}<small>{% if lang == 'en' %}Online{% else %}線上{% endif %}</small>{% endif %}</span>
         <div>
           {% if lang == 'en' %}{% assign tk = t.talk_en | default: t.talk %}{% assign hs = t.host_en %}{% assign nt = t.note_en %}{% else %}{% assign tk = t.talk %}{% assign hs = t.host %}{% assign nt = t.note %}{% endif %}
           {% if tk %}<strong>{{ tk }}</strong>{% if t.authors %}<span class="pj-authors">{{ t.authors }}</span>{% endif %}
