@@ -349,7 +349,10 @@ def build(lang):
 
     parts = []
     parts.append(section('summary', H['summary'], f'<p class="summary">{T["summary"]}</p>'))
-    left = section('interests', H['interests'], '<ul class="chips">' + ''.join(f'<li>{e(x)}</li>' for x in T['interests']) + '</ul>')
+    # 研究專長：直接使用網站「研究專長」的六個主題（_data/research.yml），顏色與網站一致
+    RC = {'blue': '#1f6fb2', 'teal': '#0f9b8e', 'amber': '#d98e04', 'coral': '#e0573a', 'navy': '#0b2545', 'green': '#3a9d5d'}
+    left = section('interests', H['interests'], '<ul class="chips topics">' + ''.join(
+        f'<li style="--c:{RC.get(r["color"], "#0f9b8e")}">{e(pick(r, "title", lang))}</li>' for r in research) + '</ul>')
     left += section('edu', H['edu'], '<ol class="list">' + ''.join(
         f'<li><span class="yr">{e(a)}</span><div><b>{e(b)}</b>{T["sep"]}{e(c)}'
         + (f'<br><span class="muted">{e(d)}</span>' if d else '') + '</div></li>'
@@ -408,7 +411,7 @@ def build(lang):
         ev = pick(g, 'evidence', lang)
         sk_rows.append(f'<tr><th>{e(pick(g, "title", lang))}</th><td>{e(("; " if lang == "en" else "、").join(items))}'
                        + (f'<br><span class="muted sk-ev">{e(ev)}</span>' if ev else '') + '</td></tr>')
-    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>'))
+    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>', 'keep'))
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
@@ -442,6 +445,8 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m span {{ display: block; font-size: 8.2pt; font-weight: 600; }}
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
+section.keep {{ break-inside: avoid; }}
+h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
 .radar {{ margin: 11px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 6px 6px; break-inside: avoid; }}
 .radar figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; }}
@@ -468,10 +473,11 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .summary {{ margin: 0; text-align: justify; }}
 .chips {{ list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }}
 .chips li {{ padding: 2px 10px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; font-size: 8.6pt; }}
+.chips.topics li {{ color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); font-weight: 600; }}
 .list {{ list-style: none; padding: 0; margin: 0; }}
-.list li {{ display: grid; grid-template-columns: 84px 1fr; gap: 8px; margin-bottom: 4px; break-inside: avoid; }}
+.list li {{ display: grid; grid-template-columns: 92px 1fr; gap: 8px; margin-bottom: 4px; break-inside: avoid; }}
 .list.pubs li, .list.small li:has(.tag) {{ grid-template-columns: 26px 44px 1fr; gap: 6px; }}
-.list.small li {{ font-size: 8.6pt; margin-bottom: 2.5px; }}
+.list.small li {{ font-size: 8.5pt; margin-bottom: 1.5px; }}
 .tag {{ color: var(--muted); font-size: 7.8pt; font-weight: 600; padding-top: 1px; }}
 .pub.first .tag {{ color: var(--coral); }}
 .ptitle {{ font-weight: 600; }}
@@ -480,7 +486,7 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .role {{ margin: 0 0 5px; padding: 5px 9px; background: var(--soft); border-left: 3px solid var(--teal); border-radius: 4px; font-size: 8.8pt; }}
 .pill {{ display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 0 7px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; margin-left: 4px; }}
 .doi {{ color: var(--muted); font-size: 8pt; }}
-.skills {{ border-collapse: collapse; }} .skills th {{ text-align: left; padding: 1px 12px 1px 0; color: var(--navy); white-space: nowrap; vertical-align: top; }} .skills td {{ padding: 2px 0 4px; }} .skills th {{ padding-top: 2px !important; }} .sk-ev {{ font-size: 8pt; }}
+.skills {{ border-collapse: collapse; }} .skills th {{ text-align: left; padding: 1px 12px 1px 0; color: var(--navy); width: 150px; vertical-align: top; }} .skills td {{ padding: 2px 0 4px; }} .skills th {{ padding-top: 2px !important; }} .sk-ev {{ font-size: 8pt; }}
 b {{ font-weight: 700; }}
 </style></head><body>
 <header>
