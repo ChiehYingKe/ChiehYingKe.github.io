@@ -14,7 +14,7 @@
   label: 教學
   label_en: Teaching
   years: "2026"
-  years_zh: 115 年度
+  years_zh: 115 學年度
   title: 大氣科學系「數值模擬」課程 WRF 模式教學
   title_en: WRF model lectures, Numerical Simulation course, Department of Atmospheric Sciences
   desc: 中尺度氣象模式 WRF 系統架構與實作環境建置；WRF 數值模擬實驗設計與最佳化參數調校；WRF 物理參數化系統解析與個案模擬應用
@@ -24,7 +24,7 @@
   label: 教學
   label_en: Teaching
   years: "2025"
-  years_zh: 114 年度
+  years_zh: 114 學年度
   title: 大氣科學系「數值模擬」課程 WRF 模式教學
   title_en: WRF model lectures, Numerical Simulation course, Department of Atmospheric Sciences
   desc: 氣象數值模式系統介紹：WRF；WRF 模式系統架構、安裝與環境設定；如何使用 WRF 模式進行研究與最佳化設定；了解 WRF 數值模式的參數化系統
