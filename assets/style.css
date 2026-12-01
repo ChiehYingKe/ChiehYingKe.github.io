@@ -169,7 +169,7 @@ p { margin: 0 0 1em; }
 .hmap-head h3 { font-size: 19px; }
 .hmap-stat { font-size: 14px; font-weight: 600; color: var(--c); }
 .hmap-fig svg { display: block; width: 100%; height: auto; border-radius: 10px; }
-.hmap-card.c-green .hmap-fig { max-width: 300px; width: 100%; margin: 0 auto; }
+.hmap-card.c-green .hmap-fig { max-width: 200px; width: 100%; margin: 0 auto; }
 .recent-confs { border-top: 1px dashed var(--line); padding-top: 12px; }
 .recent-title { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--coral); }
 .recent-confs ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
@@ -366,6 +366,7 @@ p { margin: 0 0 1em; }
 .topic-tags { margin-top: 8px !important; display: flex; flex-wrap: wrap; gap: 6px; }
 .topic-tag { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
 .topic-tag:hover { text-decoration: none; background: var(--c); color: var(--on-accent); }
+.year-tabs:has(+ .conf-topics) { margin-bottom: 12px; }
 .filter-row { display: grid; gap: 10px; margin-bottom: 28px; }
 .filter-row .filter { margin-bottom: 0; }
 .filter.topics button.on { background: var(--c, var(--page)); border-color: var(--c, var(--page)); }

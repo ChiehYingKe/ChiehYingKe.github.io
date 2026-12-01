@@ -1,7 +1,14 @@
 {%- assign it = include.it -%}{%- assign L = include.L -%}
-<li>
+<li class="conf" data-topics="{{ it.topics | join: ' ' }}">
   {% if it.intl %}<span class="kind k-intl">{{ L.intl }}</span>{% else %}<span class="kind k-local">{{ L.local }}</span>{% endif %}
   {% if it.invited %}<span class="kind k-invited">{% if include.lang == 'en' %}Invited{% else %}邀請演講{% endif %}</span>{% endif %}
   {% if it.award %}<span class="kind k-award">🏆 {% if include.lang == 'en' and it.award_en %}{{ it.award_en }}{% else %}{{ it.award }}{% endif %}</span>{% endif %}
   <p>{% if include.lang == 'en' and it.text_en %}{{ it.text_en }}{% else %}{{ it.text }}{% endif %}</p>
+  {% if include.tags and it.topics %}
+  <p class="topic-tags">
+    {% for t in it.topics %}{% assign r = site.data.research | where: "topic", t | first %}{% if r %}
+    <a class="topic-tag c-{{ r.color }}" href="{{ include.prefix | append: '/research/' | relative_url }}#{{ r.topic }}">#{% if include.lang == 'en' %}{{ r.label_en }}{% else %}{{ r.label }}{% endif %}</a>
+    {% endif %}{% endfor %}
+  </p>
+  {% endif %}
 </li>

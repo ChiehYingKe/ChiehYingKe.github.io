@@ -22,17 +22,16 @@
             {% for p in related %}{% include pub-item.html p=p L=L lang=lang prefix=prefix %}{% endfor %}
           </ol>
         </details>
-        {% else %}
+        {% endif %}
         {% assign rconfs = "" | split: "" %}
         {% for y in site.data.conferences %}{% for it in y.items %}{% if it.topics contains r.topic %}{% assign rconfs = rconfs | push: it %}{% endif %}{% endfor %}{% endfor %}
         {% if rconfs.size > 0 %}
         <details class="related">
           <summary>{{ L.related_confs }} <span class="count">{{ rconfs.size }}</span></summary>
           <ul class="conf-list compact">
-            {% for it in rconfs %}{% include conf-item.html it=it L=L lang=lang %}{% endfor %}
+            {% for it in rconfs %}{% include conf-item.html it=it L=L lang=lang prefix=prefix %}{% endfor %}
           </ul>
         </details>
-        {% endif %}
         {% endif %}
       </article>
       {% endfor %}

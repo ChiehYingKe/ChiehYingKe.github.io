@@ -264,9 +264,7 @@ def topic_counts():
             if t in papers:
                 papers[t] += 1
     for _, it in conf_items:
-        txt = (it.get('text_en') or '') + ' ' + it['text']
-        ts = {k for k, rx in TOPIC_KW.items() if re.search(rx, txt, re.I)} | set(it.get('topics', []))
-        for t in ts:
+        for t in set(it.get('topics', [])):  # 研究主題直接讀 conferences.yml 的 topics
             if t in talks:
                 talks[t] += 1
     return papers, talks

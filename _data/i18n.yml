@@ -31,6 +31,7 @@ zh:
   countries: 個國家
   all_topics: 全部主題
   no_match: 沒有符合條件的著作。
+  no_match_conf: 這個研究主題沒有符合的研討會發表。
   all_years: 全部
   map_hint: 點選圓點查看該地的研討會；圓點越大代表場次越多，台灣的地點另標於台灣小地圖。
   talks: 場
@@ -71,6 +72,7 @@ en:
   countries: countries
   all_topics: All topics
   no_match: No publications match the selected filters.
+  no_match_conf: No conference presentations match this research topic.
   all_years: All
   map_hint: Click a circle for details; larger circles mean more talks. Venues in Taiwan are shown on the Taiwan map.
   talks: talk(s)

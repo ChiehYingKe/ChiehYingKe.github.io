@@ -7,6 +7,10 @@
       <button class="{% if forloop.first %}on{% endif %}" data-y="{{ y.year }}">{{ y.year }}<small>{{ y.items.size }}</small></button>
       {% endfor %}
     </div>
+    <div class="filter topics conf-topics" role="tablist">
+      <button class="on" data-f="all">{{ L.all_topics }}</button>
+      {% for r in site.data.research %}<button class="c-{{ r.color }}" data-f="{{ r.topic }}">#{% if lang == 'en' %}{{ r.label_en }}{% else %}{{ r.label }}{% endif %}</button>{% endfor %}
+    </div>
 
     <div class="map-card">
       <div class="map-wrap">
@@ -28,10 +32,11 @@
     <div class="year-panel" data-y="{{ y.year }}"{% unless forloop.first %} hidden{% endunless %}>
       <h2>{{ y.year }}</h2>
       <ul class="conf-list">
-        {% for it in y.items %}{% include conf-item.html it=it L=L lang=lang %}{% endfor %}
+        {% for it in y.items %}{% include conf-item.html it=it L=L lang=lang prefix=prefix tags=true %}{% endfor %}
       </ul>
     </div>
     {% endfor %}
+    <p class="empty conf-empty" hidden>{{ L.no_match_conf }}</p>
   </div>
 </section>
 
@@ -45,7 +50,7 @@ var CONF_ITEMS = [
 {%- for y in site.data.conferences %}{% for it in y.items %}{% if it.place %}
   {%- if lang == 'en' and it.text_en %}{% assign txt = it.text_en %}{% else %}{% assign txt = it.text %}{% endif -%}
   {%- assign venue = txt | split: '<em>' | last | split: '</em>' | first -%}
-  { year: "{{ y.year }}", place: "{{ it.place }}", intl: {% if it.intl %}true{% else %}false{% endif %}, venue: {{ venue | jsonify }} },
+  { year: "{{ y.year }}", place: "{{ it.place }}", intl: {% if it.intl %}true{% else %}false{% endif %}, topics: {{ it.topics | jsonify }}, venue: {{ venue | jsonify }} },
 {%- endif %}{% endfor %}{% endfor %}
 ];
 var CONF_TALKS = {{ L.talks | jsonify }};
@@ -92,6 +97,7 @@ var CONF_TALKS = {{ L.talks | jsonify }};
     var groups = {}, twAll = [];
     CONF_ITEMS.forEach(function (it) {
       if (year !== 'all' && it.year !== year) return;
+      if (topic !== 'all' && (it.topics || []).indexOf(topic) < 0) return;
       var pl = CONF_PLACES[it.place]; if (!pl) return;
       it.placeName = pl.name;
       (groups[it.place] = groups[it.place] || []).push(it);
@@ -106,11 +112,28 @@ var CONF_TALKS = {{ L.talks | jsonify }};
     document.querySelector('.map-taiwan').classList.toggle('empty', twAll.length === 0);
   }
 
+  var topic = 'all';
   function show(year) {
     document.querySelectorAll('.year-tabs button').forEach(function (x) { x.classList.toggle('on', x.dataset.y === year); });
-    document.querySelectorAll('.year-panel').forEach(function (p) { p.hidden = !(year === 'all' || p.dataset.y === year); });
+    var shown = 0;
+    document.querySelectorAll('.year-panel').forEach(function (p) {
+      var n = 0;
+      p.querySelectorAll('li.conf').forEach(function (li) {
+        var ok = topic === 'all' || (' ' + li.dataset.topics + ' ').indexOf(' ' + topic + ' ') >= 0;
+        li.hidden = !ok; if (ok) n++;
+      });
+      p.hidden = !((year === 'all' || p.dataset.y === year) && n > 0);
+      if (!p.hidden) shown += n;
+    });
+    document.querySelector(".conf-empty").hidden = shown > 0;
     drawMap(year);
   }
+  document.querySelectorAll('.conf-topics button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.conf-topics button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      topic = b.dataset.f; show(document.querySelector('.year-tabs button.on').dataset.y);
+    });
+  });
   document.querySelectorAll('.year-tabs button').forEach(function (b) {
     b.addEventListener('click', function () { show(b.dataset.y); });
   });
