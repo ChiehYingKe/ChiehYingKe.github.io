@@ -10,6 +10,7 @@
       intl: true
     - text: "<b>Ke, C.-Y.</b>, C.-L. Ho, and K.-S. Chung: Contrasting Dynamical and Thermodynamical Controls of Heavy Rainfall in Northern and Southern Taiwan Using ESA and Clustering. <em>第三十五屆南區統計研討會暨 2026 中華機率統計學會年會</em>，台南。"
       place: tainan
+      invited: true
       text_en: "<b>Ke, C.-Y.</b>, C.-L. Ho, and K.-S. Chung: Contrasting Dynamical and Thermodynamical Controls of Heavy Rainfall in Northern and Southern Taiwan Using ESA and Clustering. <em>35th Southern Taiwan Statistics Conference & 2026 Annual Meeting of the Chinese Institute of Probability and Statistics</em>, Tainan, Taiwan."
     - text: "<b>柯緁盈</b>、鍾高陞：不同溫度與雷達資料同化於強降水事件雲微物理之影響。<em>全國大氣科學大專生與研究生研討會暨博士後研究員成果發表會</em>，台北。"
       place: taipei
@@ -26,6 +27,7 @@
       intl: true
     - text: "<b>Ke, C.-Y.</b>, S.-K. Yang, and K.-S. Chung: Dynamics of the Intense Coastal Rainfall Event during TAHOPE-IOP3: Radar Wind Retrieval, Ensemble Sensitivity Analysis, and k-Means Clustering. <em>第三十四屆南區統計研討會暨 2025 中華機率統計學會年會</em>，新北。"
       place: newtaipei
+      invited: true
       text_en: "<b>Ke, C.-Y.</b>, S.-K. Yang, and K.-S. Chung: Dynamics of the Intense Coastal Rainfall Event during TAHOPE-IOP3: Radar Wind Retrieval, Ensemble Sensitivity Analysis, and k-Means Clustering. <em>34th Southern Taiwan Statistics Conference & 2025 Annual Meeting of the Chinese Institute of Probability and Statistics</em>, New Taipei, Taiwan."
     - text: "<b>柯緁盈</b>、鍾高陞：溫度同化對強降雨系統中降雨粒子演變的影響評估。<em>2025 台灣地球科學聯合學術研討會（TGA）</em>，台北。"
       place: taipei
@@ -48,6 +50,7 @@
       intl: true
     - text: "<b>Ke, C.-Y.</b>, P.-J. Tsai, K.-S. Chung, and S.-K. Yang: Exploring the Relationship Between Meteorological Variables through Unsupervised Clustering and Sensitivity Analysis in Weather Model Ensemble Forecasts. <em>第三十三屆南區統計研討會暨 2024 中華機率統計學會年會</em>，高雄。"
       place: kaohsiung
+      invited: true
       text_en: "<b>Ke, C.-Y.</b>, P.-J. Tsai, K.-S. Chung, and S.-K. Yang: Exploring the Relationship Between Meteorological Variables through Unsupervised Clustering and Sensitivity Analysis in Weather Model Ensemble Forecasts. <em>33rd Southern Taiwan Statistics Conference & 2024 Annual Meeting of the Chinese Institute of Probability and Statistics</em>, Kaohsiung, Taiwan."
     - text: "鍾高陞、<b>柯緁盈</b>、劉鈺均：國際趨勢到國內人工增雨技術探討與效益評估。<em>2024 年台灣人工增雨技術應用與未來展望研討會</em>，桃園。"
       place: taoyuan
@@ -63,6 +66,7 @@
       text_en: "<b>Ke, C.-Y.</b>, Y.-C. Liou, and K.-S. Chung: Impact of Assimilating Retrieval Thermodynamic Fields and Radar Data by the WRF-LETKF Assimilation System. <em>2023 Atmospheric Sciences Discipline Annual Meeting</em>, Taoyuan, Taiwan."
     - text: "<b>Ke, C.-Y.</b>, P.-J. Tsai, and K.-S. Chung: Unsupervised Machine Learning for Analyzing Ensemble Simulations of Extreme Heavy Rainfall Event in Northern Taiwan. <em>第三十二屆南區統計研討會暨 2023 中華機率統計學會年會</em>，花蓮。"
       place: hualien
+      invited: true
       text_en: "<b>Ke, C.-Y.</b>, P.-J. Tsai, and K.-S. Chung: Unsupervised Machine Learning for Analyzing Ensemble Simulations of Extreme Heavy Rainfall Event in Northern Taiwan. <em>32nd Southern Taiwan Statistics Conference & 2023 Annual Meeting of the Chinese Institute of Probability and Statistics</em>, Hualien, Taiwan."
 
 - year: 2022
@@ -135,6 +139,10 @@
 
 - year: 2016
   items:
+    - text: "<b>柯靜吟</b>：分析台灣梅雨季北部強降雨個案 barrier jet 與地形效應之影響。<em>海峽兩岸高校大氣科學 2016 年學術研討會（竺可楨論壇）</em>，中國南京。"
+      place: nanjing
+      intl: true
+      text_en: "<b>Ke, C.-Y.</b>: Impacts of the Barrier Jet and Orographic Effects on a Mei-Yu Season Heavy Rainfall Event over Northern Taiwan. <em>2016 Cross-Strait Universities Symposium on Atmospheric Sciences (Zhu Kezhen Forum)</em>, Nanjing, China. (in Chinese)"
     - text: "<b>Ke, C.-Y.</b>, K.-S. Chung, T.-C. C. Wang, and Y.-C. Liou: The Mechanisms of the Evolution of a Mei-Yu Frontal Rain Band Revealed from Multiple Doppler Radar Observation in the Torrential Rain Event. <em>2nd US–Taiwan Extreme Precipitation Workshop</em>, Hawaii, USA."
       place: hawaii
       intl: true
