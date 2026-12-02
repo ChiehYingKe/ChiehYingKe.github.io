@@ -37,6 +37,8 @@
   years_zh: 105、106 學年度
   title: 大氣科學系 碩士班新生訓練課程
   title_en: Orientation course for incoming M.S. students, Department of Atmospheric Sciences
+  desc: 帶領新生進行書報討論、英文與程式訓練
+  desc_en: Led journal-paper discussions, English and programming training for new students
 
 - kind: mentor
   label: 研究指導
@@ -53,6 +55,8 @@
   years_zh: 109、110 學年度
   title: 「數值模擬」課程助教
   title_en: Teaching Assistant, Numerical Simulation
+  desc: 課堂協助、作業與考試批改、課後輔導，並協助 WRF 模式教學
+  desc_en: Class support, grading of assignments and exams, tutoring; assisted with WRF model instruction
 
 - kind: ta
   label: 課程助教
@@ -61,6 +65,8 @@
   years_zh: 109 學年度
   title: 「向量分析」課程助教
   title_en: Teaching Assistant, Vector Analysis
+  desc: 課堂協助、作業與考試批改、課後輔導
+  desc_en: Class support, grading of assignments and exams, tutoring
 
 - kind: ta
   label: 課程助教
