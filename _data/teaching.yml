@@ -15,17 +15,17 @@
 - kind: teach
   label: 教學
   label_en: Teaching
-  years: 2022–23 to 2026–27
+  years: 2022–2026
   years_zh: 111–115 學年度
   title: 大氣科學系「數值模擬」課程 WRF 模式教學
   title_en: WRF model lectures, Numerical Simulation course, Department of Atmospheric Sciences
   desc: 112–114 學年度以英語授課。內容涵蓋 WRF 系統介紹、架構安裝與實作環境建置、數值模擬實驗設計與最佳化參數調校，以及物理參數化系統解析與個案模擬應用。
-  desc_en: Taught in English in academic years 2023–24 to 2025–26. Covers an introduction to WRF, system architecture, installation and hands-on environment setup, experiment design and optimal parameter tuning, and physical parameterisation schemes with case-study simulations.
+  desc_en: Taught in English in 2023–2025. Covers an introduction to WRF, system architecture, installation and hands-on environment setup, experiment design and optimal parameter tuning, and physical parameterisation schemes with case-study simulations.
 
 - kind: teach
   label: 教學
   label_en: Teaching
-  years: 2016–17, 2017–18
+  years: "2016, 2017"
   years_zh: 105、106 學年度
   title: 大氣科學系 碩士班新生訓練課程
   title_en: Orientation course for incoming M.S. students, Department of Atmospheric Sciences
