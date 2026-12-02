@@ -1,5 +1,5 @@
 # 教學、指導與學術交流。網站「關於我」與 CV 共用。
-# kind：visit / teach / ta / mentor；label 為左欄類別；title / desc 為中文，_en 為英文。
+# kind：visit / teach / train（雷達訓練課程講師）/ mentor / ta；label 為左欄類別；title / desc 為中文，_en 為英文。
 # years：英文版年份（學年度，例如 "2020–21"）；years_zh：中文版（例如 "109 學年度"）。desc 可省略。
 
 - kind: visit
@@ -42,6 +42,70 @@
   desc: 帶領新生進行書報討論、英文與程式訓練
   desc_en: Led journal-paper discussions, English and programming training for new students
 
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: 2022, 2026
+  years_zh: 2022、2026
+  title: 氣象雷達介紹
+  title_en: Introduction to Weather Radar
+
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: "2021"
+  years_zh: "2021"
+  title: 雷達資料編修軟體 SOLO3
+  title_en: SOLO3 radar data editing software
+
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: "2020"
+  years_zh: "2020"
+  title: 雷達資料編修軟體 SOLO2 介紹與實作
+  title_en: "SOLO2 radar data editing software: introduction and hands-on practice"
+
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: "2019"
+  years_zh: "2019"
+  title: 雷達資料品管控制軟體 Rakit 介紹與實作
+  title_en: "Rakit radar data quality-control software: introduction and hands-on practice"
+
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: "2018"
+  years_zh: "2018"
+  title: 雙偏極都卜勒雷達實際操作與值班觀測
+  title_en: Hands-on operation and observation shifts with a dual-polarization Doppler radar
+
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: "2017"
+  years_zh: "2017"
+  title: 雷達資料處理及分析訓練課程：NCU C-POL 值班觀測
+  title_en: "Radar data processing and analysis training: NCU C-POL observation shifts"
+
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: "2016"
+  years_zh: "2016"
+  title: 雨滴譜儀資料處理程式 Dikit
+  title_en: Dikit disdrometer data processing program
+
+- kind: train
+  label: 雷達訓練講師
+  label_en: Radar Training
+  years: 2014, 2015
+  years_zh: 2014、2015
+  title: 雷達資料轉檔
+  title_en: Radar data format conversion
+
 - kind: mentor
   label: 研究指導
   label_en: Mentoring
@@ -49,6 +113,16 @@
   title_en: "Mentoring an M.S. student: ensemble statistical analysis of a 2017 heavy-rainfall event"
   desc: 帶領研究規劃、系集資料分析與結果討論
   desc_en: Guiding research design, ensemble data analysis and interpretation of results
+
+- kind: ta
+  label: 課程助教
+  label_en: TA
+  years: 2026–27
+  years_zh: 115 學年度
+  title: 大學部「專題」課程助教
+  title_en: Teaching Assistant, Undergraduate Research Project
+  desc: 課程協助、專題實作討論
+  desc_en: Class support and discussion of students' project work
 
 - kind: ta
   label: 課程助教

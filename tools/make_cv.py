@@ -133,7 +133,7 @@ TEXT = {
               'preprint': 'Preprint', 'thesis': 'Thesis', 'awards': 'Awards', 'confs': 'Conference Presentations',
               'intl': 'International ({n})', 'dom': 'Domestic ({n})', 'camps_all': 'All field deployments ({n})',
               'skills': 'Skills'},
-        'field_role': 'Role: TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations, mini-radiosonde launches and data analysis.',
+        'field_role': 'Role: TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations, mini-radiosonde launches and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP).',
         'deploy': '{n} deployment(s)',
         'pub_note': 'Bold = C.-Y. Ke.',
         'interests': [
@@ -191,7 +191,7 @@ TEXT = {
               'journal': '期刊論文', 'book': '專書章節', 'preprint': '預印本', 'thesis': '學位論文', 'awards': '獲獎',
               'confs': '研討會發表', 'intl': '國際研討會（{n} 篇）', 'dom': '國內研討會（{n} 篇）',
               'camps_all': '野外觀測完整列表（{n} 次）', 'skills': '技術能力'},
-        'field_role': '工作內容：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設、微型探空施放與資料分析。',
+        'field_role': '工作內容：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設、微型探空施放與資料分析，並編修 TEAM-R 標準作業程序手冊（架站與撤站、每日觀測 SOP）。',
         'deploy': '{n} 次',
         'pub_note': '粗體為本人。',
         'interests': [
@@ -389,6 +389,16 @@ def build(lang):
     _order = list(dict.fromkeys(t['kind'] for t in _tl))  # 同類別歸在一起，依首次出現順序
     _tl = [t for k in _order for t in _tl if t['kind'] == k]
     T['teaching'] = [(pick(t, 'label', lang) if i == 0 or _tl[i - 1]['kind'] != t['kind'] else '', teach_row(t)) for i, t in enumerate(_tl)]
+    # 雷達訓練課程：CV 中合併成一列（講題（年份）以分號串接），節省篇幅
+    _tr = [t for t in _tl if t['kind'] == 'train']
+    if _tr:
+        _sep = '；' if lang == 'zh' else '; '
+        _row = (_sep.join(f'{e(pick(t, "title", lang))}' + (f'（{e(str(t.get("years_zh") or t["years"]))}）' if lang == 'zh' else f' ({e(str(t["years"]))})') for t in _tr))
+        _lead = '擔任雷達訓練課程講師：' if lang == 'zh' else 'Instructor, radar training courses: '
+        _k = next(i for i, t in enumerate(_tl) if t['kind'] == 'train')
+        _rows = [r for r, t in zip(T['teaching'], _tl) if t['kind'] != 'train']
+        _rows.insert(_k, (pick(_tr[0], 'label', lang), f'<b>{_lead}</b>{_row}'))
+        T['teaching'] = _rows
     for key in ['projects', 'invited', 'teaching', 'review']:
         if T[key]:
             parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(
