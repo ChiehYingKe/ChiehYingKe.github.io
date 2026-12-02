@@ -1,5 +1,5 @@
 # 野外觀測紀錄（由新到舊）。
-# type 對應 _data/campaign_types.yml（梅雨鋒面、午後對流、颱風、西南氣流、雷達站支援、測試訓練、冬季降雪、豪雨觀測、海洋與海岸、綜合觀測）
+# type 對應 _data/campaign_types.yml（梅雨鋒面、午後對流、颱風、西南氣流、雷達站支援、測試訓練、冬季降雪、豪雨觀測、海洋與海岸、綜合觀測、人工增雨）
 # url（選填）為實驗相關網頁，名稱會變成連結；lat / lng 為地圖座標；country: kr 會畫在韓國地圖，其餘畫在台灣地圖。_en 為英文版文字。
 
 - when: 2026.07.12 — 07.19
@@ -74,6 +74,15 @@
   where_en: "Lanyang Campus, Tamkang University, Yilan"
   lat: 24.8
   lng: 121.73
+
+- when: 2021.04.29
+  type: cloudseed
+  title: "人工增雨觀測實驗（國家中山科學研究院 無人機人工增雨焰彈試驗）"
+  title_en: "Cloud-Seeding Observation Experiment (NCSIST UAV Seeding-Flare Test)"
+  where: "桃園 石門苗圃"
+  where_en: "Shimen Nursery, Taoyuan"
+  lat: 24.81
+  lng: 121.24
 
 - when: 2020.11.19 — 11.23
   type: heavyrain

@@ -51,3 +51,8 @@ integrated:
   en: Integrated Field Experiment
   color: "#b23a7a"
   icon: <circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.2 3.3 4.9 3.3 8s-1.1 5.8-3.3 8c-2.2-2.2-3.3-4.9-3.3-8S9.8 6.2 12 4z"/>
+cloudseed:
+  zh: 人工增雨
+  en: Cloud Seeding
+  color: "#7a5c3e"
+  icon: <path d="M7 12a4 4 0 0 1 .5-8 5 5 0 0 1 9.6 1.5A3.3 3.3 0 0 1 17 12"/><path d="M12 14l1.5 2.5L12 19l-1.5-2.5z"/><path d="M7 16v2M17 16v2"/>

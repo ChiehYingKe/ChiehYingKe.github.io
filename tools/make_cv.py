@@ -472,7 +472,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
-.camps2 {{ columns: 2; column-gap: 18px; }} .camps2 li {{ grid-template-columns: 50px 1fr; gap: 6px; font-size: 8.2pt; }}
+.camps2 {{ columns: 2; column-gap: 18px; }} .camps2 li {{ grid-template-columns: 46px 1fr; gap: 5px; font-size: 7.9pt; line-height: 1.3; margin-bottom: 1px; }}
 h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
 .radar {{ margin: 11px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 6px 6px; break-inside: avoid; }}
