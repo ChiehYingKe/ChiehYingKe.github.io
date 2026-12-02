@@ -303,6 +303,8 @@ p { margin: 0 0 1em; }
 .tk-items > li { --tk: inherit; display: block; padding: 0; border: 0; background: none; border-radius: 0; }
 .tk-items > li + li { padding-top: 12px; border-top: 1px dashed var(--line); }
 .pj-blocks > li { --tk: var(--teal); }
+.tk-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tk-links .doi { margin-left: 0; }
 .pj-blocks .pj-funder { margin-bottom: 8px; }
 .tk-yr { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--tk); white-space: nowrap; }
 .invited > li { --tk: var(--coral); }

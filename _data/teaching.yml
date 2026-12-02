@@ -99,10 +99,19 @@
 - kind: mentor
   label: 研究指導
   label_en: Mentoring
-  title: 指導碩士生：2017 年豪雨個案之系集統計分析研究
-  title_en: "Mentoring an M.S. student: ensemble statistical analysis of a 2017 heavy-rainfall event"
-  desc: 帶領研究規劃、系集資料分析與結果討論
-  desc_en: Guiding research design, ensemble data analysis and interpretation of results
+  years: "2022"
+  years_zh: "2022"
+  title: "協助指導碩士生蔡沛蓉：2017 年 6 月 1–2 日北台灣極端豪雨個案之雷達觀測與系集模擬分析"
+  title_en: "Co-mentored M.S. student Pei-Jung Tsai: radar observation and ensemble-simulation analysis of the extreme heavy rainfall over northern Taiwan on 1–2 June 2017"
+  desc: '碩士論文「Extreme Heavy Rainfall Event on 01–02 June 2017 over Northern Taiwan Area: Analysis of Radar Observation and Ensemble Simulations」（指導教授：鍾高陞、廖宇慶）；帶領研究規劃、系集資料分析與結果討論，研究成果已發表於 Monthly Weather Review（Ke et al., 2025）'
+  desc_en: "M.S. thesis, 2022 (advisors: K.-S. Chung and Y.-C. Liou); guided research design, ensemble data analysis and interpretation — published in Monthly Weather Review (Ke et al., 2025)"
+  links:
+    - label: 論文館藏
+      label_en: Thesis
+      url: https://ncu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991010975839006773&context=L&vid=886UST_NCU:886UST_NCU&lang=zh-tw
+    - label: DOI
+      label_en: DOI
+      url: https://doi.org/10.1175/MWR-D-24-0142.1
 
 - kind: ta
   label: 課程助教

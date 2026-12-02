@@ -166,6 +166,7 @@
           <li>
             <strong>{% if lang == 'en' %}{{ t.title_en }}{% else %}{{ t.title }}{% endif %}{% if lang == 'zh' and t.years_zh %}<small class="tk-yr">{{ t.years_zh }}</small>{% elsif t.years %}<small class="tk-yr">{{ t.years }}</small>{% endif %}</strong>
             {% if t.desc %}<span class="pj-role">{% if lang == 'en' %}{{ t.desc_en }}{% else %}{{ t.desc }}{% endif %}</span>{% endif %}
+            {% if t.links %}<span class="tk-links">{% for l in t.links %}<a class="doi" href="{{ l.url }}" target="_blank" rel="noopener">{% if lang == 'en' %}{{ l.label_en }}{% else %}{{ l.label }}{% endif %}</a>{% endfor %}</span>{% endif %}
           </li>
           {% endfor %}
         </ul>

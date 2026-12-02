@@ -391,7 +391,9 @@ def build(lang):
         yrs = (t.get('years_zh') if lang == 'zh' else None) or t.get('years')
         yrs = f'<span class="muted">（{e(str(yrs))}）</span>' if lang == 'zh' and yrs else (f'<span class="muted"> ({e(str(yrs))})</span>' if yrs else '')
         desc = f'<br><span class="muted">{e(pick(t, "desc", lang))}</span>' if t.get('desc') else ''
-        return f'<b>{e(pick(t, "title", lang))}</b>{yrs}{desc}'
+        doi = next((l['url'].replace('https://doi.org/', '') for l in t.get('links', []) if 'doi.org' in l['url']), None)
+        doi = f' <span class="doi">DOI: {e(doi)}</span>' if doi else ''
+        return f'<b>{e(pick(t, "title", lang))}</b>{yrs}{desc}{doi}'
     _tl = load('teaching.yml')
     _order = list(dict.fromkeys(t['kind'] for t in _tl))  # 同類別歸在一起，依首次出現順序
     _tl = [t for k in _order for t in _tl if t['kind'] == k]
@@ -419,6 +421,14 @@ def build(lang):
         parts.append(section('awards', H['awards'], '<ol class="list">' + ''.join(
             f'<li><span class="yr">{e(str(y))}</span><div><b>{e(a)}</b>{T["sep"]}{e(v)}</div></li>' for y, a, v in awards) + '</ol>'))
 
+    # 技術能力放在附錄（研討會、野外觀測完整清單）之前，清單可自然分頁
+    sk_rows = []
+    for g in load('skills.yml'):
+        items = g['items_en'] if lang == 'en' else g['items']
+        ev = pick(g, 'evidence', lang)
+        sk_rows.append(f'<tr><th>{e(pick(g, "title", lang))}</th><td>{e(("; " if lang == "en" else "、").join(items))}'
+                       + (f'<br><span class="muted sk-ev">{e(ev)}</span>' if ev else '') + '</td></tr>')
+    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>', 'keep'))
     def conf_list(items, prefix):
         return '<ol class="list small">' + ''.join(
             f'<li><span class="tag">{prefix}{i + 1}</span><span class="yr">{y}</span><div>{clean(pick(it, "text", lang))}</div></li>'
@@ -431,13 +441,6 @@ def build(lang):
                         f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
                         for c in camps)
     parts.append(section('field', H['camps_all'].format(n=len(camps)), f'<ol class="list small camps2">{camp_rows}</ol>'))
-    sk_rows = []
-    for g in load('skills.yml'):
-        items = g['items_en'] if lang == 'en' else g['items']
-        ev = pick(g, 'evidence', lang)
-        sk_rows.append(f'<tr><th>{e(pick(g, "title", lang))}</th><td>{e(("; " if lang == "en" else "、").join(items))}'
-                       + (f'<br><span class="muted sk-ev">{e(ev)}</span>' if ev else '') + '</td></tr>')
-    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>', 'keep'))
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
@@ -504,7 +507,7 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .list {{ list-style: none; padding: 0; margin: 0; }}
 .list li {{ display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-bottom: 4px; break-inside: avoid; }}
 .list.pubs li, .list.small li:has(.tag) {{ grid-template-columns: 26px 44px 1fr; gap: 6px; }}
-.list.small li {{ font-size: 8.5pt; margin-bottom: 1.5px; }}
+.list.small li {{ font-size: 8.4pt; margin-bottom: 1px; }}
 .tag {{ color: var(--muted); font-size: 7.8pt; font-weight: 600; padding-top: 1px; }}
 .pub.first .tag {{ color: var(--coral); }}
 .ptitle {{ font-weight: 600; }}
