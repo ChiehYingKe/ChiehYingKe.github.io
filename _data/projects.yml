@@ -1,35 +1,67 @@
 # 研究計畫參與（由新到舊）。網站「關於我」與 CV 共用。
 # years：年份；funder / title / role 為中文，_en 為英文。
 
-- years: 2024–2025
+- years: "2024"
   funder: 國科會助攻計畫
   funder_en: NSTC
-  title: 「Innovative Approaches in Statistics for Climate Change and Extreme Events」之 Topic 3「Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events」
-  title_en: "Topic 3: Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events, of “Innovative Approaches in Statistics for Climate Change and Extreme Events”"
+  title: 「Innovative Approaches in Statistics for Climate Change and Extreme Events」之 Topic 2「Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events」
+  title_en: "Topic 2: Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events, of “Innovative Approaches in Statistics for Climate Change and Extreme Events”"
   role: 研究執行、計畫期中報告
-  role_en: Research and interim reports
+  role_en: Research and interim report
 
-- years: 2024–2025
+- years: "2024"
   funder: 國科會助攻計畫
   funder_en: NSTC
-  title: 「北極研究聯合助攻：北極加速暖化之機制與環境衝擊跨域整合研究」子計畫二「氣候變遷下北極與台灣地區之遙相關—大氣垂直耦合之觀測與模擬分析：極區觀測儀器之建置與監測」
+  title: 「北極研究聯合助攻：北極加速暖化之機制與環境衝擊跨域整合研究」之「子計畫二：氣候變遷下北極與台灣地區之遙相關—大氣垂直耦合之觀測與模擬分析：極區觀測儀器之建置與監測」
   title_en: "Subproject 2 — Arctic–Taiwan Teleconnections under Climate Change: Observation and Simulation of Vertical Atmospheric Coupling (Deployment and Monitoring of Polar Instruments), of the joint Arctic research project on the mechanisms and environmental impacts of accelerated Arctic warming"
-  role: 曾赴北極架設極地觀測儀器、計畫期中報告
-  role_en: On-site instrument deployment in the Arctic and interim reports
+  role: 極地野外儀器架設、研究執行與計畫期中報告
+  role_en: Polar field instrument deployment, research and interim report
 
-- years: 2022–2023
+- years: "2023"
   funder: 中央氣象局委託計畫
   funder_en: Central Weather Bureau (contract)
   title: 先進觀測設備資料同化效益評估
   title_en: Assessment of the Data Assimilation Benefits of Advanced Observing Instruments
   role: 研究執行、計畫期末報告
-  role_en: Research and final reports
+  role_en: Research and final report
+
+- years: "2022"
+  funder: 中央氣象局委託計畫
+  funder_en: Central Weather Bureau (contract)
+  title: 先進觀測設備資料同化效益評估
+  title_en: Assessment of the Data Assimilation Benefits of Advanced Observing Instruments
+  role: 研究執行、計畫期末報告
+  role_en: Research and final report
 
 - years: "2021"
   funder: 中央氣象局委託計畫
   funder_en: Central Weather Bureau (contract)
   title: 大氣邊界層觀測設施建置與效益評估（1/2）
   title_en: Construction and Benefit Evaluation of Atmospheric Boundary Layer Observation Facilities (1/2)
+  role: 研究執行、計畫期末報告
+  role_en: Research and final report
+
+- years: "2020"
+  funder: 中央氣象局委託計畫
+  funder_en: Central Weather Bureau (contract)
+  title: 改善臺灣地區對流胞路徑預報與冰雹事件特性分析
+  title_en: Improving Convective-Cell Track Forecasts and Characterising Hail Events in Taiwan
+  role: 研究執行、計畫期末報告
+  role_en: Research and final report
+
+- years: "2019"
+  funder: 中央氣象局委託計畫
+  funder_en: Central Weather Bureau (contract)
+  title: 臺灣地區對流胞致災預報技術開發與特性分析
+  title_en: Development of Forecasting Techniques and Characteristics Analysis of Hazardous Convective Cells in Taiwan
+  role: 研究執行、計畫期末報告
+  role_en: Research and final report
+
+- years: "2018"
+  funder: 中央氣象局委託計畫
+  funder_en: Central Weather Bureau (contract)
+  title: 臺灣地區對流胞即時預報路徑誤差校驗開發
+  title_en: Development of Track-Error Verification for Real-Time Convective-Cell Nowcasting in Taiwan
   role: 研究執行、計畫期末報告
   role_en: Research and final report
 

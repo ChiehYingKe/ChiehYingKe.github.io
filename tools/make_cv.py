@@ -366,9 +366,15 @@ def build(lang):
     parts.append(section('field', H['field'], field))
 
     T = dict(T)
+    _pl = []  # 同名計畫（連續年度）在 CV 中合併為一列，例如 2022–2023
+    for pr in load('projects.yml'):
+        if _pl and _pl[-1]['title'] == pr['title'] and _pl[-1]['funder'] == pr['funder']:
+            _pl[-1] = dict(_pl[-1], years=f"{pr['years']}–{str(_pl[-1]['years']).split('–')[-1]}")
+        else:
+            _pl.append(dict(pr))
     T['projects'] = [(pr.get('years_zh') if lang == 'zh' and pr.get('years_zh') else pr['years'],
                       f'<b>{e(pick(pr, "title", lang))}</b><br><span class="muted">{e(pick(pr, "funder", lang))}{T["dash"]}{e(pick(pr, "role", lang))}</span>')
-                     for pr in load('projects.yml')]
+                     for pr in _pl]
     def inv_row(t):
         talk = pick(t, 'talk', lang)
         host, note = e(pick(t, 'host', lang)), e(pick(t, 'note', lang))
@@ -423,7 +429,7 @@ def build(lang):
     camp_rows = ''.join(f'<li><span class="yr">{e(c["when"][:7].strip())}</span>'
                         f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
                         for c in camps)
-    parts.append(section('field', H['camps_all'].format(n=len(camps)), f'<ol class="list small">{camp_rows}</ol>'))
+    parts.append(section('field', H['camps_all'].format(n=len(camps)), f'<ol class="list small camps2">{camp_rows}</ol>'))
     sk_rows = []
     for g in load('skills.yml'):
         items = g['items_en'] if lang == 'en' else g['items']
@@ -437,7 +443,7 @@ def build(lang):
     lh = 1.45 if lang == 'zh' else 1.42
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV</title>
 <style>
-@page {{ size: A4; margin: 14mm 14mm 15mm 14mm; }}
+@page {{ size: A4; margin: 12mm 13mm 13mm 13mm; }}
 * {{ box-sizing: border-box; }}
 :root {{ --navy: #0b2545; --teal: #0f9b8e; --blue: #1f6fb2; --coral: #e0573a; --amber: #d98e04; --muted: #5b6878; --line: #dbe3ec; --soft: #f1f6f9; }}
 body {{ font-family: {fonts}; color: #1a2433; font-size: 9.4pt; line-height: {lh}; margin: 0; }}
@@ -465,6 +471,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
+.camps2 {{ columns: 2; column-gap: 18px; }} .camps2 li {{ grid-template-columns: 50px 1fr; gap: 6px; font-size: 8.2pt; }}
 h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
 .radar {{ margin: 11px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 6px 6px; break-inside: avoid; }}
@@ -505,7 +512,7 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .role {{ margin: 0 0 5px; padding: 5px 9px; background: var(--soft); border-left: 3px solid var(--teal); border-radius: 4px; font-size: 8.8pt; }}
 .pill {{ display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 0 7px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; margin-left: 4px; }}
 .doi {{ color: var(--muted); font-size: 8pt; }}
-.skills {{ border-collapse: collapse; }} .skills th {{ text-align: left; padding: 1px 12px 1px 0; color: var(--navy); width: 150px; vertical-align: top; }} .skills td {{ padding: 2px 0 4px; }} .skills th {{ padding-top: 2px !important; }} .sk-ev {{ font-size: 8pt; }}
+.skills {{ border-collapse: collapse; }} .skills tr {{ break-inside: avoid; }} .skills th {{ text-align: left; padding: 1px 12px 1px 0; color: var(--navy); width: 150px; vertical-align: top; }} .skills td {{ padding: 2px 0 4px; }} .skills th {{ padding-top: 2px !important; }} .sk-ev {{ font-size: 8pt; }}
 b {{ font-weight: 700; }}
 </style></head><body>
 <header>
