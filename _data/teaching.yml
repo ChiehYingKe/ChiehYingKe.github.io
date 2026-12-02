@@ -107,7 +107,7 @@
 - kind: ta
   label: 課程助教
   label_en: TA
-  years: 2026–27
+  years: "2027"
   years_zh: 115 學年度
   title: 大學部「專題」課程助教
   title_en: Teaching Assistant, Undergraduate Research Project
@@ -117,7 +117,7 @@
 - kind: ta
   label: 課程助教
   label_en: TA
-  years: 2020–21, 2021–22
+  years: "2021, 2022"
   years_zh: 109、110 學年度
   title: 「數值模擬」課程助教
   title_en: Teaching Assistant, Numerical Simulation
@@ -127,7 +127,7 @@
 - kind: ta
   label: 課程助教
   label_en: TA
-  years: 2020–21
+  years: "2021"
   years_zh: 109 學年度
   title: 「向量分析」課程助教
   title_en: Teaching Assistant, Vector Analysis
@@ -137,7 +137,7 @@
 - kind: ta
   label: 課程助教
   label_en: TA
-  years: 2016–17, 2017–18, 2018–19, 2020–21, 2021–22
+  years: "2017, 2018, 2019, 2021, 2022"
   years_zh: 105、106、107、109、110 學年度
   title: 大學部「大氣科學概論」課程助教
   title_en: Teaching Assistant, Introduction to Atmospheric Sciences (undergraduate)
@@ -147,7 +147,7 @@
 - kind: ta
   label: 課程助教
   label_en: TA
-  years: 2015–16
+  years: "2016"
   years_zh: 104 學年度
   title: 「大氣物理 II（雲微物理）」課程助教
   title_en: Teaching Assistant, Atmospheric Physics II (Cloud Microphysics)
