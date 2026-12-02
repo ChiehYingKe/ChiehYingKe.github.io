@@ -1,4 +1,20 @@
-# 相關連結頁（中 / 英）。新增連結：在對應分類的 items 加一筆。
+# 相關連結頁（中 / 英）。新增連結：在對應分類的 items 加一筆。wide: true 的分類會橫跨整列。
+- group: 履歷下載
+  group_en: Curriculum Vitae
+  color: coral
+  wide: true
+  items:
+    - title: 中文履歷（PDF）
+      title_en: CV in Chinese (PDF)
+      desc: 中文版學術履歷，可下載
+      desc_en: Academic CV in Traditional Chinese, downloadable
+      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV_zh.pdf
+    - title: 英文履歷 CV（PDF）
+      title_en: CV in English (PDF)
+      desc: 英文版學術履歷，可下載
+      desc_en: Academic CV in English
+      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV.pdf
+
 - group: 學術單位
   group_en: Affiliations
   color: blue
@@ -24,16 +40,6 @@
   group_en: Personal & Academic Profiles
   color: teal
   items:
-    - title: 中文履歷（PDF）
-      title_en: CV in Chinese (PDF)
-      desc: 中文版學術履歷，可下載
-      desc_en: Academic CV in Traditional Chinese
-      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV_zh.pdf
-    - title: 英文履歷 CV（PDF）
-      title_en: Curriculum Vitae (PDF)
-      desc: 英文版學術履歷，可下載
-      desc_en: Academic CV, downloadable
-      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV.pdf
     - title: Email
       title_en: Email
       url: mailto:cyke812@g.ncu.edu.tw

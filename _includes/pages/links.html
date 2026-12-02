@@ -2,7 +2,7 @@
 <section class="section">
   <div class="container links-wrap">
     {% for g in site.data.links %}
-    <div class="link-group c-{{ g.color }}">
+    <div class="link-group c-{{ g.color }}{% if g.wide %} wide{% endif %}">
       <h2>{% if lang == 'en' %}{{ g.group_en }}{% else %}{{ g.group }}{% endif %}</h2>
       <ul class="link-list">
         {% for it in g.items %}
