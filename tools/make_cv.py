@@ -514,7 +514,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
-.field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 14px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
+.field2 {{ display: grid; grid-template-columns: max-content 118px; justify-content: space-evenly; gap: 14px; align-items: start; }} .field2 > .fieldl {{ max-width: 520px; }} .cmapfig {{ break-inside: avoid; }}
 .cmapfig {{ margin: 0; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
 .cmap .sea {{ fill: #eef4f8; }} .cmap .land {{ fill: #d5dbe2; stroke: #fff; stroke-width: .8; }}
 .cmap .inset-frame {{ fill: #f3f7fa; stroke: #b8c2cd; stroke-width: .8; }} .cmap .inset-text {{ font-size: 7px; font-weight: 700; fill: #5b6878; }}
