@@ -2,6 +2,51 @@
 # years：年份；funder / title / role 為中文，_en 為英文。
 # block：同一 block 在網站上合併為一張卡片；同名計畫（不同年度）會合併顯示並列出年份。
 
+- block: talent
+  years: "2026"
+  funder: 國科會「延攬客座科技人才」補助
+  funder_en: NSTC Visiting Science & Technology Talent Program
+  title: 嘉南平原對流肇始熱動力實驗：利用氣象雷達反演近地表二維水氣場資訊
+  title_en: "Convection Initiation Thermodynamics Experiment over the Chiayi–Tainan Plain (CITEWARM): Retrieving Near-Surface Two-Dimensional Water Vapour Fields from Weather Radar"
+  role: 受補助執行研究
+  role_en: Grant recipient; research
+
+- block: talent
+  years: "2025"
+  funder: 國科會「延攬客座科技人才」補助
+  funder_en: NSTC Visiting Science & Technology Talent Program
+  title: 同化雙偏極化雷達參數並發展有效同化差異反射率之新方法
+  title_en: "Assimilating Dual-Polarization Radar Variables and Developing a New Method for Effectively Assimilating Differential Reflectivity"
+  role: 受補助執行研究（三年期計畫，1/3–3/3）
+  role_en: Grant recipient; research (three-year project, 1/3–3/3)
+
+- block: talent
+  years: "2024"
+  funder: 國科會「延攬客座科技人才」補助
+  funder_en: NSTC Visiting Science & Technology Talent Program
+  title: 同化雙偏極化雷達參數並發展有效同化差異反射率之新方法
+  title_en: "Assimilating Dual-Polarization Radar Variables and Developing a New Method for Effectively Assimilating Differential Reflectivity"
+  role: 受補助執行研究（三年期計畫，1/3–3/3）
+  role_en: Grant recipient; research (three-year project, 1/3–3/3)
+
+- block: talent
+  years: "2023"
+  funder: 國科會「延攬客座科技人才」補助
+  funder_en: NSTC Visiting Science & Technology Talent Program
+  title: 同化雙偏極化雷達參數並發展有效同化差異反射率之新方法
+  title_en: "Assimilating Dual-Polarization Radar Variables and Developing a New Method for Effectively Assimilating Differential Reflectivity"
+  role: 受補助執行研究（三年期計畫，1/3–3/3）
+  role_en: Grant recipient; research (three-year project, 1/3–3/3)
+
+- block: talent
+  years: "2022"
+  funder: 國科會「延攬客座科技人才」補助
+  funder_en: NSTC Visiting Science & Technology Talent Program
+  title: 探討以都卜勒雷達風場資料進行熱動力反演之不確定性及改善方法
+  title_en: "Uncertainty of Thermodynamic Retrieval from Doppler Radar Wind Fields and Methods for Improvement"
+  role: 受補助執行研究
+  role_en: Grant recipient; research
+
 - block: nstc
   years: "2025"
   funder: 國科會助攻計畫

@@ -441,7 +441,7 @@ def build(lang):
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
-    lh = 1.45 if lang == 'zh' else 1.42
+    lh = 1.45 if lang == 'zh' else 1.37
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV</title>
 <style>
 @page {{ size: A4; margin: 12mm 13mm 13mm 13mm; }}
@@ -477,7 +477,7 @@ h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
 .radar {{ margin: 11px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 6px 6px; break-inside: avoid; }}
 .radar figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; }}
-.radar svg {{ display: block; width: 100%; height: auto; }}
+.radar svg {{ display: block; width: 100%; height: auto; overflow: visible; }}
 .radar .ring {{ fill: none; stroke: #c9d4df; stroke-width: .7; }}
 .radar .spoke {{ stroke: #c9d4df; stroke-width: .7; }}
 .radar .tick {{ font-size: 6.5px; fill: #8a96a3; }}
@@ -502,7 +502,7 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .chips li {{ padding: 2px 10px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; font-size: 8.6pt; }}
 .chips.topics li {{ color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); font-weight: 600; }}
 .list {{ list-style: none; padding: 0; margin: 0; }}
-.list li {{ display: grid; grid-template-columns: 92px 1fr; gap: 8px; margin-bottom: 4px; break-inside: avoid; }}
+.list li {{ display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-bottom: 4px; break-inside: avoid; }}
 .list.pubs li, .list.small li:has(.tag) {{ grid-template-columns: 26px 44px 1fr; gap: 6px; }}
 .list.small li {{ font-size: 8.5pt; margin-bottom: 1.5px; }}
 .tag {{ color: var(--muted); font-size: 7.8pt; font-weight: 600; padding-top: 1px; }}
