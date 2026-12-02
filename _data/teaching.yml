@@ -116,16 +116,6 @@
 - kind: ta
   label: 課程助教
   label_en: TA
-  years: "2027"
-  years_zh: 115 學年度
-  title: 大學部「專題」課程助教
-  title_en: Teaching Assistant, Undergraduate Research Project
-  desc: 課程協助、專題實作討論
-  desc_en: Class support and discussion of students' project work
-
-- kind: ta
-  label: 課程助教
-  label_en: TA
   years: "2020, 2021"
   years_zh: 109、110 學年度
   title: 「數值模擬」課程助教
@@ -152,6 +142,16 @@
   title_en: Teaching Assistant, Introduction to Atmospheric Sciences (undergraduate)
   desc: 課堂協助、作業與考試批改、課後輔導
   desc_en: Class support, grading of assignments and exams, tutoring
+
+- kind: ta
+  label: 課程助教
+  label_en: TA
+  years: "2017"
+  years_zh: 105 學年度
+  title: 大學部「專題」課程助教
+  title_en: Teaching Assistant, Undergraduate Research Project
+  desc: 課程協助、專題實作討論
+  desc_en: Class support and discussion of students' project work
 
 - kind: ta
   label: 課程助教
