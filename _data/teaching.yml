@@ -1,6 +1,6 @@
 # 教學、指導與學術交流。網站「關於我」與 CV 共用。
 # kind：visit / teach / train（雷達訓練課程講師）/ mentor / ta；label 為左欄類別；title / desc 為中文，_en 為英文。
-# years：英文版年份（學年度，例如 "2020–21"）；years_zh：中文版（例如 "109 學年度"）。desc 可省略。
+# years：英文版年份（西元年，例如 "2021" 或 "2016, 2017"）；years_zh：中文版（例如 "109 學年度"）。desc 可省略。
 
 - kind: visit
   label: 學術訪問
