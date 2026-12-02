@@ -85,12 +85,51 @@ def group_campaigns():
         if items:
             ys = sorted({int(c['when'][:4]) for c in items})
             yr = str(ys[0]) if len(ys) == 1 else (f'{ys[0]}–{ys[-1]}' if ys == list(range(ys[0], ys[-1] + 1)) else str(ys[0]) + ''.join('/' + str(y)[2:] for y in ys[1:]))
-            out.append((yr, en_name, zh_name, len(items)))
+            out.append((yr, en_name, zh_name, len(items), ys[-1]))
     rest = [c for i, c in enumerate(camps) if i not in used]
-    return out, rest
+    out.sort(key=lambda g: -g[4])  # 依最近年份遞減
+    return [g[:4] for g in out], rest
 
 
 GROUPED, OTHER = group_campaigns()
+
+
+def camp_map_svg(lang):
+    """野外觀測地圖（台灣＋韓國小圖），沿用網站首頁的底圖與圖示，於 Python 中畫上觀測點。"""
+    svg = open(os.path.join(ROOT, '_includes', 'home-camp-map.svg.html'), encoding='utf-8').read()
+    types = load('campaign_types.yml')
+    col = lambda t: '#0b2545' if 'var(' in str(types[t]['color']) else types[t]['color']
+    def proj(attrs, lat, lng):
+        d = dict(re.findall(r'data-(lng0|lat0|k|c)="([\d.]+)"', attrs))
+        k, c = float(d['k']), float(d['c'])
+        return (lng - float(d['lng0'])) * k * c, (float(d['lat0']) - lat) * k
+    tw_attrs = re.search(r'<svg class="rmap tw[^>]*>', svg).group(0)
+    kr_attrs = re.search(r'<svg class="rmap kr[^>]*>', svg).group(0)
+    kr_vb = float(re.search(r'viewBox="0 0 ([\d.]+)', kr_attrs).group(1)); kr_w = float(re.search(r'width="([\d.]+)"', kr_attrs).group(1))
+    groups = {}
+    for cp in camps:
+        m = 'kr' if cp.get('country') == 'kr' else 'tw'
+        key = next((g for g in groups if g[0] == m and abs(g[1] - cp['lat']) < 0.08 and abs(g[2] - cp['lng']) < 0.08), (m, cp['lat'], cp['lng']))
+        groups.setdefault(key, {}).setdefault(cp['type'], []).append(cp)
+    pins = {'tw': [], 'kr': []}
+    for (m, lat, lng), by in groups.items():
+        R = 8.0 * (kr_vb / kr_w if m == 'kr' else 1)
+        x, y = proj(kr_attrs if m == 'kr' else tw_attrs, lat, lng)
+        for j, (t, lst) in enumerate(by.items()):
+            cy = y + j * R * 2.1
+            g = (f'<g transform="translate({x:.1f},{cy:.1f})" style="color:{col(t)}"><circle r="{R:.2f}" fill="#fff" stroke="currentColor" stroke-width="{R*0.2:.2f}"/>'
+                 f'<svg x="{-R*.62:.2f}" y="{-R*.62:.2f}" width="{R*1.24:.2f}" height="{R*1.24:.2f}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" overflow="visible">{types[t]["icon"]}</svg>')
+            if len(lst) > 1:
+                g += (f'<circle cx="{R*.75:.2f}" cy="{-R*.75:.2f}" r="{R*.45:.2f}" fill="currentColor"/>'
+                      f'<text x="{R*.75:.2f}" y="{-R*.75:.2f}" font-size="{R*.6:.2f}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">{len(lst)}</text>')
+            pins[m].append(g + '</g>')
+    parts = svg.split('<g class="pins">')
+    # 第一個 pins 屬於韓國小圖（內層 svg），第二個屬於台灣主圖
+    kr_first = parts[0].rfind('<svg class="rmap kr') > parts[0].rfind('<svg class="rmap tw')
+    order = ['kr', 'tw'] if kr_first else ['tw', 'kr']
+    out = parts[0] + '<g class="pins">' + ''.join(pins[order[0]]) + parts[1] + '<g class="pins">' + ''.join(pins[order[1]]) + parts[2]
+    out = re.sub(r"\{% if page.lang == 'en' %\}(.*?)\{% else %\}(.*?)\{% endif %\}", lambda m: m.group(1) if lang == 'en' else m.group(2), out)
+    return out.replace('class="rmap tw home-cmap"', 'class="cmap"')
 
 CONTACT = {
     'email': 'cyke812@g.ncu.edu.tw',
@@ -359,10 +398,10 @@ def build(lang):
         for a, b, c, d in T['edu']) + '</ol>')
     parts.append(f'<div class="two"><div>{left}</div>{radar_svg(lang)}</div>')
 
-    field = f'<p class="role">{e(T["field_role"])}</p><ol class="list fieldl">' + ''.join(
+    field = f'<p class="role">{e(T["field_role"])}</p><div class="field2"><ol class="list fieldl">' + ''.join(
         f'<li><span class="yr">{e(yr)}</span><div><b>{e(zh if lang == "zh" else en_)}</b> '
         f'<span class="pill">{T["deploy"].format(n=n)}</span></div></li>'
-        for yr, en_, zh, n in GROUPED) + '</ol>'
+        for yr, en_, zh, n in GROUPED) + f'</ol><figure class="cmapfig">{camp_map_svg(lang)}</figure></div>'
     parts.append(section('field', H['field'], field))
 
     T = dict(T)
@@ -475,8 +514,12 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
+.field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 14px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
+.cmapfig {{ margin: 0; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
+.cmap .sea {{ fill: #eef4f8; }} .cmap .land {{ fill: #d5dbe2; stroke: #fff; stroke-width: .8; }}
+.cmap .inset-frame {{ fill: #f3f7fa; stroke: #b8c2cd; stroke-width: .8; }} .cmap .inset-text {{ font-size: 7px; font-weight: 700; fill: #5b6878; }}
 .list.fieldl li {{ grid-template-columns: 70px 1fr; gap: 4px; }} .list.fieldl .yr {{ white-space: nowrap; font-size: 8.8pt; }}
-.camps2 {{ columns: 2; column-gap: 24px; column-rule: 0.6px solid var(--line); }} .camps2 li {{ grid-template-columns: 38px 1fr; gap: 3px; font-size: 7.9pt; line-height: 1.3; margin-bottom: 1px; }}
+.camps2 {{ columns: 2; column-gap: 52px; column-rule: 0.6px solid var(--line); }} .list.small.camps2 li {{ grid-template-columns: 70px 1fr; gap: 4px; font-size: 7.9pt; line-height: 1.3; margin-bottom: 1px; }}
 h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
 .radar {{ margin: 11px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 6px 6px; break-inside: avoid; }}
