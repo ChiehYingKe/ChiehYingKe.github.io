@@ -140,13 +140,18 @@
 
     <h2 class="awards-h">{% if lang == 'en' %}Teaching, Mentoring &amp; Academic Visits{% else %}教學、指導與學術交流{% endif %}</h2>
     <ol class="projects teaching">
-      {% for t in site.data.teaching %}
-      <li class="tk-{{ t.kind }}">
-        <span class="pj-when">{% if lang == 'en' %}{{ t.label_en }}{% else %}{{ t.label }}{% endif %}{% if lang == 'zh' and t.years_zh %}<small>{{ t.years_zh }}</small>{% elsif t.years %}<small>{{ t.years }}</small>{% endif %}</span>
-        <div>
-          <strong>{% if lang == 'en' %}{{ t.title_en }}{% else %}{{ t.title }}{% endif %}</strong>
-          {% if t.desc %}<span class="pj-role">{% if lang == 'en' %}{{ t.desc_en }}{% else %}{{ t.desc }}{% endif %}</span>{% endif %}
-        </div>
+      {% assign tgroups = site.data.teaching | group_by: "kind" %}
+      {% for g in tgroups %}{% assign t0 = g.items | first %}
+      <li class="tk-{{ g.name }}">
+        <span class="pj-when">{% if lang == 'en' %}{{ t0.label_en }}{% else %}{{ t0.label }}{% endif %}</span>
+        <ul class="tk-items">
+          {% for t in g.items %}
+          <li>
+            <strong>{% if lang == 'en' %}{{ t.title_en }}{% else %}{{ t.title }}{% endif %}{% if lang == 'zh' and t.years_zh %}<small class="tk-yr">{{ t.years_zh }}</small>{% elsif t.years %}<small class="tk-yr">{{ t.years }}</small>{% endif %}</strong>
+            {% if t.desc %}<span class="pj-role">{% if lang == 'en' %}{{ t.desc_en }}{% else %}{{ t.desc }}{% endif %}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
       </li>
       {% endfor %}
     </ol>

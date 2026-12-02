@@ -296,6 +296,10 @@ p { margin: 0 0 1em; }
 .teaching .tk-visit { --tk: var(--coral); }
 .teaching .tk-mentor { --tk: var(--green); }
 .teaching .tk-ta { --tk: var(--amber); }
+.tk-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.tk-items > li { --tk: inherit; display: block; padding: 0; border: 0; background: none; border-radius: 0; }
+.tk-items > li + li { padding-top: 12px; border-top: 1px dashed var(--line); }
+.tk-yr { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--tk); white-space: nowrap; }
 .invited li { --tk: var(--coral); }
 .invited .tk-online { --tk: var(--teal); }
 .pj-authors { display: block; font-size: 14px; margin-top: 2px; }

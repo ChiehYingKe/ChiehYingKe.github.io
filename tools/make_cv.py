@@ -382,7 +382,10 @@ def build(lang):
         yrs = f'<span class="muted">（{e(str(yrs))}）</span>' if lang == 'zh' and yrs else (f'<span class="muted"> ({e(str(yrs))})</span>' if yrs else '')
         desc = f'<br><span class="muted">{e(pick(t, "desc", lang))}</span>' if t.get('desc') else ''
         return f'<b>{e(pick(t, "title", lang))}</b>{yrs}{desc}'
-    T['teaching'] = [(pick(t, 'label', lang), teach_row(t)) for t in load('teaching.yml')]
+    _tl = load('teaching.yml')
+    _order = list(dict.fromkeys(t['kind'] for t in _tl))  # 同類別歸在一起，依首次出現順序
+    _tl = [t for k in _order for t in _tl if t['kind'] == k]
+    T['teaching'] = [(pick(t, 'label', lang) if i == 0 or _tl[i - 1]['kind'] != t['kind'] else '', teach_row(t)) for i, t in enumerate(_tl)]
     for key in ['projects', 'invited', 'teaching', 'review']:
         if T[key]:
             parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(
