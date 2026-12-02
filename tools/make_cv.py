@@ -368,8 +368,9 @@ def build(lang):
     T = dict(T)
     _pl = []  # 同名計畫（連續年度）在 CV 中合併為一列，例如 2022–2023
     for pr in load('projects.yml'):
-        if _pl and _pl[-1]['title'] == pr['title'] and _pl[-1]['funder'] == pr['funder']:
-            _pl[-1] = dict(_pl[-1], years=f"{pr['years']}–{str(_pl[-1]['years']).split('–')[-1]}")
+        prev = next((x for x in _pl if x['title'] == pr['title'] and x['funder'] == pr['funder']), None)
+        if prev:  # 同名計畫：年份合併為區間（如 2024–2025、2022–2023）
+            prev['years'] = f"{pr['years']}–{str(prev['years']).split('–')[-1]}"
         else:
             _pl.append(dict(pr))
     T['projects'] = [(pr.get('years_zh') if lang == 'zh' and pr.get('years_zh') else pr['years'],
