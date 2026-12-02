@@ -124,7 +124,7 @@ TEXT = {
             '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM), and NCAR S-Pol radar operation shifts for the U.S. PRECIP campaign held jointly with TAHOPE in 2022. '
             'Research combines multiple-Doppler wind (WISSDOM) and thermodynamic (TPTRS) retrieval, radar data assimilation '
             '(EnKF / WRF-LETKF) of radar and retrieved temperature and water vapour, and ensemble sensitivity analysis with k-means '
-            f"clustering. Actively engaged in interdisciplinary NSTC joint projects — statistics for extreme weather and Arctic research with the Taiwan Polar Institute — among {N_PROJ} NSTC, CWB and MOE projects. "
+            f"clustering. Actively engaged in interdisciplinary NSTC joint projects — statistics for extreme weather and Arctic research with the Taiwan Polar Institute — among {N_PROJ} NSTC, CWB, NCSIST and MOE projects. "
             f"Author of {S['published']} peer-reviewed journal papers ({S['first']} first-author, mainly in <em>Monthly Weather Review</em>; "
             f"{S['review']} more under review) and {S['conf']} conference presentations in {S['countries'] + 1} countries."
         ),
@@ -183,7 +183,7 @@ TEXT = {
             f"操作 TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達參與野外觀測 {S['camps']} 次"
             '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM），並參與 2022 年與 TAHOPE 同步進行之美國 PRECIP 國際觀測實驗的 NCAR S-Pol 雷達觀測值班。'
             '研究結合多都卜勒風場（WISSDOM）與熱動力（TPTRS）反演、雷達與反演溫度／水氣之資料同化（EnKF / WRF-LETKF），'
-            f"以及系集敏感度分析與 k-means 分群。積極投入跨領域的國科會助攻計畫，包括結合統計方法的極端天氣研究與北極研究聯合助攻計畫（與台灣極地研究中心合作），累計參與國科會、中央氣象局與教育部計畫 {N_PROJ} 項。"
+            f"以及系集敏感度分析與 k-means 分群。積極投入跨領域的國科會助攻計畫，包括結合統計方法的極端天氣研究與北極研究聯合助攻計畫（與台灣極地研究中心合作），累計參與國科會、中央氣象局、中科院與教育部計畫 {N_PROJ} 項。"
             f"已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 <em>Monthly Weather Review</em>；"
             f"另 {S['review']} 篇審查中），研討會發表 {S['conf']} 篇，足跡遍及 {S['countries'] + 1} 個國家。"
         ),
@@ -441,7 +441,7 @@ def build(lang):
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
-    lh = 1.45 if lang == 'zh' else 1.37
+    lh = 1.42 if lang == 'zh' else 1.37
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV</title>
 <style>
 @page {{ size: A4; margin: 12mm 13mm 13mm 13mm; }}

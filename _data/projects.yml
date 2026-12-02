@@ -110,6 +110,16 @@
   role: 研究執行、計畫期末報告
   role_en: Research and final report
 
+- block: ncsist
+  years: "2021"
+  years_zh: 110 年度
+  funder: 國家中山科學研究院
+  funder_en: National Chung-Shan Institute of Science and Technology (NCSIST)
+  title: 無人機於人工增雨應用之焰彈試驗氣象研究分析
+  title_en: Meteorological Research and Analysis for Seeding-Flare Tests in UAV-Based Cloud Seeding
+  role: 枯水期空中增雨焰彈作業之天氣守視與預報增報、參與人工增雨觀測實驗
+  role_en: Weather watch and supplementary forecasts for dry-season airborne cloud-seeding flare operations; participated in cloud-seeding observation experiments
+
 - block: cwb1
   years: "2020"
   funder: 中央氣象局委託計畫
