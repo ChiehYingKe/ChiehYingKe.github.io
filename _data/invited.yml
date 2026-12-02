@@ -1,8 +1,11 @@
 # 受邀演講（由新到舊）。網站「關於我」與 CV 共用。
 # years：日期（例如 "2025-09-24"），未知可省略；talk / talk_en：講題；authors：共同作者（自己用 <b>）。
-# mode：onsite 現場 / online 線上。南區統計研討會的邀請演講也同時列在 conferences.yml（invited: true）。
+# mode：onsite 現場 / online 線上。group：同一 group 的演講在網站上合併成一張卡片（group_label 為卡片標題，取該組第一筆）。南區統計研討會的邀請演講也同時列在 conferences.yml（invited: true）。
 
-- years: "2026"
+- group: stats
+  group_label: 南區統計研討會
+  group_label_en: Southern Taiwan Statistics Conference
+  years: "2026"
   talk: Contrasting Dynamical and Thermodynamical Controls of Heavy Rainfall in Northern and Southern Taiwan Using ESA and Clustering
   authors: "<b>Ke, C.-Y.</b>, C.-L. Ho, and K.-S. Chung"
   host: 第三十五屆南區統計研討會暨 2026 中華機率統計學會年會，台南
@@ -11,7 +14,10 @@
   note: 研討會邀請演講
   note_en: Invited conference talk
 
-- years: "2025-09-24"
+- group: soochow
+  group_label: 東吳大學
+  group_label_en: Soochow University
+  years: "2025-09-24"
   talk: 「用雷達看見下雨的祕密」——大氣科學中的數學視角
   talk_en: "Seeing the Secrets of Rain with Radar: A Mathematical Perspective in Atmospheric Sciences"
   host: 東吳大學 數學系（外雙溪校區）
@@ -20,7 +26,10 @@
   note: 受邀演講
   note_en: Invited talk
 
-- years: "2025"
+- group: stats
+  group_label: 南區統計研討會
+  group_label_en: Southern Taiwan Statistics Conference
+  years: "2025"
   talk: "Dynamics of the Intense Coastal Rainfall Event during TAHOPE-IOP3: Radar Wind Retrieval, Ensemble Sensitivity Analysis, and k-Means Clustering"
   authors: "<b>Ke, C.-Y.</b>, S.-K. Yang, and K.-S. Chung"
   host: 第三十四屆南區統計研討會暨 2025 中華機率統計學會年會，新北
@@ -29,7 +38,10 @@
   note: 研討會邀請演講
   note_en: Invited conference talk
 
-- years: "2024"
+- group: stats
+  group_label: 南區統計研討會
+  group_label_en: Southern Taiwan Statistics Conference
+  years: "2024"
   talk: Exploring the Relationship Between Meteorological Variables through Unsupervised Clustering and Sensitivity Analysis in Weather Model Ensemble Forecasts
   authors: "<b>Ke, C.-Y.</b>, P.-J. Tsai, K.-S. Chung, and S.-K. Yang"
   host: 第三十三屆南區統計研討會暨 2024 中華機率統計學會年會，高雄
@@ -38,7 +50,10 @@
   note: 研討會邀請演講
   note_en: Invited conference talk
 
-- years: "2024-03"
+- group: hawaii
+  group_label: 夏威夷大學
+  group_label_en: University of Hawaiʻi
+  years: "2024-03"
   talk: Ensemble Cluster Analysis of an Extreme Heavy Rainfall Event over Northern Taiwan
   authors: "<b>Ke, C.-Y.</b>, P.-J. Tsai, K.-S. Chung, Y.-C. Liou, and Y.-L. Chen"
   host: 美國夏威夷大學
@@ -47,7 +62,10 @@
   note: 受邀線上演講
   note_en: Invited online seminar
 
-- years: "2023"
+- group: stats
+  group_label: 南區統計研討會
+  group_label_en: Southern Taiwan Statistics Conference
+  years: "2023"
   talk: Unsupervised Machine Learning for Analyzing Ensemble Simulations of Extreme Heavy Rainfall Event in Northern Taiwan
   authors: "<b>Ke, C.-Y.</b>, P.-J. Tsai, and K.-S. Chung"
   host: 第三十二屆南區統計研討會暨 2023 中華機率統計學會年會，花蓮
@@ -56,14 +74,13 @@
   note: 研討會邀請演講
   note_en: Invited conference talk
 
-- host: 瑞典哥德堡大學
-  host_en: University of Gothenburg, Sweden
+- group: sweden
+  group_label: 瑞典學術訪問
+  group_label_en: Visit to Sweden
+  years: "2023"
+  talk: Exploring Meteorological Radar Applications for Enhanced Rainfall Forecasting in Taiwan's Frontal Rainfall Events
+  host: 瑞典 Chalmers 理工大學、哥德堡大學（各一場）
+  host_en: Chalmers University of Technology and University of Gothenburg, Sweden (one seminar each)
   mode: onsite
-  note: 短期訪問期間受邀演講
-  note_en: Invited seminar during a short-term research visit
-
-- host: 瑞典 Chalmers 理工大學
-  host_en: Chalmers University of Technology, Gothenburg, Sweden
-  mode: onsite
-  note: 短期訪問期間受邀演講
-  note_en: Invited seminar during a short-term research visit
+  note: 短期學術訪問期間受邀演講
+  note_en: Invited seminars during a short-term research visit

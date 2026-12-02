@@ -376,7 +376,10 @@ def build(lang):
             return f'<b>{host}</b><span class="muted">{T["dash"]}{note}</span>'
         au = f'{t["authors"]}<br>' if t.get('authors') else ''
         return f'<b>{e(talk)}</b><br>{au}<span class="muted">{host}{T["dash"]}{note}</span>'
-    T['invited'] = [(t.get('years') or ('Invited' if lang == 'en' else '受邀'), inv_row(t)) for t in load('invited.yml')]
+    _il = load('invited.yml')
+    _go = list(dict.fromkeys(t.get('group', i) for i, t in enumerate(_il)))  # 同一 group 排在一起
+    _il = [t for g in _go for i, t in enumerate(_il) if t.get('group', i) == g]
+    T['invited'] = [(t.get('years') or ('Invited' if lang == 'en' else '受邀'), inv_row(t)) for t in _il]
     def teach_row(t):
         yrs = (t.get('years_zh') if lang == 'zh' else None) or t.get('years')
         yrs = f'<span class="muted">（{e(str(yrs))}）</span>' if lang == 'zh' and yrs else (f'<span class="muted"> ({e(str(yrs))})</span>' if yrs else '')

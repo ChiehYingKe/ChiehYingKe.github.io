@@ -124,16 +124,20 @@
 
     <h2 class="awards-h">{% if lang == 'en' %}Invited Talks{% else %}受邀演講{% endif %}</h2>
     <ol class="projects teaching invited">
-      {% for t in site.data.invited %}
-      <li class="tk-{{ t.mode }}">
-        <span class="pj-when">{% if t.years %}{{ t.years }}{% elsif lang == 'en' %}Invited{% else %}受邀演講{% endif %}{% if t.mode == 'online' %}<small>{% if lang == 'en' %}Online{% else %}線上{% endif %}</small>{% endif %}</span>
-        <div>
+      {% assign igroups = site.data.invited | group_by: "group" %}
+      {% for g in igroups %}{% assign t0 = g.items | first %}
+      <li class="tk-{{ t0.mode }}">
+        <span class="pj-when">{% if lang == 'en' %}{{ t0.group_label_en }}{% else %}{{ t0.group_label }}{% endif %}{% if t0.mode == 'online' %}<small>{% if lang == 'en' %}Online{% else %}線上{% endif %}</small>{% endif %}</span>
+        <ul class="tk-items">
+          {% for t in g.items %}
           {% if lang == 'en' %}{% assign tk = t.talk_en | default: t.talk %}{% assign hs = t.host_en %}{% assign nt = t.note_en %}{% else %}{% assign tk = t.talk %}{% assign hs = t.host %}{% assign nt = t.note %}{% endif %}
-          {% if tk %}<strong>{{ tk }}</strong>{% if t.authors %}<span class="pj-authors">{{ t.authors }}</span>{% endif %}
-          <span class="pj-role">{{ hs }} · {{ nt }}</span>
-          {% else %}<strong>{{ hs }}</strong>
-          <span class="pj-role">{{ nt }}</span>{% endif %}
-        </div>
+          <li>
+            <strong>{{ tk }}{% if t.years %}<small class="tk-yr">{{ t.years }}</small>{% endif %}</strong>
+            {% if t.authors %}<span class="pj-authors">{{ t.authors }}</span>{% endif %}
+            <span class="pj-role">{{ hs }} · {{ nt }}</span>
+          </li>
+          {% endfor %}
+        </ul>
       </li>
       {% endfor %}
     </ol>
