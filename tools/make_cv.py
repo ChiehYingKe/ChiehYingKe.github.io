@@ -359,7 +359,7 @@ def build(lang):
         for a, b, c, d in T['edu']) + '</ol>')
     parts.append(f'<div class="two"><div>{left}</div>{radar_svg(lang)}</div>')
 
-    field = f'<p class="role">{e(T["field_role"])}</p><ol class="list">' + ''.join(
+    field = f'<p class="role">{e(T["field_role"])}</p><ol class="list fieldl">' + ''.join(
         f'<li><span class="yr">{e(yr)}</span><div><b>{e(zh if lang == "zh" else en_)}</b> '
         f'<span class="pill">{T["deploy"].format(n=n)}</span></div></li>'
         for yr, en_, zh, n in GROUPED) + '</ol>'
@@ -475,6 +475,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
+.list.fieldl li {{ grid-template-columns: 70px 1fr; gap: 4px; }} .list.fieldl .yr {{ white-space: nowrap; font-size: 8.8pt; }}
 .camps2 {{ columns: 2; column-gap: 24px; column-rule: 0.6px solid var(--line); }} .camps2 li {{ grid-template-columns: 38px 1fr; gap: 3px; font-size: 7.9pt; line-height: 1.3; margin-bottom: 1px; }}
 h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
