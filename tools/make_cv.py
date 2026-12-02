@@ -377,9 +377,12 @@ def build(lang):
         au = f'{t["authors"]}<br>' if t.get('authors') else ''
         return f'<b>{e(talk)}</b><br>{au}<span class="muted">{host}{T["dash"]}{note}</span>'
     T['invited'] = [(t.get('years') or ('Invited' if lang == 'en' else '受邀'), inv_row(t)) for t in load('invited.yml')]
-    T['teaching'] = [(pick(t, 'label', lang) + (f' {t["years_zh"] if lang == "zh" and t.get("years_zh") else t["years"]}' if t.get('years') else ''),
-                      f'<b>{e(pick(t, "title", lang))}</b><br><span class="muted">{e(pick(t, "desc", lang))}</span>')
-                     for t in load('teaching.yml')]
+    def teach_row(t):
+        yrs = (t.get('years_zh') if lang == 'zh' else None) or t.get('years')
+        yrs = f'<span class="muted">（{e(str(yrs))}）</span>' if lang == 'zh' and yrs else (f'<span class="muted"> ({e(str(yrs))})</span>' if yrs else '')
+        desc = f'<br><span class="muted">{e(pick(t, "desc", lang))}</span>' if t.get('desc') else ''
+        return f'<b>{e(pick(t, "title", lang))}</b>{yrs}{desc}'
+    T['teaching'] = [(pick(t, 'label', lang), teach_row(t)) for t in load('teaching.yml')]
     for key in ['projects', 'invited', 'teaching', 'review']:
         if T[key]:
             parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(
