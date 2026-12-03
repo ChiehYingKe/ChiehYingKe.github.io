@@ -46,6 +46,9 @@
   where_en: "Yong'an Fishing Harbor, Taoyuan"
   lat: 24.99
   lng: 121.01
+  intl: true
+  note: 與美國 PRECIP、日本 T-PARCII 同步進行的國際聯合實驗。除 TEAM-R 值班觀測外，也加入美國 NCAR 團隊值班 S-Pol 雷達，與美國科學家交流劇烈天氣現場觀測與分析；從科學實驗規劃到場址勘查全程參與討論。
+  note_en: Joint international campaign with the U.S. PRECIP and Japan's T-PARCII. Besides TEAM-R shifts, joined the NCAR team on S-Pol radar operation shifts and exchanged ideas with U.S. scientists on severe-weather field observation and analysis; took part from scientific planning through site survey.
   url: https://rain.as.ntu.edu.tw/TAHOPE/TAHOPE-home.html
 
 - when: 2021.11.24 — 12.01
@@ -168,6 +171,8 @@
   lng: 128.72
   country: kr
   intl: true
+  note: 隨 TEAM-R 赴韓國值班觀測；在台灣難得的冰雪觀測。從科學實驗規劃到場址勘查全程參與討論。
+  note_en: Deployed TEAM-R to Korea for observation shifts — a rare snow and ice observation opportunity for Taiwan. Took part from scientific planning through site survey.
   url: https://science.nasa.gov/science-org-term/eo-field-campaigns-international-collaborative-experiments-for-pyeongchang-2018-olympic-and-paralympic-winter-games-ice-pop
 
 - when: 2016.09.01 — 09.10

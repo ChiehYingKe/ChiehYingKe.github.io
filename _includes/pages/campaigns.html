@@ -13,6 +13,7 @@
           <span class="type-chip"><svg viewBox="0 0 24 24" aria-hidden="true">{{ ty.icon }}</svg>{% if lang == 'en' %}{{ ty.en }}{% else %}{{ ty.zh }}{% endif %}</span>
           <h3>{% if c.url %}<a class="camp-link" href="{{ c.url }}" target="_blank" rel="noopener">{% endif %}{% if lang == 'en' %}{{ c.title_en }}{% else %}{{ c.title }}{% endif %}{% if c.url %}&#8288;<span class="ext" aria-hidden="true">↗</span></a>{% endif %}{% if c.intl %} <span class="kind k-intl">{{ L.intl }}</span>{% endif %}</h3>
           <p>{% if lang == 'en' %}{{ c.where_en }}{% else %}{{ c.where }}{% endif %}</p>
+          {% if c.note %}<p class="camp-note">{% if lang == 'en' %}{{ c.note_en }}{% else %}{{ c.note }}{% endif %}</p>{% endif %}
         </div>
       </li>
       {% endfor %}

@@ -172,7 +172,7 @@ TEXT = {
               'preprint': 'Preprint', 'thesis': 'Thesis', 'awards': 'Awards', 'confs': 'Conference Presentations',
               'intl': 'International ({n})', 'dom': 'Domestic ({n})', 'camps_all': 'All field deployments ({n})',
               'skills': 'Skills'},
-        'field_role': 'Role: TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations, mini-radiosonde launches and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP).',
+        'field_role': 'Role: TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations, mini-radiosonde launches and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP). International campaigns: ICE-POP 2018 in Korea (TEAM-R shifts; rare snow and ice observations) and TAHOPE/PRECIP 2022 (TEAM-R and NCAR S-Pol shifts with U.S. scientists), both from scientific planning through site survey.',
         'deploy': '{n} deployment(s)',
         'pub_note': 'Bold = C.-Y. Ke.',
         'interests': [
@@ -230,7 +230,7 @@ TEXT = {
               'journal': '期刊論文', 'book': '專書章節', 'preprint': '預印本', 'thesis': '學位論文', 'awards': '獲獎',
               'confs': '研討會發表', 'intl': '國際研討會（{n} 篇）', 'dom': '國內研討會（{n} 篇）',
               'camps_all': '野外觀測完整列表（{n} 次）', 'skills': '技術能力'},
-        'field_role': '工作內容：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設、微型探空施放與資料分析，並編修 TEAM-R 標準作業程序手冊（架站與撤站、每日觀測 SOP）。',
+        'field_role': '工作內容：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設、微型探空施放與資料分析，並編修 TEAM-R 標準作業程序手冊（架站與撤站、每日觀測 SOP）。國際觀測：韓國 ICE-POP（TEAM-R 值班，難得的冰雪觀測）與 TAHOPE／PRECIP（TEAM-R 及美國 NCAR S-Pol 雷達值班，與美國科學家交流），皆從科學實驗規劃到場址勘查全程參與。',
         'deploy': '{n} 次',
         'pub_note': '粗體為本人。',
         'interests': [
@@ -484,7 +484,7 @@ def build(lang):
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
-    lh = 1.4 if lang == 'zh' else 1.37
+    lh = 1.37
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV</title>
 <style>
 @page {{ size: A4; margin: 12mm 13mm 13mm 13mm; }}
