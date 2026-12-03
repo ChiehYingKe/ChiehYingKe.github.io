@@ -44,6 +44,8 @@
   authors: Lee, J.-W., K.-H. Min, K.-S. Chung, C.-R. You, <b>C.-Y. Ke</b>, and G. Lee
   venue: <em>Atmospheric Research</em>, 314, 107804.
   doi: 10.1016/j.atmosres.2024.107804
+  note: 國際合作：提供 WRF-LETKF 雷達資料同化系統，與韓國慶北大學團隊於 ICE-POP 2018 降雪個案進行同化比較實驗
+  note_en: "International collaboration: contributed the WRF-LETKF radar data assimilation system for intercomparison experiments with Kyungpook National University on ICE-POP 2018 snowfall cases in Korea"
 
 - type: journal
   year: 2022

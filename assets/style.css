@@ -241,6 +241,8 @@ p { margin: 0 0 1em; }
 .k-thesis   { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
 .k-intl     { background: color-mix(in srgb, var(--coral) 15%, transparent); color: var(--coral); }
 .k-local    { background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
+.k-collab   { background: color-mix(in srgb, var(--teal) 16%, transparent); color: var(--teal); }
+.pub-note { margin: 6px 0 0 !important; font-size: 13.5px; color: var(--muted); }
 .k-award    { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
 
 /* About */

@@ -7,6 +7,7 @@
     <p class="pub-title">{% if include.lang == 'en' and p.title_en %}{{ p.title_en }}{% else %}{{ p.title }}{% endif %}</p>
     <p class="pub-authors">{% if include.lang == 'en' and p.authors_en %}{{ p.authors_en }}{% else %}{{ p.authors }}{% endif %}</p>
     <p class="pub-venue">{% if include.lang == 'en' and p.venue_en %}{{ p.venue_en }}{% else %}{{ p.venue }}{% endif %}{% if p.doi %} <a class="doi" href="https://doi.org/{{ p.doi }}">DOI</a>{% elsif p.url %} <a class="doi" href="{{ p.url }}" target="_blank" rel="noopener">{% if include.lang == 'en' %}Library{% else %}館藏{% endif %}</a>{% endif %}</p>
+    {% if p.note %}<p class="pub-note"><span class="kind k-collab">{% if include.lang == 'en' %}International{% else %}國際合作{% endif %}</span>{% if include.lang == 'en' %}{{ p.note_en | remove_first: 'International collaboration: ' }}{% else %}{{ p.note | remove_first: '國際合作：' }}{% endif %}</p>{% endif %}
     {% if include.tags and p.topics %}
     <p class="topic-tags">
       {% for t in p.topics %}{% assign r = site.data.research | where: "topic", t | first %}{% if r %}

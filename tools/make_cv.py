@@ -374,7 +374,8 @@ def build(lang):
             first = ' first' if str(p['authors']).startswith('<b>') else ''
             rows.append(
                 f'<li class="pub{first}"><span class="tag">{prefix}{n}</span><span class="yr">{e(str(p["year"])) if str(p["year"]).isdigit() else "—"}</span><div>'
-                f'{clean(pick(p, "authors", lang))}: <span class="ptitle">{e(pick(p, "title", lang))}</span>. {clean(pick(p, "venue", lang))}{doi}</div></li>')
+                f'{clean(pick(p, "authors", lang))}: <span class="ptitle">{e(pick(p, "title", lang))}</span>. {clean(pick(p, "venue", lang))}{doi}'
+                + (f'<br><span class="muted pnote">{e(pick(p, "note", lang))}</span>' if p.get('note') else '') + '</div></li>')
         return '<ol class="list pubs">' + ''.join(rows) + '</ol>'
 
     awards = [(a['when_zh'] if lang == 'zh' else a['when'], pick(a, 'title', lang), pick(a, 'org', lang))
@@ -483,7 +484,7 @@ def build(lang):
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
-    lh = 1.42 if lang == 'zh' else 1.37
+    lh = 1.4 if lang == 'zh' else 1.37
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV</title>
 <style>
 @page {{ size: A4; margin: 12mm 13mm 13mm 13mm; }}
@@ -514,6 +515,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
+.pnote {{ font-size: 8.2pt; }}
 .field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
 .cmapfig {{ margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 8px 6px; break-inside: avoid; }} .cmapfig figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
 .cmap .sea {{ fill: #eef4f8; }} .cmap .land {{ fill: #d5dbe2; stroke: #fff; stroke-width: .8; }}
@@ -549,7 +551,7 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .chips li {{ padding: 2px 10px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; font-size: 8.6pt; }}
 .chips.topics li {{ color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); font-weight: 600; }}
 .list {{ list-style: none; padding: 0; margin: 0; }}
-.list li {{ display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-bottom: 4px; break-inside: avoid; }}
+.list li {{ display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-bottom: 3px; break-inside: avoid; }}
 .list.pubs li, .list.small li:has(.tag) {{ grid-template-columns: 26px 44px 1fr; gap: 6px; }}
 .list.small li {{ font-size: 8.4pt; margin-bottom: 1px; }}
 .tag {{ color: var(--muted); font-size: 7.8pt; font-weight: 600; padding-top: 1px; }}
