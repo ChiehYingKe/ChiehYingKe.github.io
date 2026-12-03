@@ -92,6 +92,7 @@ def group_campaigns():
 
 
 GROUPED, OTHER = group_campaigns()
+FIELD_AFTER_PROJECTS = {'zh': True, 'en': False}  # CV 中「野外觀測經驗」是否排在「研究計畫參與」之後
 
 
 def camp_map_svg(lang):
@@ -157,15 +158,19 @@ TEXT = {
             ('<em class="since">since</em> 2012', 'Radar meteorology', 'M.S. → Ph.D. → postdoc'),
         ],
         'summary': (
-            'Radar meteorologist turning observations into better forecasts of heavy rainfall, working in radar meteorology since 2012. '
-            'B.S. in Atmospheric Sciences (2012), M.S. from the Graduate Institute of Atmospheric Physics (2014) and Ph.D. in Atmospheric Sciences (2022), all from National Central University. '
-            f"Field experience from {S['camps']} deployments with the TEAM-R mobile dual-polarization radar and the NCU C-POL radar "
-            '(TAHOPE, YESRain, TASSE, ICE-POP 2018 in Korea, FAOSE, CITEWARM), and NCAR S-Pol radar operation shifts for the U.S. PRECIP campaign held jointly with TAHOPE in 2022. '
-            'Research combines multiple-Doppler wind (WISSDOM) and thermodynamic (TPTRS) retrieval, radar data assimilation '
-            '(EnKF / WRF-LETKF) of radar and retrieved temperature and water vapour, and ensemble sensitivity analysis with k-means '
-            f"clustering. Actively engaged in interdisciplinary NSTC joint projects — statistics for extreme weather and Arctic research with the Taiwan Polar Institute — among {N_PROJ} NSTC, CWB, NCSIST and MOE projects. "
-            f"Author of {S['published']} peer-reviewed journal papers ({S['first']} first-author, mainly in <em>Monthly Weather Review</em>; "
-            f"{S['review']} more under review) and {S['conf']} conference presentations in {S['countries'] + 1} countries."
+            'Radar meteorologist connecting the full chain from field observation to forecasting: collecting radar data in the field, '
+            'retrieving the three-dimensional wind and thermodynamic structure of storms, and assimilating them into numerical models '
+            'to improve heavy-rainfall prediction. '
+            f"Since 2012 I have joined {S['camps']} field deployments, including two international campaigns — snow observations in Korea "
+            'for the PyeongChang 2018 Winter Olympics, and the 2022 Taiwan–U.S.–Japan heavy-rain campaign, where I also operated the U.S. NCAR S-Pol radar — '
+            'taking part from scientific planning through site survey. '
+            'My Ph.D. (National Central University, 2022) developed the assimilation of retrieved temperature and humidity with radar data, '
+            'a system later shared with Korean collaborators. '
+            "As a postdoctoral fellow I have been funded for five consecutive years by Taiwan's National Science and Technology Council, "
+            'and my work extends to statistics (clustering ensemble forecasts to explain extreme rainfall) and Arctic research. '
+            f"Record: {S['published']} peer-reviewed papers ({S['first']} first-author, mainly in <em>Monthly Weather Review</em>; {S['review']} under review), "
+            f"{S['conf']} conference presentations in {S['countries'] + 1} countries, invited talks in Sweden, the U.S. and Taiwan, "
+            'and teaching of numerical weather modelling (partly in English) and radar training courses.'
         ),
         'h': {'summary': 'Profile', 'interests': 'Research Interests', 'edu': 'Education &amp; Positions',
               'field': 'Field Research Experience', 'journal': 'Journal Publications', 'book': 'Book Chapter',
@@ -217,14 +222,14 @@ TEXT = {
             ('<em class="since">since</em> 2012', '投入雷達氣象研究', '碩士 → 博士 → 博士後'),
         ],
         'summary': (
-            '專長雷達氣象，自 2012 年起投入研究，致力將觀測轉化為更好的豪雨預報。'
-            '2012 年取得中央大學大氣科學學系學士，2014 年取得同校大氣物理研究所碩士，2022 年取得大氣科學學系博士。'
-            f"操作 TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達參與野外觀測 {S['camps']} 次"
-            '（TAHOPE、YESRain、TASSE、韓國平昌冬奧 ICE-POP、FAOSE、CITEWARM），並參與 2022 年與 TAHOPE 同步進行之美國 PRECIP 國際觀測實驗的 NCAR S-Pol 雷達觀測值班。'
-            '研究結合多都卜勒風場（WISSDOM）與熱動力（TPTRS）反演、雷達與反演溫度／水氣之資料同化（EnKF / WRF-LETKF），'
-            f"以及系集敏感度分析與 k-means 分群。積極投入跨領域的國科會助攻計畫，包括結合統計方法的極端天氣研究與北極研究聯合助攻計畫（與台灣極地研究中心合作），累計參與國科會、中央氣象局、中科院與教育部計畫 {N_PROJ} 項。"
-            f"已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 <em>Monthly Weather Review</em>；"
-            f"另 {S['review']} 篇審查中），研討會發表 {S['conf']} 篇，足跡遍及 {S['countries'] + 1} 個國家。"
+            '雷達氣象研究者，具備從野外觀測、雷達反演到資料同化與數值預報的完整研究能力，致力提升豪雨預報。'
+            f"自 2012 年投入雷達氣象研究，參與野外觀測 {S['camps']} 次，包括兩項國際觀測實驗——韓國平昌冬奧的冰雪觀測，"
+            '以及 2022 年台、美、日聯合豪雨觀測實驗（並加入美國國家大氣研究中心團隊操作 S-Pol 雷達），皆從科學規劃到場址勘查全程參與。'
+            '博士研究（中央大學，2022）建立同化雷達反演溫度與水氣的方法，並提供韓國團隊進行國際比較研究。'
+            '博士後期間連續五年獲國科會「延攬客座科技人才」補助，並跨足統計與極地研究，以統計分群結合系集預報解析極端降雨的成因。'
+            f"已發表期刊論文 {S['published']} 篇（第一作者 {S['first']} 篇，主要刊登於 <em>Monthly Weather Review</em>；另 {S['review']} 篇審查中），"
+            f"研討會發表 {S['conf']} 篇，足跡遍及 {S['countries'] + 1} 個國家，並於瑞典、美國及國內受邀演講；"
+            '長期投入教學，負責數值模擬課程的 WRF 模式教學（含英語授課）與雷達訓練課程。'
         ),
         'h': {'summary': '簡介', 'interests': '研究專長', 'edu': '學歷與經歷', 'field': '野外觀測經驗',
               'journal': '期刊論文', 'book': '專書章節', 'preprint': '預印本', 'thesis': '學位論文', 'awards': '獲獎',
@@ -403,6 +408,8 @@ def build(lang):
         f'<li><span class="yr">{e(yr)}</span><div><b>{e(zh if lang == "zh" else en_)}</b> '
         f'<span class="pill">{T["deploy"].format(n=n)}</span></div></li>'
         for yr, en_, zh, n in GROUPED) + f'</ol><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
+    if not FIELD_AFTER_PROJECTS[lang]:
+        parts.append(section('field', H['field'], field))
     T = dict(T)
     _pl = []  # 同名計畫（連續年度）在 CV 中合併為一列，例如 2022–2023
     for pr in load('projects.yml'):
@@ -450,7 +457,7 @@ def build(lang):
         if T[key]:
             parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(
                 f'<li><span class="yr">{e(str(a))}</span><div>{b}</div></li>' for a, b in T[key]) + '</ol>'))
-        if key == 'projects':  # 野外觀測經驗（含地圖）排在研究計畫之後，避免整塊跳頁留下空白
+        if key == 'projects' and FIELD_AFTER_PROJECTS[lang]:  # 野外觀測（含地圖）位置依語言調整，避免整塊跳頁留下空白
             parts.append(section('field', H['field'], field))
     parts.append(section('journal', H['journal'] + f' <span class="note">{T["pub_note"]}</span>', pub_rows('journal', 'J')))
     parts.append(section('book', H['book'], pub_rows('book', 'B')))
