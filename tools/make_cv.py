@@ -92,7 +92,7 @@ def group_campaigns():
 
 
 GROUPED, OTHER = group_campaigns()
-FIELD_AFTER_PROJECTS = {'zh': True, 'en': False}  # CV 中「野外觀測經驗」是否排在「研究計畫參與」之後
+FIELD_AFTER_PROJECTS = {'zh': True, 'en': True}  # CV 中「野外觀測經驗」是否排在「研究計畫參與」之後
 
 
 def camp_map_svg(lang):
@@ -364,9 +364,24 @@ def build(lang):
     T = TEXT[lang]
     H = T['h']
 
+    def keep_first(head, body):
+        """標題與後面第一個項目綁在一起（避免標題單獨留在頁尾）。body 須以 <ol ...> 或 <table ...> 開頭。"""
+        m = re.match(r'(<(ol|table)[^>]*>)(<(li|tr)\b.*?</\4>)(.*)$', body, re.S)
+        if not m:
+            return head + body
+        open_tag, tag, first, rest = m.group(1), m.group(2), m.group(3), m.group(5)
+        return f'<div class="kh">{head}{open_tag}{first}</{tag}></div>{open_tag}{rest}'
+
     def section(key, title, body, cls=''):
         icon = f'<svg viewBox="0 0 24 24">{ICONS[key]}</svg>' if key in ICONS else ''
-        return f'<section class="{cls}"><h2>{icon}{title}</h2>{body}</section>'
+        h2 = f'<h2>{icon}{title}</h2>'
+        # 小標題 h3 也與其第一個項目綁定
+        body = re.sub(r'(<h3>.*?</h3>)(<(ol|table)[^>]*>.*?</\3>)', lambda m: keep_first(m.group(1), m.group(2)), body, flags=re.S)
+        if body.startswith('<ol') or body.startswith('<table'):
+            return f'<section class="{cls}">{keep_first(h2, body)}</section>'
+        if body.startswith('<div class="kh">'):
+            return f'<section class="{cls}"><div class="kh">{h2}{body[len("<div class=\"kh\">"):]}</section>'
+        return f'<section class="{cls}">{h2}{body}</section>'
 
     def pub_rows(kind, prefix):
         rows = []
@@ -456,37 +471,49 @@ def build(lang):
     T['review'] = [(r['years'], (f'<i>{e(r["journal"])}</i>（{e(r["publisher"])}）｜審稿 {r["count"]} 篇，{e(r["verified"])}' if lang == 'zh'
                     else f'<i>{e(r["journal"])}</i> ({e(r["publisher"])}) — {r["count"]} manuscript reviews, {e(r["verified_en"])}'))
                    for r in load('reviews.yml')]
-    for key in ['projects', 'invited', 'teaching', 'review']:
-        if T[key]:
-            parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(
-                f'<li><span class="yr">{e(str(a))}</span><div>{b}</div></li>' for a, b in T[key]) + '</ol>'))
-        if key == 'projects' and FIELD_AFTER_PROJECTS[lang]:  # 野外觀測（含地圖）位置依語言調整，避免整塊跳頁留下空白
-            parts.append(section('field', H['field'], field))
-    parts.append(section('journal', H['journal'] + f' <span class="note">{T["pub_note"]}</span>', pub_rows('journal', 'J')))
-    parts.append(section('book', H['book'], pub_rows('book', 'B')))
+    # ── 主要區塊整合：著作、研究計畫、野外觀測、演講與研討會、教學與學術服務、獲獎 ──
+    HH = ({'pubs': '著作發表', 'talks': '受邀演講與研討會發表', 'tsv': '教學、指導與學術服務',
+           'invited': '受邀演講（{n} 場）', 'teach': '教學、訓練與研究指導', 'review': '期刊審稿'} if lang == 'zh' else
+          {'pubs': 'Publications', 'talks': 'Invited Talks &amp; Conference Presentations', 'tsv': 'Teaching, Mentoring &amp; Service',
+           'invited': 'Invited Talks ({n})', 'teach': 'Teaching, Training &amp; Mentoring', 'review': 'Journal Reviewing'})
+    def plain_list(rows):
+        return '<ol class="list">' + ''.join(f'<li><span class="yr">{e(str(a))}</span><div>{b}</div></li>' for a, b in rows) + '</ol>'
+
+    pub_body = f'<h3>{H["journal"]} <span class="note">{T["pub_note"]}</span></h3>' + pub_rows('journal', 'J')
+    pub_body += f'<h3>{H["book"]}</h3>' + pub_rows('book', 'B')
     if any(p['type'] == 'preprint' for p in pubs):
-        parts.append(section('preprint', H['preprint'], pub_rows('preprint', 'P')))
-    parts.append(section('thesis', H['thesis'], pub_rows('thesis', 'T')))
+        pub_body += f'<h3>{H["preprint"]}</h3>' + pub_rows('preprint', 'P')
+    pub_body += f'<h3>{H["thesis"]}</h3>' + pub_rows('thesis', 'T')
+    parts.append(section('journal', HH['pubs'], pub_body))
+
+    parts.append(section('edu', T['h_extra']['projects'], plain_list(T['projects'])))
+    if FIELD_AFTER_PROJECTS[lang]:
+        parts.append(section('field', H['field'], field))
+
+    def conf_list(items, prefix):
+        return '<ol class="list small">' + ''.join(
+            f'<li><span class="tag">{prefix}{i + 1}</span><span class="yr">{y}</span><div>{clean(pick(it, "text", lang))}</div></li>'
+            for i, (y, it) in enumerate(items)) + '</ol>'
+    n_inv = sum(2 if t.get('group') == 'sweden' else 1 for t in load('invited.yml'))
+    parts.append(section('confs', HH['talks'],
+                         f'<h3>{HH["invited"].format(n=n_inv)}</h3>' + plain_list(T['invited']) +
+                         f'<h3>{H["intl"].format(n=len(intl))}</h3>' + conf_list(intl, 'C') +
+                         f'<h3>{H["dom"].format(n=len(domestic))}</h3>' + conf_list(domestic, 'D')))
+
+    parts.append(section('edu', HH['tsv'], f'<h3>{HH["teach"]}</h3>' + plain_list(T['teaching'])
+                         + (f'<h3>{HH["review"]}</h3>' + plain_list(T['review']) if T['review'] else '')))
     if awards:
         parts.append(section('awards', H['awards'], '<ol class="list">' + ''.join(
             f'<li><span class="yr">{e(str(y))}</span><div><b>{e(a)}</b>{T["sep"]}{e(v)}</div></li>' for y, a, v in awards) + '</ol>'))
 
-    # 技術能力放在附錄（研討會、野外觀測完整清單）之前，清單可自然分頁
+    # 技術能力放在附錄（野外觀測完整清單）之前
     sk_rows = []
     for g in load('skills.yml'):
         items = g['items_en'] if lang == 'en' else g['items']
         ev = pick(g, 'evidence', lang)
         sk_rows.append(f'<tr><th>{e(pick(g, "title", lang))}</th><td>{e(("; " if lang == "en" else "、").join(items))}'
                        + (f'<br><span class="muted sk-ev">{e(ev)}</span>' if ev else '') + '</td></tr>')
-    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>', 'keep'))
-    def conf_list(items, prefix):
-        return '<ol class="list small">' + ''.join(
-            f'<li><span class="tag">{prefix}{i + 1}</span><span class="yr">{y}</span><div>{clean(pick(it, "text", lang))}</div></li>'
-            for i, (y, it) in enumerate(items)) + '</ol>'
-    parts.append(section('confs', H['confs'],
-                         f'<h3>{H["intl"].format(n=len(intl))}</h3>' + conf_list(intl, 'C') +
-                         f'<h3>{H["dom"].format(n=len(domestic))}</h3>' + conf_list(domestic, 'D')))
-
+    parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>'))
     camp_rows = ''.join(f'<li><span class="yr">{e(c["when"][:7].strip())}</span>'
                         f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
                         for c in camps)
@@ -525,6 +552,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
+.kh {{ break-inside: avoid; }} .kh + ol, .kh + table {{ margin-top: 0; }} .kh > ol, .kh > table {{ margin-bottom: 0; }}
 .pnote {{ font-size: 8.2pt; }}
 .field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
 .cmapfig {{ margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 8px 6px; break-inside: avoid; }} .cmapfig figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
@@ -561,9 +589,9 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .chips li {{ padding: 2px 10px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; font-size: 8.6pt; }}
 .chips.topics li {{ color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); font-weight: 600; }}
 .list {{ list-style: none; padding: 0; margin: 0; }}
-.list li {{ display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-bottom: 3px; break-inside: avoid; }}
+.list li {{ display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-bottom: 2.5px; break-inside: avoid; }}
 .list.pubs li, .list.small li:has(.tag) {{ grid-template-columns: 26px 44px 1fr; gap: 6px; }}
-.list.small li {{ font-size: 8.4pt; margin-bottom: 1px; }}
+.list.small li {{ font-size: 8.3pt; margin-bottom: 1px; }}
 .tag {{ color: var(--muted); font-size: 7.8pt; font-weight: 600; padding-top: 1px; }}
 .pub.first .tag {{ color: var(--coral); }}
 .ptitle {{ font-weight: 600; }}
