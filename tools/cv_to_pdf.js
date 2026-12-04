@@ -6,6 +6,8 @@ const { chromium } = require('playwright');
 const JOBS = [
   { src: 'cv.html', out: 'Chieh-Ying_Ke_CV.pdf', footer: 'Chieh-Ying Ke — CV' },
   { src: 'cv_zh.html', out: 'Chieh-Ying_Ke_CV_zh.pdf', footer: '柯緁盈 — 履歷' },
+  { src: 'cv1.html', out: 'Chieh-Ying_Ke_CV_1page.pdf', footer: null },
+  { src: 'cv1_zh.html', out: 'Chieh-Ying_Ke_CV_zh_1page.pdf', footer: null },
 ];
 
 (async () => {
@@ -18,8 +20,8 @@ const JOBS = [
     const out = path.join(root, 'assets', 'cv', j.out);
     await page.pdf({
       path: out, format: 'A4', printBackground: true, preferCSSPageSize: true,
-      displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: `<div style="font-size:8px;color:#8a96a3;width:100%;text-align:center;font-family:Arial,'Noto Sans CJK TC'">${j.footer} · <span class="pageNumber"></span> / <span class="totalPages"></span></div>`,
+      displayHeaderFooter: !!j.footer, headerTemplate: '<span></span>',
+      footerTemplate: !j.footer ? "<span></span>" : `<div style="font-size:8px;color:#8a96a3;width:100%;text-align:center;font-family:Arial,'Noto Sans CJK TC'">${j.footer} · <span class="pageNumber"></span> / <span class="totalPages"></span></div>`,
     });
     await page.close();
     console.log('wrote', out);

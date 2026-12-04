@@ -8,6 +8,7 @@ on:
       - "_data/**"
       - "tools/make_cv.py"
       - "tools/cv_to_pdf.js"
+      - "tools/make_cv_1page.py"
       - "tools/cv_photo.jpg"
   workflow_dispatch:
 
@@ -43,6 +44,7 @@ jobs:
       - name: Build CV
         run: |
           python3 tools/make_cv.py
+          python3 tools/make_cv_1page.py
           node tools/cv_to_pdf.js
 
       - name: Commit updated PDFs
