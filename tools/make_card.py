@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""產生雙面個人名片（9 × 5.4 cm，含 3 mm 出血）：tools/card/card.html → card.pdf / 預覽 PNG。
+正面中文、背面英文；QR code 連到個人網站（中文版／英文版）。
+執行：python3 tools/make_card.py && node tools/card_to_pdf.js
+"""
+import os
+import segno
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'tools', 'card')
+os.makedirs(OUT, exist_ok=True)
+
+SITE = 'https://ru389ru389.github.io/ChiehYingKe/'
+INFO = {
+    'email': 'cyke812@g.ncu.edu.tw',
+    'web': 'ru389ru389.github.io/ChiehYingKe',
+    'orcid': '0000-0001-8232-6407',
+}
+
+
+def qr_svg(url):
+    q = segno.make(url, error='m')
+    svg = q.svg_inline(scale=1, border=0, dark='#0b2545', omitsize=True)
+    return svg
+
+
+RINGS = ('<svg class="rings" viewBox="0 0 100 100" aria-hidden="true">'
+         '<circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="20"/>'
+         '<circle cx="50" cy="50" r="6"/><path d="M50 50 L88 22"/></svg>')
+
+ICON = {
+    'email': '<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
+    'web': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+    'orcid': '<circle cx="12" cy="12" r="9"/><path d="M9 10v6M9 7.5v.01M12.5 10h1.5a3 3 0 0 1 0 6h-1.5z"/>',
+}
+
+
+def row(k, label, val):
+    return (f'<div class="row"><svg viewBox="0 0 24 24">{ICON[k]}</svg>'
+            f'<span class="lab">{label}</span><span class="val">{val}</span></div>')
+
+
+def side(lang):
+    zh = lang == 'zh'
+    name = '<h1>柯緁盈<small>Chieh-Ying Ke</small></h1>' if zh else '<h1>Chieh-Ying Ke<small>柯緁盈</small></h1>'
+    title = '博士後研究員' if zh else 'Postdoctoral Research Fellow'
+    unit = ('國立中央大學 大氣科學學系<br>雷達實驗室' if zh
+            else 'Radar Laboratory<br>Dept. of Atmospheric Sciences<br>National Central University, Taiwan')
+    tag = ('雷達氣象 · 資料同化 · 豪雨預報' if zh
+           else 'Radar Meteorology · Data Assimilation · Heavy-Rainfall Forecasting')
+    rows = (row('email', 'Email', INFO['email']) + row('web', '網站' if zh else 'Web', INFO['web'])
+            + row('orcid', 'ORCID', INFO['orcid']))
+    url = SITE if zh else SITE + 'en/'
+    scan = '掃描看個人網站' if zh else 'Scan for website'
+    return f'''<section class="card {lang}">
+  <div class="bar"></div>{RINGS}
+  <div class="top">
+    <div class="who">{name}<p class="title">{title}</p><p class="unit">{unit}</p></div>
+  </div>
+  <p class="tag">{tag}</p>
+  <div class="bottom">
+    <div class="rows">{rows}</div>
+    <figure class="qr">{qr_svg(url)}<figcaption>{scan}</figcaption></figure>
+  </div>
+</section>'''
+
+
+CSS = '''
+@page { size: 96mm 60mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif; color: #1a2433; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* 96 × 60 mm = 9 × 5.4 cm 成品 + 每邊 3 mm 出血；內容留在 3 mm 安全邊界內 */
+.card { position: relative; width: 96mm; height: 60mm; overflow: hidden; page-break-after: always;
+  background: linear-gradient(160deg, #ffffff 0%, #f3f8fa 100%); padding: 8mm 8mm 6.6mm 9mm; }
+.card:last-child { page-break-after: auto; }
+.bar { position: absolute; left: 0; right: 0; top: 0; height: 5mm;
+  background: linear-gradient(90deg, #1f6fb2, #0f9b8e 35%, #3a9d5d 55%, #d98e04 78%, #e0573a); }
+.rings { position: absolute; right: -10mm; top: -6mm; width: 44mm; height: 44mm; fill: none; stroke: #0f9b8e; stroke-width: .8; opacity: .16; }
+.rings path { stroke: #0b2545; stroke-width: 1.4; stroke-linecap: round; opacity: .9; }
+h1 { margin: 0; font-size: 17pt; line-height: 1.1; color: #0b2545; letter-spacing: .3px; white-space: nowrap; }
+h1 small { font-size: 8.5pt; font-weight: 500; color: #5b6878; margin-left: 2.2mm; letter-spacing: 0; }
+.en h1 { font-size: 15.5pt; }
+.title { margin: 1.2mm 0 0; font-size: 8.6pt; font-weight: 700; color: #0f9b8e; }
+.unit { margin: .8mm 0 0; font-size: 7.2pt; line-height: 1.4; color: #33404f; }
+.en .unit { font-size: 6.7pt; }
+.tag { position: absolute; left: 9mm; right: 8mm; top: 30.6mm; margin: 0; font-size: 6.4pt; font-weight: 600; letter-spacing: .3px;
+  color: #1f6fb2; padding-top: 1.2mm; border-top: .25mm solid #dbe3ec; }
+.zh .tag { letter-spacing: 1px; }
+.bottom { position: absolute; left: 9mm; right: 8mm; bottom: 6.6mm; display: flex; align-items: flex-end; justify-content: space-between; gap: 3mm; }
+.rows { display: grid; gap: .9mm; }
+.row { display: flex; align-items: center; gap: 1.6mm; font-size: 6.9pt; white-space: nowrap; }
+.row svg { width: 3mm; height: 3mm; fill: none; stroke: #0f9b8e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.row .lab { display: none; }
+.row .val { color: #1a2433; }
+.qr { margin: 0; text-align: center; }
+.qr svg { display: block; width: 13mm; height: 13mm; }
+.qr figcaption { font-size: 4.8pt; color: #5b6878; margin-top: .6mm; white-space: nowrap; }
+/* 裁切參考框（只出現在預覽頁，不印） */
+'''
+
+
+def main():
+    html = f'<!doctype html><html><head><meta charset="utf-8"><title>Business card</title><style>{CSS}</style></head><body>{side("zh")}{side("en")}</body></html>'
+    p = os.path.join(OUT, 'card.html')
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('wrote', p)
+
+
+if __name__ == '__main__':
+    main()
