@@ -85,10 +85,12 @@ def group_campaigns():
         if items:
             ys = sorted({int(c['when'][:4]) for c in items})
             yr = str(ys[0]) if len(ys) == 1 else (f'{ys[0]}–{ys[-1]}' if ys == list(range(ys[0], ys[-1] + 1)) else str(ys[0]) + ''.join('/' + str(y)[2:] for y in ys[1:]))
-            out.append((yr, en_name, zh_name, len(items), ys[-1]))
+            from collections import Counter
+            ty = Counter(c['type'] for c in items).most_common(1)[0][0]  # 該組主要觀測類型
+            out.append((yr, en_name, zh_name, len(items), ys[-1], ty))
     rest = [c for i, c in enumerate(camps) if i not in used]
     out.sort(key=lambda g: -g[4])  # 依最近年份遞減
-    return [g[:4] for g in out], rest
+    return [g[:4] + (g[5],) for g in out], rest
 
 
 GROUPED, OTHER = group_campaigns()
@@ -180,7 +182,7 @@ TEXT = {
               'intl': 'International ({n})', 'dom': 'Domestic ({n})', 'camps_all': 'All field deployments ({n})',
               'skills': 'Skills'},
         'field_role': 'Role: TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations, mini-radiosonde launches and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP). International campaigns: ICE-POP 2018 in Korea (TEAM-R shifts; rare snow and ice observations) and TAHOPE/PRECIP 2022 (TEAM-R and NCAR S-Pol shifts with U.S. scientists), both from scientific planning through site survey.',
-        'deploy': '{n} deployment(s)',
+        'deploy': '×{n}',
         'pub_note': 'Bold = C.-Y. Ke.',
         'interests': [
             'Weather radar observation and mobile-radar field campaigns (TEAM-R)',
@@ -420,10 +422,18 @@ def build(lang):
         for a, b, c, d in T['edu']) + '</ol>')
     parts.append(f'<div class="two"><div>{left}</div>{radar_svg(lang)}</div>')
 
+    _ct = load('campaign_types.yml')
+    SHORT_EN = {'convection': 'Convection', 'heavyrain': 'Heavy Rain', 'support': 'Radar Support', 'marine': 'Marine',
+                'winter': 'Snowfall', 'monsoon': 'Monsoon', 'typhoon': 'Typhoon', 'meiyu': 'Mei-Yu', 'training': 'Training',
+                'integrated': 'Integrated', 'cloudseed': 'Cloud Seeding'}
+    def type_chip(t):
+        c = _ct[t]['color']; c = '#0b2545' if 'var(' in str(c) else c
+        return (f'<span class="tchip" style="--t:{c}"><svg viewBox="0 0 24 24">{_ct[t]["icon"]}</svg>'
+                f'{e(_ct[t]["zh"] if lang == "zh" else SHORT_EN.get(t, _ct[t]["en"]))}</span>')
     field = f'<p class="role">{e(T["field_role"])}</p><div class="field2"><ol class="list fieldl">' + ''.join(
-        f'<li><span class="yr">{e(yr)}</span><div><b>{e(zh if lang == "zh" else en_)}</b> '
+        f'<li><span class="yr">{e(yr)}</span><div>{type_chip(ty)}<b>{e(zh if lang == "zh" else en_)}</b> '
         f'<span class="pill">{T["deploy"].format(n=n)}</span></div></li>'
-        for yr, en_, zh, n in GROUPED) + f'</ol><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
+        for yr, en_, zh, n, ty in GROUPED) + f'</ol><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
     if not FIELD_AFTER_PROJECTS[lang]:
         parts.append(section('field', H['field'], field))
     T = dict(T)
@@ -553,6 +563,9 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
+.tchip {{ display: inline-flex; align-items: center; gap: 2px; font-size: 7pt; font-weight: 700; color: var(--t); background: color-mix(in srgb, var(--t) 11%, #fff);
+  border-radius: 999px; padding: 0 6px 0 4px; margin-right: 5px; vertical-align: 1px; white-space: nowrap; }}
+.tchip svg {{ width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }}
 .kh {{ break-inside: avoid; }} .kh + ol, .kh + table {{ margin-top: 0; }} .kh > ol, .kh > table {{ margin-bottom: 0; }}
 .pnote {{ font-size: 8.2pt; }}
 .field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
