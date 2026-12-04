@@ -95,5 +95,16 @@
   </div>
 </footer>
 
+<!-- 訪客統計：GoatCounter（不使用 cookie）。後台：https://chiehyingke.goatcounter.com -->
+<script data-goatcounter="https://chiehyingke.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// 記錄 CV 下載（PDF）點擊，在後台以事件 cv-zh / cv-en 顯示
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="/assets/cv/"]');
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var zh = /_zh\.pdf/.test(a.getAttribute('href'));
+  window.goatcounter.count({ path: zh ? 'cv-zh' : 'cv-en', title: zh ? 'CV 下載（中文）' : 'CV download (English)', event: true });
+});
+</script>
 </body>
 </html>
