@@ -148,13 +148,14 @@ p { margin: 0 0 1em; }
 
 /* Stats */
 .stats { background: var(--surface); border-bottom: 1px solid var(--line); }
-.stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stats-inner { display: grid; grid-template-columns: repeat(5, 1fr); }
 .stat { padding: 26px 12px; text-align: center; border-right: 1px solid var(--line); }
 .stat:last-child { border-right: 0; }
 .stat b { display: block; font-size: 34px; line-height: 1.1; color: var(--c); font-variant-numeric: tabular-nums; }
-.stat span { font-size: 14px; color: var(--muted); }
+.stat > span { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
 .stat b .since { font-style: normal; font-size: .5em; font-weight: 600; margin-right: 4px; vertical-align: .35em; }
-.stat small { display: block; font-size: 12px; color: var(--muted); opacity: .85; }
+.stat small { display: block; font-size: 12px; color: var(--muted); opacity: .85; line-height: 1.5; margin-top: 2px; }
+.stat small .nw { display: inline-block; }
 
 /* Home maps */
 .home-maps { padding: 48px 0 8px; }
@@ -593,9 +594,13 @@ p { margin: 0 0 1em; }
   .hero-inner { grid-template-columns: 1fr; gap: 36px; }
   .portrait { max-width: 260px; order: -1; justify-self: center; margin: 0 auto; }
   .portrait img { transform: none; }
-  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stats-inner { grid-template-columns: repeat(6, 1fr); } /* 手機：上排 2 格、下排 3 格 */
+  .stat { grid-column: span 2; padding: 18px 6px; }
+  .stat:nth-child(-n+2) { grid-column: span 3; border-bottom: 1px solid var(--line); }
   .stat:nth-child(2) { border-right: 0; }
-  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .stat b { font-size: 28px; }
+  .stat small { font-size: 11px; }
+  .stat > span { font-size: 13px; }
   .tiles, .skill-grid, .steps, .awards, .skill-cards { grid-template-columns: 1fr; }
   .projects li { grid-template-columns: 1fr; gap: 4px; }
   .page-head { padding: 44px 0 40px; }

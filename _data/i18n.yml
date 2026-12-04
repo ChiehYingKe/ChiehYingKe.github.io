@@ -14,6 +14,8 @@ zh:
   stat_journal: 期刊論文
   stat_conf: 研討會發表
   stat_camp: 野外觀測
+  stat_invited: 受邀演講
+  stat_proj: 研究計畫
   stat_years: 投入雷達氣象研究
   all: 全部
   journal: 期刊論文
@@ -54,7 +56,9 @@ en:
   explore: Explore
   stat_journal: Journal papers
   stat_conf: Conference talks
-  stat_camp: Field campaigns
+  stat_camp: Field deployments
+  stat_invited: Invited talks
+  stat_proj: Research projects
   stat_years: In radar meteorology
   all: All
   journal: Journal

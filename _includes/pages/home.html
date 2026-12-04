@@ -36,10 +36,11 @@
 
 <section class="stats">
   <div class="container stats-inner">
-    <div class="stat c-amber"><b>{{ n_journal }}</b><span>{{ L.stat_journal }}</span>{% if n_review > 0 %}<small>{% if lang == 'en' %}+{{ n_review }} under review{% else %}另 {{ n_review }} 篇審查中{% endif %}</small>{% endif %}</div>
-    <div class="stat c-coral"><b>{{ n_conf }}</b><span>{{ L.stat_conf }}</span></div>
-    <div class="stat c-green"><b>{{ n_camp }}</b><span>{{ L.stat_camp }}</span></div>
-    <div class="stat c-teal"><b><em class="since">since</em> 2012</b><span>{{ L.stat_years }}</span></div>
+    <div class="stat c-amber"><b>{{ n_journal }}</b><span>{{ L.stat_journal }}</span><small>{% if lang == 'en' %}<span class="nw">{{ n_first }} first-author</span> · <span class="nw">{{ n_mwr }} in MWR</span>{% else %}<span class="nw">第一作者 {{ n_first }} 篇</span> · <span class="nw">MWR {{ n_mwr }} 篇</span>{% endif %}</small></div>
+    <div class="stat c-coral"><b>{{ n_conf }}</b><span>{{ L.stat_conf }}</span><small>{% if lang == 'en' %}<span class="nw">{{ n_intl }} intl.</span> · <span class="nw">{{ n_countries }} countries</span>{% else %}<span class="nw">國際 {{ n_intl }} 篇</span> · <span class="nw">{{ n_countries }} 個國家</span>{% endif %}</small></div>
+    <div class="stat c-blue"><b>{{ n_invited }}</b><span>{{ L.stat_invited }}</span><small>{% if lang == 'en' %}<span class="nw">Sweden</span> · <span class="nw">U.S.</span> · <span class="nw">Taiwan</span>{% else %}<span class="nw">瑞典</span> · <span class="nw">美國</span> · <span class="nw">台灣</span>{% endif %}</small></div>
+    <div class="stat c-navy"><b>{{ n_proj }}</b><span>{{ L.stat_proj }}</span><small>{% if lang == 'en' %}<span class="nw">NSTC</span> · <span class="nw">CWB</span> · <span class="nw">NCSIST</span>{% else %}<span class="nw">國科會</span> · <span class="nw">氣象局</span> · <span class="nw">中科院</span>{% endif %}</small></div>
+    <div class="stat c-green"><b>{{ n_camp }}</b><span>{{ L.stat_camp }}</span><small>{% if lang == 'en' %}<span class="nw">incl. {{ n_intl_camp }} international</span>{% else %}<span class="nw">含國際實驗 {{ n_intl_camp }} 次</span>{% endif %}</small></div>
   </div>
 </section>
 

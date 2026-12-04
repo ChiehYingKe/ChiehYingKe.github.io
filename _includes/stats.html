@@ -14,3 +14,15 @@
 {%- endfor -%}{%- endfor -%}
 {%- assign n_countries = country_list | split: "||" | size -%}
 {%- assign n_camp = site.data.campaigns | size -%}
+{%- comment -%} 首頁統計列用：第一作者、MWR 篇數、國際研討會、受邀演講、研究計畫、國際野外實驗 {%- endcomment -%}
+{%- assign n_first = 0 -%}{%- assign n_mwr = 0 -%}
+{%- for p in site.data.publications -%}{%- if p.type == "journal" -%}{%- unless p.venue_en contains "under review" -%}
+  {%- assign a3 = p.authors | strip | slice: 0, 3 -%}{%- if a3 == "<b>" -%}{%- assign n_first = n_first | plus: 1 -%}{%- endif -%}
+  {%- if p.venue contains "Monthly Weather Review" -%}{%- assign n_mwr = n_mwr | plus: 1 -%}{%- endif -%}
+{%- endunless -%}{%- endif -%}{%- endfor -%}
+{%- assign n_intl = 0 -%}
+{%- for y in site.data.conferences -%}{%- for it in y.items -%}{%- if it.intl -%}{%- assign n_intl = n_intl | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign n_invited = 0 -%}
+{%- for t in site.data.invited -%}{%- if t.group == "sweden" -%}{%- assign n_invited = n_invited | plus: 2 -%}{%- else -%}{%- assign n_invited = n_invited | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign n_proj = site.data.projects | size -%}
+{%- assign n_intl_camp = site.data.campaigns | where: "intl", true | size -%}
