@@ -430,10 +430,10 @@ def build(lang):
         c = _ct[t]['color']; c = '#0b2545' if 'var(' in str(c) else c
         return (f'<span class="tchip" style="--t:{c}"><svg viewBox="0 0 24 24">{_ct[t]["icon"]}</svg>'
                 f'{e(_ct[t]["zh"] if lang == "zh" else SHORT_EN.get(t, _ct[t]["en"]))}</span>')
-    field = f'<p class="role">{e(T["field_role"])}</p><div class="field2"><ol class="list fieldl">' + ''.join(
+    field = f'<div class="field2"><div><p class="role">{e(T["field_role"])}</p><ol class="list fieldl">' + ''.join(
         f'<li><span class="yr">{e(yr)}</span><div>{type_chip(ty)}<b>{e(zh if lang == "zh" else en_)}</b> '
         f'<span class="pill">{T["deploy"].format(n=n)}</span></div></li>'
-        for yr, en_, zh, n, ty in GROUPED) + f'</ol><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
+        for yr, en_, zh, n, ty in GROUPED) + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
     if not FIELD_AFTER_PROJECTS[lang]:
         parts.append(section('field', H['field'], field))
     T = dict(T)
