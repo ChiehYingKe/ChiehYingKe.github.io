@@ -431,7 +431,7 @@ def build(lang):
         return (f'<span class="tchip" style="--t:{c}"><svg viewBox="0 0 24 24">{_ct[t]["icon"]}</svg>'
                 f'{e(_ct[t]["zh"] if lang == "zh" else SHORT_EN.get(t, _ct[t]["en"]))}</span>')
     field = f'<div class="field2"><div><p class="role">{e(T["field_role"])}</p><ol class="list fieldl">' + ''.join(
-        f'<li><span class="yr">{e(yr)}</span><div>{type_chip(ty)}<b>{e(zh if lang == "zh" else en_)}</b> '
+        f'<li><span class="yr">{e(yr)}</span>{type_chip(ty)}<div><b>{e(zh if lang == "zh" else en_)}</b> '
         f'<span class="pill">{T["deploy"].format(n=n)}</span></div></li>'
         for yr, en_, zh, n, ty in GROUPED) + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
     if not FIELD_AFTER_PROJECTS[lang]:
@@ -568,11 +568,11 @@ section.keep {{ break-inside: avoid; }}
 .tchip svg {{ width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }}
 .kh {{ break-inside: avoid; }} .kh + ol, .kh + table {{ margin-top: 0; }} .kh > ol, .kh > table {{ margin-bottom: 0; }}
 .pnote {{ font-size: 8.2pt; }}
-.field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
+.field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) {'196px' if lang == 'zh' else '170px'}; gap: 14px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
 .cmapfig {{ margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 8px 6px; break-inside: avoid; }} .cmapfig figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
 .cmap .sea {{ fill: #eef4f8; }} .cmap .land {{ fill: #d5dbe2; stroke: #fff; stroke-width: .8; }}
 .cmap .inset-frame {{ fill: #f3f7fa; stroke: #b8c2cd; stroke-width: .8; }} .cmap .inset-text {{ font-size: 7px; font-weight: 700; fill: #5b6878; }}
-.list.fieldl .yr {{ white-space: nowrap; }}
+.list.fieldl .yr {{ white-space: nowrap; }} .list.fieldl li {{ grid-template-columns: {'72px 86px' if lang == 'zh' else '66px 78px'} 1fr; gap: 6px; align-items: baseline; }} .list.fieldl .tchip {{ justify-self: start; margin-right: 0; }}
 .camps2 {{ columns: 2; column-gap: 52px; column-rule: 0.6px solid var(--line); }} .list.small.camps2 li {{ grid-template-columns: 70px 1fr; gap: 4px; font-size: 7.9pt; line-height: 1.3; margin-bottom: 1px; }}
 h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
