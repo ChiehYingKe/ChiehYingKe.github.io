@@ -10,6 +10,8 @@
   where_en: "Chiayi Weather Station"
   lat: 23.50
   lng: 120.42
+  note: 協助規劃實驗、參與儀器場勘協調、資料蒐集分析、施放微型探空。
+  note_en: Experiment planning, instrument site-survey coordination, data collection and analysis, and mini-radiosonde launches.
 
 - when: 2025.07.17 — 08.06
   type: convection
@@ -47,9 +49,22 @@
   lat: 24.99
   lng: 121.01
   intl: true
-  note: 與美國 PRECIP、日本 T-PARCII 同步進行的國際聯合實驗。除 TEAM-R 值班觀測外，也加入美國 NCAR 團隊值班 S-Pol 雷達，與美國科學家交流劇烈天氣現場觀測與分析；從科學實驗規劃到場址勘查全程參與討論。
-  note_en: Joint international campaign with the U.S. PRECIP and Japan's T-PARCII. Besides TEAM-R shifts, joined the NCAR team on S-Pol radar operation shifts and exchanged ideas with U.S. scientists on severe-weather field observation and analysis; took part from scientific planning through site survey.
+  note: 與美國 PRECIP、日本 T-PARCII 同步進行的國際聯合實驗。TEAM-R 值班觀測，從科學實驗規劃到場址勘查全程參與討論。
+  note_en: Joint international campaign with the U.S. PRECIP and Japan's T-PARCII. TEAM-R observation shifts; took part from scientific planning through site survey.
   url: https://rain.as.ntu.edu.tw/TAHOPE/TAHOPE-home.html
+
+- when: 2022.05.25 — 08.10
+  type: heavyrain
+  title: "2022 美國 PRECIP 觀測實驗：NCAR S-Pol 雷達觀測值班"
+  title_en: "2022 PRECIP (U.S.): NCAR S-Pol Radar Operation Shifts"
+  where: "新竹 港南 S-Pol 站址"
+  where_en: "S-Pol site, Gangnan, Hsinchu"
+  lat: 24.86
+  lng: 120.93
+  intl: true
+  note: 美國 PRECIP（Prediction of Rainfall Extremes Campaign In the Pacific）與 TAHOPE 同步進行。加入美國 NCAR 團隊值班操作 S-Pol 雙偏極化雷達，與美國科學家交流劇烈天氣現場觀測與分析。
+  note_en: The U.S. PRECIP (Prediction of Rainfall Extremes Campaign In the Pacific) ran jointly with TAHOPE. Joined the NCAR team for S-Pol dual-polarization radar operation shifts, exchanging severe-weather field observation and analysis with U.S. scientists.
+  url: https://www.eol.ucar.edu/field_projects/precip
 
 - when: 2021.11.24 — 12.01
   type: heavyrain

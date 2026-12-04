@@ -181,7 +181,7 @@ TEXT = {
               'preprint': 'Preprint', 'thesis': 'Thesis', 'awards': 'Awards', 'confs': 'Conference Presentations',
               'intl': 'International ({n})', 'dom': 'Domestic ({n})', 'camps_all': 'All field deployments ({n})',
               'skills': 'Skills'},
-        'field_role': 'Role (TEAM-R campaigns): TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP). International TEAM-R deployments include ICE-POP 2018 in Korea (rare snow and ice observations) and TAHOPE 2022, both from scientific planning through site survey.',
+        'field_role': 'TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP). International TEAM-R deployments include ICE-POP 2018 in Korea (rare snow and ice observations) and TAHOPE 2022, both from scientific planning through site survey.',
         'deploy': '×{n}',
         'pub_note': 'Bold = C.-Y. Ke.',
         'interests': [
@@ -238,7 +238,7 @@ TEXT = {
               'journal': '期刊論文', 'book': '專書章節', 'preprint': '預印本', 'thesis': '學位論文', 'awards': '獲獎',
               'confs': '研討會發表', 'intl': '國際研討會（{n} 篇）', 'dom': '國內研討會（{n} 篇）',
               'camps_all': '野外觀測完整列表（{n} 次）', 'skills': '技術能力'},
-        'field_role': '工作內容（TEAM-R 觀測實驗）：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設與資料分析，並編修 TEAM-R 標準作業程序手冊（架站與撤站、每日觀測 SOP）。其中韓國 ICE-POP（難得的冰雪觀測）與 TAHOPE 為國際觀測實驗，皆從科學實驗規劃到場址勘查全程參與。',
+        'field_role': 'TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設與資料分析，並編修 TEAM-R 標準作業程序手冊（架站與撤站、每日觀測 SOP）。其中韓國 ICE-POP（難得的冰雪觀測）與 TAHOPE 為國際觀測實驗，皆從科學實驗規劃到場址勘查全程參與。',
         'deploy': '{n} 次',
         'pub_note': '粗體為本人。',
         'interests': [
@@ -440,13 +440,16 @@ def build(lang):
     rows = [r[:5] for r in rows]
     precip = ('2022', 'PRECIP 2022 — U.S. NCAR S-Pol radar operation shifts',
               'PRECIP 2022 美國 NCAR S-Pol 雷達觀測值班', 'heavyrain', NOTES['PRECIP'])
-    k = next(i for i, r in enumerate(rows) if r[1].startswith('TAHOPE'))
-    rows.insert(k + 1, precip)
+    others = [r for r in rows if r[1].startswith('CITEWARM')] + [precip]
+    rows = [r for r in rows if not r[1].startswith('CITEWARM')]
     def note_html(nt):
         return f'<br><span class="muted fnote">{e(nt[0] if lang == "zh" else nt[1])}</span>' if nt else ''
-    field = f'<div class="field2"><div><p class="role">{e(T["field_role"])}</p><ol class="list fieldl">' + ''.join(
-        f'<li><span class="yr">{e(yr)}</span>{type_chip(ty)}<div><b>{e(zh if lang == "zh" else en_)}</b>{note_html(nt)}</div></li>'
-        for yr, en_, zh, ty, nt in rows) + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
+    def li(yr, en_, zh, ty, nt):
+        return f'<li><span class="yr">{e(yr)}</span>{type_chip(ty)}<div><b>{e(zh if lang == "zh" else en_)}</b>{note_html(nt)}</div></li>'
+    h_tr, h_ot = ('TEAM-R 觀測實驗', '其他觀測實驗') if lang == 'zh' else ('TEAM-R Campaigns', 'Other Campaigns')
+    field = (f'<div class="field2"><div><h3>{h_tr}</h3><p class="role">{e(T["field_role"])}</p><ol class="list fieldl">'
+             + ''.join(li(*r) for r in rows) + f'</ol><h3>{h_ot}</h3><ol class="list fieldl">' + ''.join(li(*r) for r in others)
+             + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>')
     if not FIELD_AFTER_PROJECTS[lang]:
         parts.append(section('field', H['field'], field))
     T = dict(T)
