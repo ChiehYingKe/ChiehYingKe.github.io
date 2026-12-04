@@ -710,3 +710,4 @@ p { margin: 0 0 1em; }
   .camp-when { text-align: left; padding-top: 0; }
 }
 
+.nw { white-space: nowrap; }
