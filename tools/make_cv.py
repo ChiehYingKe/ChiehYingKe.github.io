@@ -453,6 +453,9 @@ def build(lang):
         _rows = [r for r, t in zip(T['teaching'], _tl) if t['kind'] != 'train']
         _rows.insert(_k, (pick(_tr[0], 'label', lang), f'<b>{_lead}</b>{_row}'))
         T['teaching'] = _rows
+    T['review'] = [(r['years'], (f'<i>{e(r["journal"])}</i>（{e(r["publisher"])}）｜審稿 {r["count"]} 篇，{e(r["verified"])}' if lang == 'zh'
+                    else f'<i>{e(r["journal"])}</i> ({e(r["publisher"])}) — {r["count"]} manuscript reviews, {e(r["verified_en"])}'))
+                   for r in load('reviews.yml')]
     for key in ['projects', 'invited', 'teaching', 'review']:
         if T[key]:
             parts.append(section('confs' if key == 'invited' else 'edu', T['h_extra'][key], '<ol class="list">' + ''.join(
@@ -491,7 +494,7 @@ def build(lang):
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
-    lh = 1.37
+    lh = 1.37 if lang == 'zh' else 1.35
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV</title>
 <style>
 @page {{ size: A4; margin: 12mm 13mm 13mm 13mm; }}

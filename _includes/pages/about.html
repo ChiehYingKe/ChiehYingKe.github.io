@@ -181,6 +181,21 @@
       {% endfor %}
     </ol>
 
+    <h2 class="awards-h">{% if lang == 'en' %}Professional Service{% else %}學術服務{% endif %}</h2>
+    <ol class="projects teaching">
+      <li class="tk-review">
+        <span class="pj-when">{% if lang == 'en' %}Journal Reviewer{% else %}期刊審稿{% endif %}</span>
+        <ul class="tk-items">
+          {% for r in site.data.reviews %}
+          <li>
+            <strong><em>{{ r.journal }}</em>{% if lang == 'en' %}, {{ r.publisher }}{% else %}（{{ r.publisher }}）{% endif %}<small class="tk-yr">{{ r.years }}</small></strong>
+            <span class="pj-role">{% if lang == 'en' %}{{ r.count }} manuscript reviews · {{ r.verified_en }}{% else %}審稿 {{ r.count }} 篇 · {{ r.verified }}{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+    </ol>
+
     <h2 class="awards-h">{% if lang == 'en' %}Awards &amp; Honors{% else %}獲獎紀錄{% endif %}</h2>
     <ul class="awards">
       {% for a in site.data.awards %}
