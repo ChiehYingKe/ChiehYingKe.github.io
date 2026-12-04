@@ -141,6 +141,9 @@ CONTACT = {
 }
 
 S = STATS
+N_INV = sum(2 if t.get('group') == 'sweden' else 1 for t in load('invited.yml'))  # 瑞典兩校各一場
+N_MWR = sum(1 for p in pubs if p['type'] == 'journal' and 'Monthly Weather Review' in p['venue'] and 'review' not in str(p.get('venue_en', '')))
+N_INTL_CAMP = sum(1 for c in camps if c.get('intl'))
 N_PROJ = len(load('projects.yml'))
 TEXT = {
     'en': {
@@ -150,12 +153,11 @@ TEXT = {
         'unit': 'Radar Meteorology Laboratory, Department of Atmospheric Sciences, National Central University (NCU), Taoyuan, Taiwan',
         'labels': {'email': 'Email', 'web': 'Web', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar'},
         'metrics': [
-            (S['published'], 'Journal papers', f"{S['first']} first-author · {S['review']} in review"),
-            (S['conf'], 'Presentations', f"{S['intl']} international"),
-            (S['countries'], 'Countries', 'conferences abroad'),
-            (S['ams'], 'AMS Radar Conf.', '2015 – 2025'),
-            (S['camps'], 'Field deployments', f"{S['camp_from']} – {S['camp_to']}"),
-            ('<em class="since">since</em> 2012', 'Radar meteorology', 'M.S. → Ph.D. → postdoc'),
+            (S['published'], 'Journal papers', f"{S['first']} first-author · {N_MWR} in MWR"),
+            (S['conf'], 'Conference talks', f"{S['intl']} intl. · {S['countries'] + 1} countries"),
+            (N_INV, 'Invited talks', 'Sweden · U.S. · Taiwan'),
+            (N_PROJ, 'Research projects', 'NSTC · CWB · NCSIST'),
+            (S['camps'], 'Field deployments', f"incl. {N_INTL_CAMP} international"),
         ],
         'summary': (
             'Radar meteorologist connecting the full chain from field observation to forecasting: collecting radar data in the field, '
@@ -214,12 +216,11 @@ TEXT = {
         'unit': '國立中央大學 大氣科學學系 雷達氣象實驗室（桃園市中壢區）',
         'labels': {'email': 'Email', 'web': '網站', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar'},
         'metrics': [
-            (S['published'], '期刊論文', f"第一作者 {S['first']} 篇 · 審查中 {S['review']} 篇"),
-            (S['conf'], '研討會發表', f"國際 {S['intl']} 篇"),
-            (S['countries'], '國外發表國家', '海外研討會'),
-            (S['ams'], 'AMS 雷達氣象研討會', '2015 – 2025'),
-            (S['camps'], '野外觀測', f"{S['camp_from']} – {S['camp_to']}"),
-            ('<em class="since">since</em> 2012', '投入雷達氣象研究', '碩士 → 博士 → 博士後'),
+            (S['published'], '期刊論文', f"第一作者 {S['first']} 篇 · MWR {N_MWR} 篇"),
+            (S['conf'], '研討會發表', f"國際 {S['intl']} 篇 · {S['countries'] + 1} 個國家"),
+            (N_INV, '受邀演講', '瑞典 · 美國 · 台灣'),
+            (N_PROJ, '研究計畫', '國科會 · 氣象局 · 中科院'),
+            (S['camps'], '野外觀測', f"含國際實驗 {N_INTL_CAMP} 次"),
         ],
         'summary': (
             '雷達氣象研究者，具備從野外觀測、雷達反演到資料同化與數值預報的完整研究能力，致力提升豪雨預報。'
@@ -494,7 +495,7 @@ def build(lang):
         return '<ol class="list small">' + ''.join(
             f'<li><span class="tag">{prefix}{i + 1}</span><span class="yr">{y}</span><div>{clean(pick(it, "text", lang))}</div></li>'
             for i, (y, it) in enumerate(items)) + '</ol>'
-    n_inv = sum(2 if t.get('group') == 'sweden' else 1 for t in load('invited.yml'))
+    n_inv = N_INV
     parts.append(section('confs', HH['talks'],
                          f'<h3>{HH["invited"].format(n=n_inv)}</h3>' + plain_list(T['invited']) +
                          f'<h3>{H["intl"].format(n=len(intl))}</h3>' + conf_list(intl, 'C') +
@@ -541,9 +542,9 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .contact {{ font-size: 8.2pt; line-height: 1.5; color: #33404f; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; padding-top: 6px; border-top: 1px dashed var(--line); }}
 .contact div {{ white-space: nowrap; }}
 .contact b {{ color: var(--teal); font-weight: 600; margin-right: 4px; }}
-.metrics {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin: 10px 0 4px; }}
+.metrics {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 10px 0 4px; }}
 .m b .since {{ font-style: normal; font-size: .5em; font-weight: 600; margin-right: 3px; vertical-align: .3em; }}
-.m:nth-child(6) {{ border-top-color: #3a9d5d; }}
+.m:nth-child(5) {{ border-top-color: #3a9d5d; }}
 .m {{ border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 8px; padding: 6px 8px; text-align: center; background: #fff; }}
 .m:nth-child(1) {{ border-top-color: var(--amber); }} .m:nth-child(2) {{ border-top-color: var(--coral); }}
 .m:nth-child(3) {{ border-top-color: var(--blue); }} .m:nth-child(4) {{ border-top-color: var(--navy); }}
