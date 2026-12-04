@@ -147,7 +147,7 @@ TEXT = {
         'html_lang': 'en',
         'name': 'Chieh-Ying Ke', 'name_sub': '柯緁盈',
         'title': 'Postdoctoral Research Fellow · Radar Meteorology',
-        'unit': 'Radar Laboratory, Department of Atmospheric Sciences, National Central University, Taoyuan, Taiwan',
+        'unit': 'Radar Meteorology Laboratory, Department of Atmospheric Sciences, National Central University (NCU), Taoyuan, Taiwan',
         'labels': {'email': 'Email', 'web': 'Web', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar'},
         'metrics': [
             (S['published'], 'Journal papers', f"{S['first']} first-author · {S['review']} in review"),
@@ -164,7 +164,7 @@ TEXT = {
             f"Since 2012 I have joined {S['camps']} field deployments, including two international campaigns — snow observations in Korea "
             'for the PyeongChang 2018 Winter Olympics, and the 2022 Taiwan–U.S.–Japan heavy-rain campaign, where I also operated the U.S. NCAR S-Pol radar — '
             'taking part from scientific planning through site survey. '
-            'My Ph.D. (National Central University, 2022) developed the assimilation of retrieved temperature and humidity with radar data, '
+            'My Ph.D. at National Central University (NCU, 2022) developed the assimilation of retrieved temperature and humidity with radar data, '
             'a system later shared with Korean collaborators. '
             "As a postdoctoral fellow I have been funded for five consecutive years by Taiwan's National Science and Technology Council, "
             'and my work extends to statistics (clustering ensemble forecasts to explain extreme rainfall) and Arctic research. '
@@ -189,11 +189,11 @@ TEXT = {
             'Arctic atmosphere and vertical atmospheric coupling',
         ],
         'edu': [
-            ('2022 – present', 'Postdoctoral Research Fellow', 'Radar Laboratory, National Central University', 'Thermodynamic retrieval; radar data assimilation'),
-            ('2022', 'Ph.D., Atmospheric Sciences', 'National Central University', 'Radar meteorology; radar data assimilation; EnKF'),
-            ('2014 – 2015', 'Research Assistant (full-time)', 'Department of Atmospheric Sciences, National Central University', 'Radar meteorology; wind retrieval; radar data assimilation; VDRAS'),
-            ('2014', 'M.S., Atmospheric Physics', 'Graduate Institute of Atmospheric Physics, National Central University', 'Radar meteorology; wind retrieval; case analysis'),
-            ('2012', 'B.S., Atmospheric Sciences', 'National Central University', ''),
+            ('2022 – present', 'Postdoctoral Research Fellow', 'Radar Meteorology Laboratory, National Central University (NCU)', 'Thermodynamic retrieval; radar data assimilation'),
+            ('2022', 'Ph.D., Atmospheric Sciences', 'National Central University (NCU)', 'Radar meteorology; radar data assimilation; EnKF'),
+            ('2014 – 2015', 'Research Assistant (full-time)', 'Department of Atmospheric Sciences, National Central University (NCU)', 'Radar meteorology; wind retrieval; radar data assimilation; VDRAS'),
+            ('2014', 'M.S., Atmospheric Physics', 'Graduate Institute of Atmospheric Physics, National Central University (NCU)', 'Radar meteorology; wind retrieval; case analysis'),
+            ('2012', 'B.S., Atmospheric Sciences', 'National Central University (NCU)', ''),
         ],
         'skills': [
             ('Modeling & DA', 'WRF, EnKF, WRF-LETKF, ensemble simulation, OSSE'),
@@ -211,7 +211,7 @@ TEXT = {
         'html_lang': 'zh-Hant',
         'name': '柯緁盈', 'name_sub': 'Chieh-Ying Ke',
         'title': '博士後研究員 · 雷達氣象',
-        'unit': '國立中央大學 大氣科學學系 雷達實驗室（桃園市中壢區）',
+        'unit': '國立中央大學 大氣科學學系 雷達氣象實驗室（桃園市中壢區）',
         'labels': {'email': 'Email', 'web': '網站', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar'},
         'metrics': [
             (S['published'], '期刊論文', f"第一作者 {S['first']} 篇 · 審查中 {S['review']} 篇"),
@@ -247,7 +247,7 @@ TEXT = {
             '北極大氣與大氣垂直耦合',
         ],
         'edu': [
-            ('2022 – 現在', '博士後研究員', '國立中央大學 大氣科學學系 雷達實驗室', '熱動力反演、雷達資料同化'),
+            ('2022 – 現在', '博士後研究員', '國立中央大學 大氣科學學系 雷達氣象實驗室', '熱動力反演、雷達資料同化'),
             ('2022', '博士，大氣科學', '國立中央大學', '雷達氣象、雷達資料同化、系集卡爾曼濾波（EnKF）'),
             ('2014 – 2015', '專任助理', '國立中央大學 大氣科學學系', '雷達氣象、風場反演、雷達資料同化、VDRAS'),
             ('2014', '碩士，大氣物理', '國立中央大學 大氣物理研究所', '雷達氣象、風場反演、個案分析'),

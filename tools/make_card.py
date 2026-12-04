@@ -44,8 +44,8 @@ def side(lang):
     zh = lang == 'zh'
     name = '<h1>柯緁盈<small>Chieh-Ying Ke</small></h1>' if zh else '<h1>Chieh-Ying Ke<small>柯緁盈</small></h1>'
     title = '博士後研究員' if zh else 'Postdoctoral Research Fellow'
-    unit = ('國立中央大學 大氣科學學系<br>雷達實驗室' if zh
-            else 'Radar Laboratory<br>Dept. of Atmospheric Sciences<br>National Central University, Taiwan')
+    unit = ('國立中央大學 大氣科學學系<br>雷達氣象實驗室' if zh
+            else 'Radar Meteorology Laboratory<br>Dept. of Atmospheric Sciences<br>National Central University (NCU), Taiwan')
     tag = ('雷達氣象 · 資料同化 · 豪雨預報' if zh
            else 'Radar Meteorology · Data Assimilation · Heavy-Rainfall Forecasting')
     rows = (row('email', 'Email', INFO['email']) + row('web', '網站' if zh else 'Web', INFO['web'])
