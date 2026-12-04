@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages %}{% if p.url contains '.html' or p.url contains '.xml' or p.url contains '.txt' %}{% continue %}{% endif %}
+  <url><loc>{{ site.url }}{{ p.url | relative_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+  <url><loc>{{ site.url }}{{ '/assets/cv/Chieh-Ying_Ke_CV.pdf' | relative_url }}</loc></url>
+  <url><loc>{{ site.url }}{{ '/assets/cv/Chieh-Ying_Ke_CV_zh.pdf' | relative_url }}</loc></url>
+</urlset>
