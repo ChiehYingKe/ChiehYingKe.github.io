@@ -62,7 +62,7 @@ GROUPS = [
     ('TASSE', 'TASSE', 'TASSE — Taipei Summer Storm Experiment', 'TASSE 雙北都會區夏季對流暴雨觀測實驗'),
     ('ICE-POP', 'ICE-POP', 'ICE-POP — PyeongChang 2018 Winter Olympics RDP (Korea)', 'ICE-POP 2018 平昌冬奧觀測實驗（韓國）'),
     ('FAOSE', 'FAOSE', 'FAOSE 2025 — Chiayi Full-Atmosphere Observation and Simulation Experiment', 'FAOSE 2025 嘉義全大氣觀測與模擬實驗'),
-    ('CITEWARM', 'CITEWARM', 'CITEWARM 2026 — Convection Initiation Thermodynamics Experiment (mini-radiosondes)', 'CITEWARM 2026 嘉南平原對流肇始熱動力實驗（微型探空）'),
+    ('CITEWARM', 'CITEWARM', 'CITEWARM 2026 — Convection Initiation Thermodynamics Experiment', 'CITEWARM 2026 嘉南平原對流肇始熱動力實驗'),
     ('monsoon', 'Southwest Monsoon', 'Southwest Monsoon Joint Observation Experiments', '西南氣流聯合觀測實驗'),
     ('typhoon', 'Typhoon', 'Typhoon observations (Chan-hom, Soudelor)', '颱風觀測（昌鴻、蘇迪勒）'),
     ('support', 'Support', 'Operational radar station support (Wufenshan, Hualien; CWB)', '氣象局雷達站支援觀測（五分山、花蓮）'),
@@ -181,7 +181,7 @@ TEXT = {
               'preprint': 'Preprint', 'thesis': 'Thesis', 'awards': 'Awards', 'confs': 'Conference Presentations',
               'intl': 'International ({n})', 'dom': 'Domestic ({n})', 'camps_all': 'All field deployments ({n})',
               'skills': 'Skills'},
-        'field_role': 'Role: TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations, mini-radiosonde launches and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP). International campaigns: ICE-POP 2018 in Korea (TEAM-R shifts; rare snow and ice observations) and TAHOPE/PRECIP 2022 (TEAM-R and NCAR S-Pol shifts with U.S. scientists), both from scientific planning through site survey.',
+        'field_role': 'Role (TEAM-R campaigns): TEAM-R mobile dual-polarization radar and NCU C-POL radar team member — site survey, system setup, radar operation and scan-strategy tests, surface weather stations and data analysis; edited the TEAM-R standard operating procedure manuals (site setup and teardown; daily observation SOP). International TEAM-R deployments include ICE-POP 2018 in Korea (rare snow and ice observations) and TAHOPE 2022, both from scientific planning through site survey.',
         'deploy': '×{n}',
         'pub_note': 'Bold = C.-Y. Ke.',
         'interests': [
@@ -238,7 +238,7 @@ TEXT = {
               'journal': '期刊論文', 'book': '專書章節', 'preprint': '預印本', 'thesis': '學位論文', 'awards': '獲獎',
               'confs': '研討會發表', 'intl': '國際研討會（{n} 篇）', 'dom': '國內研討會（{n} 篇）',
               'camps_all': '野外觀測完整列表（{n} 次）', 'skills': '技術能力'},
-        'field_role': '工作內容：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設、微型探空施放與資料分析，並編修 TEAM-R 標準作業程序手冊（架站與撤站、每日觀測 SOP）。國際觀測：韓國 ICE-POP（TEAM-R 值班，難得的冰雪觀測）與 TAHOPE／PRECIP（TEAM-R 及美國 NCAR S-Pol 雷達值班，與美國科學家交流），皆從科學實驗規劃到場址勘查全程參與。',
+        'field_role': '工作內容（TEAM-R 觀測實驗）：TEAM-R 移動式雙偏極化雷達與 NCU C-POL 雷達團隊成員，負責場址勘查、系統架設、雷達操作與掃描策略測試、地面觀測站架設與資料分析，並編修 TEAM-R 標準作業程序手冊（架站與撤站、每日觀測 SOP）。其中韓國 ICE-POP（難得的冰雪觀測）與 TAHOPE 為國際觀測實驗，皆從科學實驗規劃到場址勘查全程參與。',
         'deploy': '{n} 次',
         'pub_note': '粗體為本人。',
         'interests': [
@@ -430,10 +430,23 @@ def build(lang):
         c = _ct[t]['color']; c = '#0b2545' if 'var(' in str(c) else c
         return (f'<span class="tchip" style="--t:{c}"><svg viewBox="0 0 24 24">{_ct[t]["icon"]}</svg>'
                 f'{e(_ct[t]["zh"] if lang == "zh" else SHORT_EN.get(t, _ct[t]["en"]))}</span>')
+    NOTES = {  # 非 TEAM-R 的兩項另外說明
+        'CITEWARM': ('協助規劃實驗、參與儀器場勘協調、資料蒐集分析、施放微型探空',
+                     'Experiment planning, instrument site-survey coordination, data collection and analysis, mini-radiosonde launches'),
+        'PRECIP': ('加入美國 NCAR 團隊值班操作 S-Pol 雷達，與美國科學家交流劇烈天氣現場觀測與分析',
+                   'With the NCAR team; exchanged severe-weather field observation and analysis with U.S. scientists'),
+    }
+    rows = [(yr, en_, zh, ty, next((v for k, v in NOTES.items() if en_.startswith(k)), None), int(re.match(r'\d{4}', yr).group()) if '/' not in yr and '–' not in yr else None) for yr, en_, zh, n, ty in GROUPED]
+    rows = [r[:5] for r in rows]
+    precip = ('2022', 'PRECIP 2022 — U.S. NCAR S-Pol radar operation shifts',
+              'PRECIP 2022 美國 NCAR S-Pol 雷達觀測值班', 'heavyrain', NOTES['PRECIP'])
+    k = next(i for i, r in enumerate(rows) if r[1].startswith('TAHOPE'))
+    rows.insert(k + 1, precip)
+    def note_html(nt):
+        return f'<br><span class="muted fnote">{e(nt[0] if lang == "zh" else nt[1])}</span>' if nt else ''
     field = f'<div class="field2"><div><p class="role">{e(T["field_role"])}</p><ol class="list fieldl">' + ''.join(
-        f'<li><span class="yr">{e(yr)}</span>{type_chip(ty)}<div><b>{e(zh if lang == "zh" else en_)}</b> '
-        f'<span class="pill">{T["deploy"].format(n=n)}</span></div></li>'
-        for yr, en_, zh, n, ty in GROUPED) + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
+        f'<li><span class="yr">{e(yr)}</span>{type_chip(ty)}<div><b>{e(zh if lang == "zh" else en_)}</b>{note_html(nt)}</div></li>'
+        for yr, en_, zh, ty, nt in rows) + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>'
     if not FIELD_AFTER_PROJECTS[lang]:
         parts.append(section('field', H['field'], field))
     T = dict(T)
@@ -535,7 +548,7 @@ def build(lang):
     lh = 1.37 if lang == 'zh' else 1.35
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV</title>
 <style>
-@page {{ size: A4; margin: 12mm 13mm 13mm 13mm; }}
+@page {{ size: A4; margin: 11mm 12mm 12mm 12mm; }}
 * {{ box-sizing: border-box; }}
 :root {{ --navy: #0b2545; --teal: #0f9b8e; --blue: #1f6fb2; --coral: #e0573a; --amber: #d98e04; --muted: #5b6878; --line: #dbe3ec; --soft: #f1f6f9; }}
 body {{ font-family: {fonts}; color: #1a2433; font-size: 9.4pt; line-height: {lh}; margin: 0; }}
@@ -563,6 +576,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
 section {{ margin-top: 11px; }}
 section.keep {{ break-inside: avoid; }}
+.fnote {{ font-size: 8pt; }}
 .tchip {{ display: inline-flex; align-items: center; gap: 2px; font-size: 7pt; font-weight: 700; color: var(--t); background: color-mix(in srgb, var(--t) 11%, #fff);
   border-radius: 999px; padding: 0 6px 0 4px; margin-right: 5px; vertical-align: 1px; white-space: nowrap; }}
 .tchip svg {{ width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }}
