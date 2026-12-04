@@ -7,8 +7,8 @@
   title_en: Field Observation & Instruments
   items: [TEAM-R 移動式雙偏極化都卜勒雷達, NCU C-POL 雷達, 場址勘查與系統架設, 雷達操作與掃描策略測試, 地面觀測站架設, 微型探空氣球施放, 北極現場觀測儀器架設, TEAM-R 標準作業程序（SOP）手冊編修]
   items_en: [TEAM-R mobile dual-pol Doppler radar, NCU C-POL radar, Site survey & system setup, Radar operation & scan-strategy tests, Surface weather-station setup, Mini-radiosonde launches, On-site Arctic instrument deployment, TEAM-R SOP manual editing]
-  evidence: 31 次野外觀測：TAHOPE、YESRain、TASSE、ICE-POP（韓國）、FAOSE、CITEWARM；五分山、花蓮雷達站支援觀測；曾赴北極架設極區觀測儀器（國科會北極計畫）
-  evidence_en: 31 deployments incl. TAHOPE, YESRain, TASSE, ICE-POP (Korea), FAOSE, CITEWARM; CWB radar-station support; on-site instrument deployment in the Arctic (NSTC)
+  evidence: 30 次野外觀測：TAHOPE、YESRain、TASSE、ICE-POP（韓國）、FAOSE、CITEWARM；五分山、花蓮雷達站支援觀測；曾赴北極架設極區觀測儀器（國科會北極計畫）
+  evidence_en: 30 deployments incl. TAHOPE, YESRain, TASSE, ICE-POP (Korea), FAOSE, CITEWARM; CWB radar-station support; on-site instrument deployment in the Arctic (NSTC)
 
 - key: radar
   color: teal

@@ -24,7 +24,7 @@
       <span class="go">{{ L.see_confs }}</span>
     </a>
     <a class="hmap-card c-green" href="{{ prefix | append: '/campaigns/' | relative_url }}">
-      <div class="hmap-head"><h3>{{ L.map_camp_title }}</h3><span class="hmap-stat">{{ site.data.campaigns | size }}</span></div>
+      <div class="hmap-head"><h3>{{ L.map_camp_title }}</h3>{% assign _sk = site.data.campaigns | where: 'nocount', true | size %}<span class="hmap-stat">{{ site.data.campaigns | size | minus: _sk }}</span></div>
       <div class="hmap-fig">{% include home-camp-map.svg.html %}</div>
       <div class="hmap-foot types">
         {% for t in T %}{% assign n = site.data.campaigns | where: "type", t[0] | size %}{% if n > 0 %}

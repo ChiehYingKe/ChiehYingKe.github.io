@@ -13,7 +13,7 @@
   {%- endif -%}
 {%- endfor -%}{%- endfor -%}
 {%- assign n_countries = country_list | split: "||" | size -%}
-{%- assign n_camp = site.data.campaigns | size -%}
+{%- assign n_camp_skip = site.data.campaigns | where: 'nocount', true | size -%}{%- assign n_camp = site.data.campaigns | size | minus: n_camp_skip -%}
 {%- comment -%} 首頁統計列用：第一作者、MWR 篇數、國際研討會、受邀演講、研究計畫、國際野外實驗 {%- endcomment -%}
 {%- assign n_first = 0 -%}{%- assign n_mwr = 0 -%}
 {%- for p in site.data.publications -%}{%- if p.type == "journal" -%}{%- unless p.venue_en contains "under review" -%}

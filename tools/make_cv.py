@@ -51,7 +51,7 @@ camp_years = sorted({int(c['when'][:4]) for c in camps})
 STATS = {
     'journal': len(journals), 'published': len(published), 'review': len(under_review),
     'first': len(first_author), 'conf': len(conf_items), 'intl': len(intl), 'dom': len(domestic),
-    'countries': len(abroad), 'ams': len(ams_radar), 'camps': len(camps),
+    'countries': len(abroad), 'ams': len(ams_radar), 'camps': sum(1 for c in camps if not c.get('nocount')),
     'camp_from': camp_years[0], 'camp_to': camp_years[-1],
 }
 
@@ -177,7 +177,7 @@ TEXT = {
             'and teaching of numerical weather modelling (partly in English) and radar training courses.'
         ),
         'h': {'summary': 'Profile', 'interests': 'Research Interests', 'edu': 'Education &amp; Positions',
-              'field': 'Field Research Experience', 'journal': 'Journal Publications', 'book': 'Book Chapter',
+              'field': 'Observation Experience', 'journal': 'Journal Publications', 'book': 'Book Chapter',
               'preprint': 'Preprint', 'thesis': 'Thesis', 'awards': 'Awards', 'confs': 'Conference Presentations',
               'intl': 'International ({n})', 'dom': 'Domestic ({n})', 'camps_all': 'All field deployments ({n})',
               'skills': 'Skills'},
@@ -234,7 +234,7 @@ TEXT = {
             f"研討會發表 {S['conf']} 篇，足跡遍及 {S['countries'] + 1} 個國家，並於瑞典、美國及國內受邀演講；"
             '長期投入教學，負責數值模擬課程的 WRF 模式教學（含英語授課）與雷達訓練課程。'
         ),
-        'h': {'summary': '簡介', 'interests': '研究專長', 'edu': '學歷與經歷', 'field': '野外觀測經驗',
+        'h': {'summary': '簡介', 'interests': '研究專長', 'edu': '學歷與經歷', 'field': '觀測經驗',
               'journal': '期刊論文', 'book': '專書章節', 'preprint': '預印本', 'thesis': '學位論文', 'awards': '獲獎',
               'confs': '研討會發表', 'intl': '國際研討會（{n} 篇）', 'dom': '國內研討會（{n} 篇）',
               'camps_all': '野外觀測完整列表（{n} 次）', 'skills': '技術能力'},
@@ -544,7 +544,7 @@ def build(lang):
     camp_rows = ''.join(f'<li><span class="yr">{e(c["when"][:7].strip())}</span>'
                         f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
                         for c in camps)
-    parts.append(section('field', H['camps_all'].format(n=len(camps)), f'<ol class="list small camps2">{camp_rows}</ol>'))
+    parts.append(section('field', H['camps_all'].format(n=S['camps']), f'<ol class="list small camps2">{camp_rows}</ol>'))
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
@@ -586,7 +586,7 @@ section.keep {{ break-inside: avoid; }}
 .kh {{ break-inside: avoid; }} .kh + ol, .kh + table {{ margin-top: 0; }} .kh > ol, .kh > table {{ margin-bottom: 0; }}
 .pnote {{ font-size: 8.2pt; }}
 .field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) {'196px' if lang == 'zh' else '160px'}; gap: 14px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
-.cmapfig {{ margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 8px 6px; break-inside: avoid; }} .cmapfig figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
+.field2 > .cmapfig {{ margin-top: 27px; }} .cmapfig {{ margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 8px 6px; break-inside: avoid; }} .cmapfig figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
 .cmap .sea {{ fill: #eef4f8; }} .cmap .land {{ fill: #d5dbe2; stroke: #fff; stroke-width: .8; }}
 .cmap .inset-frame {{ fill: #f3f7fa; stroke: #b8c2cd; stroke-width: .8; }} .cmap .inset-text {{ font-size: 7px; font-weight: 700; fill: #5b6878; }}
 .list.fieldl .yr {{ white-space: nowrap; }} .list.fieldl li {{ grid-template-columns: {'72px 86px' if lang == 'zh' else '72px 84px'} 1fr; gap: 6px; align-items: baseline; }} .list.fieldl .tchip {{ justify-self: start; margin-right: 0; }}

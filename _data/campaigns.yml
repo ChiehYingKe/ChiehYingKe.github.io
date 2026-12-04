@@ -65,6 +65,7 @@
   note: 美國 PRECIP（Prediction of Rainfall Extremes Campaign In the Pacific）與 TAHOPE 同步進行。加入美國 NCAR 團隊值班操作 S-Pol 雙偏極化雷達，與美國科學家交流劇烈天氣現場觀測與分析。
   note_en: The U.S. PRECIP (Prediction of Rainfall Extremes Campaign In the Pacific) ran jointly with TAHOPE. Joined the NCAR team for S-Pol dual-polarization radar operation shifts, exchanging severe-weather field observation and analysis with U.S. scientists.
   url: https://www.eol.ucar.edu/field_projects/precip
+  nocount: true   # 與 TAHOPE 同期，不另計次數
 
 - when: 2021.11.24 — 12.01
   type: heavyrain
