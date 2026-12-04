@@ -379,7 +379,7 @@ def build(lang):
         icon = f'<svg viewBox="0 0 24 24">{ICONS[key]}</svg>' if key in ICONS else ''
         h2 = f'<h2>{icon}{title}</h2>'
         # 小標題 h3 也與其第一個項目綁定
-        body = re.sub(r'(<h3>.*?</h3>)(<(ol|table)[^>]*>.*?</\3>)', lambda m: keep_first(m.group(1), m.group(2)), body, flags=re.S)
+        body = re.sub(r'(<h3>(?:(?!</?h3>).)*</h3>)(<(ol|table)[^>]*>.*?</\3>)', lambda m: keep_first(m.group(1), m.group(2)), body, flags=re.S)
         if body.startswith('<ol') or body.startswith('<table'):
             return f'<section class="{cls}">{keep_first(h2, body)}</section>'
         if body.startswith('<div class="kh">'):
@@ -447,7 +447,8 @@ def build(lang):
     def li(yr, en_, zh, ty, nt):
         return f'<li><span class="yr">{e(yr)}</span>{type_chip(ty)}<div><b>{e(zh if lang == "zh" else en_)}</b>{note_html(nt)}</div></li>'
     h_tr, h_ot = ('TEAM-R 觀測實驗', '其他觀測實驗') if lang == 'zh' else ('TEAM-R Campaigns', 'Other Campaigns')
-    field = (f'<div class="field2"><div><h3>{h_tr}</h3><p class="role">{e(T["field_role"])}</p><ol class="list fieldl">'
+    top = f'<h3>{h_tr}</h3><p class="role">{e(T["field_role"])}</p>'
+    field = ((f'<div class="field2"><div>{top}' if lang == 'zh' else f'{top}<div class="field2 en"><div>') + '<ol class="list fieldl">'
              + ''.join(li(*r) for r in rows) + f'</ol><h3>{h_ot}</h3><ol class="list fieldl">' + ''.join(li(*r) for r in others)
              + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>')
     if not FIELD_AFTER_PROJECTS[lang]:
@@ -585,8 +586,8 @@ section.keep {{ break-inside: avoid; }}
 .tchip svg {{ width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }}
 .kh {{ break-inside: avoid; }} .kh + ol, .kh + table {{ margin-top: 0; }} .kh > ol, .kh > table {{ margin-bottom: 0; }}
 .pnote {{ font-size: 8.2pt; }}
-.field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) {'196px' if lang == 'zh' else '160px'}; gap: 14px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
-.field2 > .cmapfig {{ margin-top: 27px; }} .cmapfig {{ margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 8px 6px; break-inside: avoid; }} .cmapfig figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
+.field2 {{ display: grid; grid-template-columns: minmax(0, 1fr) {'196px' if lang == 'zh' else '200px'}; gap: 14px; align-items: start; }} .cmapfig {{ break-inside: avoid; }}
+.field2 > .cmapfig {{ margin-top: 27px; }} .field2.en > .cmapfig {{ margin-top: 0; }} .cmapfig {{ margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 8px 6px; break-inside: avoid; }} .cmapfig figcaption {{ font-size: 9pt; font-weight: 700; color: var(--navy); text-align: center; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 5px; }} .cmap {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
 .cmap .sea {{ fill: #eef4f8; }} .cmap .land {{ fill: #d5dbe2; stroke: #fff; stroke-width: .8; }}
 .cmap .inset-frame {{ fill: #f3f7fa; stroke: #b8c2cd; stroke-width: .8; }} .cmap .inset-text {{ font-size: 7px; font-weight: 700; fill: #5b6878; }}
 .list.fieldl .yr {{ white-space: nowrap; }} .list.fieldl li {{ grid-template-columns: {'72px 86px' if lang == 'zh' else '72px 84px'} 1fr; gap: 6px; align-items: baseline; }} .list.fieldl .tchip {{ justify-self: start; margin-right: 0; }}
