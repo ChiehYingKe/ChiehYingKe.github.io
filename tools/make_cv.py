@@ -451,8 +451,6 @@ def build(lang):
     field = ((f'<div class="field2"><div>{top}' if lang == 'zh' else f'{top}<div class="field2 en"><div>') + '<ol class="list fieldl">'
              + ''.join(li(*r) for r in rows) + f'</ol><h3>{h_ot}</h3><ol class="list fieldl">' + ''.join(li(*r) for r in others)
              + f'</ol></div><figure class="cmapfig"><figcaption>{"觀測地點" if lang == "zh" else "Field Sites"}</figcaption>{camp_map_svg(lang)}</figure></div>')
-    if not FIELD_AFTER_PROJECTS[lang]:
-        parts.append(section('field', H['field'], field))
     T = dict(T)
     _pl = []  # 同名計畫（連續年度）在 CV 中合併為一列，例如 2022–2023
     for pr in load('projects.yml'):
@@ -501,9 +499,9 @@ def build(lang):
                    for r in load('reviews.yml')]
     # ── 主要區塊整合：著作、研究計畫、野外觀測、演講與研討會、教學與學術服務、獲獎 ──
     HH = ({'pubs': '著作發表', 'talks': '受邀演講與研討會發表', 'tsv': '教學、指導與學術服務',
-           'invited': '受邀演講（{n} 場）', 'teach': '教學、訓練與研究指導', 'review': '期刊審稿'} if lang == 'zh' else
+           'invited': '受邀演講（{n} 場）', 'confs': f'研討會發表（{S["conf"]} 篇）', 'teach': '教學、訓練與研究指導', 'review': '期刊審稿'} if lang == 'zh' else
           {'pubs': 'Publications', 'talks': 'Invited Talks &amp; Conference Presentations', 'tsv': 'Teaching, Mentoring &amp; Service',
-           'invited': 'Invited Talks ({n})', 'teach': 'Teaching, Training &amp; Mentoring', 'review': 'Journal Reviewing'})
+           'invited': 'Invited Talks ({n})', 'confs': f'Conference Presentations ({S["conf"]})', 'teach': 'Teaching, Training &amp; Mentoring', 'review': 'Journal Reviewing'})
     def plain_list(rows):
         return '<ol class="list">' + ''.join(f'<li><span class="yr">{e(str(a))}</span><div>{b}</div></li>' for a, b in rows) + '</ol>'
 
@@ -514,27 +512,16 @@ def build(lang):
     pub_body += f'<h3>{H["thesis"]}</h3>' + pub_rows('thesis', 'T')
     parts.append(section('journal', HH['pubs'], pub_body))
 
-    parts.append(section('edu', T['h_extra']['projects'], plain_list(T['projects'])))
-    if FIELD_AFTER_PROJECTS[lang]:
-        parts.append(section('field', H['field'], field))
-
-    def conf_list(items, prefix):
-        return '<ol class="list small">' + ''.join(
-            f'<li><span class="tag">{prefix}{i + 1}</span><span class="yr">{y}</span><div>{clean(pick(it, "text", lang))}</div></li>'
-            for i, (y, it) in enumerate(items)) + '</ol>'
-    n_inv = N_INV
-    parts.append(section('confs', HH['talks'],
-                         f'<h3>{HH["invited"].format(n=n_inv)}</h3>' + plain_list(T['invited']) +
-                         f'<h3>{H["intl"].format(n=len(intl))}</h3>' + conf_list(intl, 'C') +
-                         f'<h3>{H["dom"].format(n=len(domestic))}</h3>' + conf_list(domestic, 'D')))
-
+    # 順序：著作 → 教學指導與學術服務 → 觀測經驗 → 研究計畫 → 受邀演講 → 獲獎 → 技術能力 → 研討會發表 → 附錄
     parts.append(section('edu', HH['tsv'], f'<h3>{HH["teach"]}</h3>' + plain_list(T['teaching'])
                          + (f'<h3>{HH["review"]}</h3>' + plain_list(T['review']) if T['review'] else '')))
+    parts.append(section('field', H['field'], field))
+    parts.append(section('edu', T['h_extra']['projects'], plain_list(T['projects'])))
+    parts.append(section('confs', HH['invited'].format(n=N_INV), plain_list(T['invited'])))
     if awards:
         parts.append(section('awards', H['awards'], '<ol class="list">' + ''.join(
             f'<li><span class="yr">{e(str(y))}</span><div><b>{e(a)}</b>{T["sep"]}{e(v)}</div></li>' for y, a, v in awards) + '</ol>'))
 
-    # 技術能力放在附錄（野外觀測完整清單）之前
     sk_rows = []
     for g in load('skills.yml'):
         items = g['items_en'] if lang == 'en' else g['items']
@@ -542,6 +529,15 @@ def build(lang):
         sk_rows.append(f'<tr><th>{e(pick(g, "title", lang))}</th><td>{e(("; " if lang == "en" else "、").join(items))}'
                        + (f'<br><span class="muted sk-ev">{e(ev)}</span>' if ev else '') + '</td></tr>')
     parts.append(section('skills', H['skills'], '<table class="skills">' + ''.join(sk_rows) + '</table>'))
+
+    def conf_list(items, prefix):
+        return '<ol class="list small">' + ''.join(
+            f'<li><span class="tag">{prefix}{i + 1}</span><span class="yr">{y}</span><div>{clean(pick(it, "text", lang))}</div></li>'
+            for i, (y, it) in enumerate(items)) + '</ol>'
+    parts.append(section('confs', HH['confs'],
+                         f'<h3>{H["intl"].format(n=len(intl))}</h3>' + conf_list(intl, 'C') +
+                         f'<h3>{H["dom"].format(n=len(domestic))}</h3>' + conf_list(domestic, 'D')))
+
     camp_rows = ''.join(f'<li><span class="yr">{e(c["when"][:7].strip())}</span>'
                         f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
                         for c in camps)
@@ -578,7 +574,7 @@ h1 small {{ font-size: 11.5pt; font-weight: 500; color: var(--muted); margin-lef
 .m b {{ display: block; font-size: 17pt; line-height: 1.1; color: var(--navy); white-space: nowrap; }}
 .m span {{ display: block; font-size: 8.2pt; font-weight: 600; }}
 .m small {{ display: block; font-size: 7.4pt; color: var(--muted); }}
-section {{ margin-top: 11px; }}
+section {{ margin-top: 19px; }}
 section.keep {{ break-inside: avoid; }}
 .fnote {{ font-size: 8pt; }}
 .tchip {{ display: inline-flex; align-items: center; gap: 2px; font-size: 7pt; font-weight: 700; color: var(--t); background: color-mix(in srgb, var(--t) 11%, #fff);
