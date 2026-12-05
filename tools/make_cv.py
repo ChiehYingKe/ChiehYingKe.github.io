@@ -145,7 +145,7 @@ CONTACT = {
 S = STATS
 N_INV = sum(2 if t.get('group') == 'sweden' else 1 for t in load('invited.yml'))  # 瑞典兩校各一場
 N_MWR = sum(1 for p in pubs if p['type'] == 'journal' and 'Monthly Weather Review' in p['venue'] and 'review' not in str(p.get('venue_en', '')))
-N_INTL_CAMP = sum(1 for c in camps if c.get('intl'))
+N_INTL_CAMP = sum(1 for c in camps if c.get('intl') and not c.get('nocount'))
 N_PROJ = len(load('projects.yml'))
 TEXT = {
     'en': {
@@ -414,12 +414,14 @@ def build(lang):
     parts.append(section('summary', H['summary'], f'<p class="summary">{T["summary"]}</p>'))
     # 研究專長：直接使用網站「研究專長」的六個主題（_data/research.yml），顏色與網站一致
     RC = {'blue': '#1f6fb2', 'teal': '#0f9b8e', 'amber': '#d98e04', 'coral': '#e0573a', 'navy': '#0b2545', 'green': '#3a9d5d'}
-    left = section('interests', H['interests'], '<ul class="chips topics">' + ''.join(
+    interests = section('interests', H['interests'], '<ul class="chips topics">' + ''.join(
         f'<li style="--c:{RC.get(r["color"], "#0f9b8e")}">{e(pick(r, "title", lang))}</li>' for r in research) + '</ul>')
-    left += section('edu', H['edu'], '<ol class="list">' + ''.join(
+    left = (interests if lang == 'zh' else '') + section('edu', H['edu'], '<ol class="list">' + ''.join(
         f'<li><span class="yr">{e(a)}</span><div><b>{e(b)}</b>{T["sep"]}{e(c)}'
         + (f'<br><span class="muted">{e(d)}</span>' if d else '') + '</div></li>'
         for a, b, c, d in T['edu']) + '</ol>')
+    if lang == 'en':  # 英文：研究專長橫跨整頁，研究主題圖往下與學歷並排
+        parts.append(interests)
     parts.append(f'<div class="two"><div>{left}</div>{radar_svg(lang)}</div>')
 
     _ct = load('campaign_types.yml')

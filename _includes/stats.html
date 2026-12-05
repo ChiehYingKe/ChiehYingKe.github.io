@@ -25,4 +25,4 @@
 {%- assign n_invited = 0 -%}
 {%- for t in site.data.invited -%}{%- if t.group == "sweden" -%}{%- assign n_invited = n_invited | plus: 2 -%}{%- else -%}{%- assign n_invited = n_invited | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- assign n_proj = site.data.projects | size -%}
-{%- assign n_intl_camp = site.data.campaigns | where: "intl", true | size -%}
+{%- assign _ic = site.data.campaigns | where: "intl", true -%}{%- assign _icn = _ic | where: "nocount", true | size -%}{%- assign n_intl_camp = _ic | size | minus: _icn -%}

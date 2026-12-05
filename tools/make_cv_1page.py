@@ -72,16 +72,16 @@ def build(lang):
         ys = sorted({int(str(p['years'])[:4]) for p in prj if p.get('block') == block})
         return f'{ys[0]}–{ys[-1]}' if len(ys) > 1 else str(ys[0])
     if zh:
-        proj = [(yrs('talent'), '國科會「延攬客座科技人才」補助（連續五年）：雙偏極化雷達參數與差異反射率同化、熱動力反演不確定性、CITEWARM 近地表水氣反演'),
+        proj = [(yrs('talent'), '國科會「延攬客座科技人才」補助（連續五年）：雙偏極化與差異反射率同化、熱動力反演、近地表水氣反演'),
                 (yrs('nstc'), '國科會跨領域助攻計畫：統計分群演算法解析極端天氣；北極研究聯合助攻（赴北極架設儀器）'),
-                (f"{yrs('cwb1')[:4]}–{yrs('cwb2')[-4:]}", '中央氣象局委託計畫（6 項）：對流胞臨近預報與路徑校驗、致災對流胞與冰雹、先進觀測資料同化效益、邊界層觀測'),
+                (f"{yrs('cwb1')[:4]}–{yrs('cwb2')[-4:]}", '中央氣象局委託計畫（6 項）：對流胞臨近預報、冰雹與致災對流、觀測資料同化效益、邊界層觀測'),
                 (yrs('ncsist'), '國家中山科學研究院：無人機人工增雨焰彈試驗之天氣守視與觀測')]
     else:
-        proj = [(yrs('talent'), "NSTC Visiting S&T Talent grants (five consecutive years): dual-polarization and differential-reflectivity assimilation; thermodynamic-retrieval uncertainty; CITEWARM near-surface moisture retrieval"),
+        proj = [(yrs('talent'), "NSTC Visiting S&T Talent grants (five consecutive years): dual-pol & ZDR assimilation; thermodynamic retrieval; near-surface moisture retrieval"),
                 (yrs('nstc'), 'NSTC interdisciplinary joint projects: statistical clustering for extreme weather; Arctic research (on-site instrument deployment)'),
-                (f"{yrs('cwb1')[:4]}–{yrs('cwb2')[-4:]}", 'Central Weather Bureau contracts (6): convective-cell nowcasting & track verification, hazardous cells & hail, data-assimilation benefits, boundary-layer observation'),
+                (f"{yrs('cwb1')[:4]}–{yrs('cwb2')[-4:]}", 'Central Weather Bureau contracts (6): convective-cell nowcasting, hail and hazardous cells, data-assimilation benefits, boundary layer'),
                 (yrs('ncsist'), 'NCSIST: weather watch and observation for UAV cloud-seeding flare tests')]
-    proj_html = ''.join(f'<li><span class="yr">{e(a)}</span><div>{e(b)}</div></li>' for a, b in proj)
+    proj_html = ''.join(f'<li><span class="yr">{e(re.sub(r"(\d{4})–\d{2}(\d{2})", r"\1–\2", a))}</span><div>{e(b)}</div></li>' for a, b in proj)
 
     # ---------- 觀測經驗 ----------
     if zh:
@@ -140,23 +140,25 @@ def build(lang):
     def sec(title, body, cls=''):
         return f'<section class="{cls}"><h2>{e(title)}</h2>{body}</section>'
 
-    main = (sec(H['profile'], f'<p class="summary">{profile}</p>')
-            + sec(H['pubs'], f'<ol class="list pubs">{pubs}</ol>')
-            + sec(H['proj'], f'<ol class="list">{proj_html}</ol>')
-            + sec(H['field'], f'<ol class="list">{field_html}</ol>'))
-    side = (sec(H['interests'], f'<ul class="chips">{chips}</ul>')
+    # 順序與完整版一致：簡介 → 研究專長 → 學歷與經歷 → 期刊論文 → 教學與學術服務 → 觀測經驗 → 研究計畫 → 受邀演講 → 獲獎 → 技術
+    main = sec(H['profile'], f'<p class="summary">{profile}</p>')
+    flow = (sec(H['interests'], f'<ul class="chips">{chips}</ul>')
             + sec(H['edu'], f'<ol class="list side">{edu}</ol>')
-            + sec(H['talks'], f'<ol class="list side">{talks_html}</ol>')
+            + sec(H['pubs'], f'<ol class="list pubs">{pubs}</ol>')
             + sec(H['teach'], f'<ol class="list side">{teach_html}</ol>')
+            + sec(H['field'], f'<ol class="list side">{field_html}</ol>')
+            + sec(H['proj'], f'<ol class="list side">{proj_html}</ol>')
+            + sec(H['talks'], f'<ol class="list side">{talks_html}</ol>')
             + sec(H['awards'], f'<ol class="list side">{awards_html}</ol>')
             + sec(H['skills'], f'<p class="skills">{e(skills)}</p>'))
+    side = ''
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if zh
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
-    fs = '8.3pt' if zh else '7.85pt'
+    fs = '8.1pt' if zh else '7.75pt'
     return f'''<!doctype html><html lang="{T["html_lang"]}"><head><meta charset="utf-8"><title>{T["name"]} — CV (1 page)</title>
 <style>
-@page {{ size: A4; margin: 10mm 11mm 9mm 11mm; }}
+@page {{ size: A4; margin: 8mm 10mm 7mm 10mm; }}
 * {{ box-sizing: border-box; }}
 :root {{ --navy: #0b2545; --teal: #0f9b8e; --blue: #1f6fb2; --coral: #e0573a; --amber: #d98e04; --muted: #5b6878; --line: #dbe3ec; --soft: #f1f6f9; }}
 body {{ font-family: {fonts}; color: #1a2433; font-size: {fs}; line-height: {'1.42' if zh else '1.34'}; margin: 0; }}
@@ -177,6 +179,7 @@ h1 small {{ font-size: 10pt; font-weight: 500; color: var(--muted); margin-left:
 .m b {{ display: block; font-size: 13pt; line-height: 1.1; color: var(--navy); }}
 .m span {{ display: block; font-size: 7.4pt; font-weight: 700; }}
 .m small {{ display: block; font-size: 6.6pt; color: var(--muted); white-space: nowrap; }}
+.flow {{ columns: 2; column-gap: 16px; column-rule: 1px solid var(--line); margin-top: 2px; }} .flow section {{ break-inside: avoid-column; }} .flow section:first-child {{ margin-top: 0; }}
 .cols {{ display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 14px; margin-top: 4px; }}
 .cols > div:last-child {{ border-left: 1px solid var(--line); padding-left: 12px; }}
 section {{ margin-top: 7px; }}
@@ -200,7 +203,7 @@ h2 {{ font-size: 8.8pt; text-transform: uppercase; letter-spacing: .6px; color: 
   <div class="contact">{contact}</div>
 </header>
 <div class="metrics">{metrics}</div>
-<div class="cols"><div>{main}</div><div>{side}</div></div>
+{main}<div class="flow">{flow}</div>
 </body></html>'''
 
 
