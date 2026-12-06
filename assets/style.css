@@ -863,3 +863,14 @@ p { margin: 0 0 1em; }
 .isle3 .lm.on .pill-t, .isle3 .lm:hover .pill-t { fill: #fff; }
 .isle3 .lm.on .pill-dot, .isle3 .lm:hover .pill-dot { fill: #fff; }
 @media (max-width: 760px) { .isle3 .pill-t { font-size: 14px; } }
+/* 研究島：桌球場 */
+.isle3 .tt-top { fill: color-mix(in srgb, var(--blue) 82%, var(--navy)); }
+.isle3 .tt-edge { fill: none; stroke: #fff; stroke-width: 1.6; }
+.isle3 .tt-line { stroke: #fff; stroke-width: 1; opacity: .8; }
+.isle3 .tt-side { fill: color-mix(in srgb, var(--blue) 60%, var(--navy)); } .isle3 .tt-side2 { fill: var(--navy); }
+.isle3 .tt-net { fill: color-mix(in srgb, #fff 55%, transparent); stroke: #fff; stroke-width: 1; }
+.isle3 .leg { stroke: var(--navy); stroke-width: 2.5; stroke-linecap: round; }
+.isle3 .paddle circle { fill: var(--coral); } .isle3 .paddle rect { fill: #b8925f; }
+.isle3 .p2 circle { fill: color-mix(in srgb, var(--coral) 70%, var(--navy)); }
+.isle3 .tt-ball { fill: #fff; stroke: #f0a030; stroke-width: 1; animation: tt-rally 1.6s ease-in-out infinite; }
+@keyframes tt-rally { 0% { transform: translate(-30px, -6px); } 25% { transform: translate(-12px, -24px); } 50% { transform: translate(30px, 12px); } 75% { transform: translate(12px, -18px); } 100% { transform: translate(-30px, -6px); } }
