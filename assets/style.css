@@ -769,8 +769,8 @@ p { margin: 0 0 1em; }
 .isle-svg .c2 { animation: isle-cloud 55s linear infinite reverse; }
 @keyframes isle-cloud { 50% { transform: translateX(120px); } }
 .isle-svg .lm { cursor: pointer; outline: none; }
-.isle-svg .lm > :not(text) { transition: transform .2s; }
-.isle-svg .lm:hover > :not(text), .isle-svg .lm:focus-visible > :not(text), .isle-svg .lm.on > :not(text) { transform: translateY(-3px); }
+.isle-svg:not(.isle3) .lm > :not(text) { transition: transform .2s; }
+.isle-svg:not(.isle3) .lm:hover > :not(text), .isle-svg:not(.isle3) .lm:focus-visible > :not(text), .isle-svg:not(.isle3) .lm.on > :not(text) { transform: translateY(-3px); }
 .isle-svg .lm-t { font-family: var(--sans); font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--navy);
   paint-order: stroke; stroke: #fffdf5; stroke-width: 4px; stroke-linejoin: round; }
 .isle-svg .lm.on .lm-t, .isle-svg .lm:hover .lm-t { fill: var(--coral); }
@@ -962,3 +962,27 @@ p { margin: 0 0 1em; }
 .isle3 .pl-b { fill: #fff; stroke: #9fb0c0; stroke-width: 1; } .isle3 .pl-w { fill: var(--coral); }
 .isle3 .plane { animation: plane-taxi 4s ease-in-out infinite; }
 @keyframes plane-taxi { 50% { transform: translate(-10px, 5px); } }
+/* 研究島：研究基地＝寫程式的辦公桌 */
+.isle3 .of-rug { fill: color-mix(in srgb, var(--blue) 22%, #fff); opacity: .8; }
+.isle3 .desk .f-t { fill: #e7c79a; } .isle3 .desk .f-l { fill: #c9a274; } .isle3 .desk .f-r { fill: #a98258; }
+.isle3 .desk-leg { stroke: #8a6a45; stroke-width: 3; stroke-linecap: round; }
+.isle3 .chair .f-t { fill: var(--coral); } .isle3 .chair .f-l, .isle3 .chair .f-r { fill: color-mix(in srgb, var(--coral) 70%, var(--navy)); }
+.isle3 .chair-back { fill: color-mix(in srgb, var(--coral) 85%, #fff); }
+.isle3 .kbd { fill: #fff; stroke: #9fb0c0; stroke-width: .8; } .isle3 .kbd-k { stroke: #9fb0c0; stroke-width: 1; stroke-dasharray: 1.5 1.5; }
+.isle3 .mouse { fill: #fff; stroke: #9fb0c0; stroke-width: .8; }
+.isle3 .mug { fill: var(--teal); } .isle3 .mug-t { fill: #6b4a2e; }
+.isle3 .steam { fill: none; stroke: #9fb0c0; stroke-width: 1; opacity: .8; animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 50% { opacity: .2; transform: translateY(-2px); } }
+.isle3 .mon { fill: var(--navy); } .isle3 .mon-st { stroke: var(--navy); stroke-width: 3; }
+.isle3 .scr { fill: #13243b; }
+.isle3 .code { stroke-width: 1.8; stroke-linecap: round; }
+.isle3 .code.c1 { stroke: #4ee0c4; } .isle3 .code.c2 { stroke: #ffd36a; } .isle3 .code.c3 { stroke: #7fb8ff; } .isle3 .code.c4 { stroke: #ff8f7a; }
+.isle3 .cursor { stroke: #fff; stroke-width: 1.6; animation: led 1s steps(2) infinite; }
+.isle3 .body { fill: var(--blue); }
+.isle3 .arm { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; }
+.isle3 .hand, .isle3 .head { fill: #ffdcc2; } .isle3 .head { stroke: #e9b996; stroke-width: .8; }
+.isle3 .hair, .isle3 .bun { fill: #3a2a24; }
+.isle3 .eye { fill: #2a2a2a; } .isle3 .glasses { fill: none; stroke: #2a2a2a; stroke-width: 1; }
+.isle3 .blush { fill: #ff9a9a; opacity: .7; } .isle3 .smile { fill: none; stroke: #b5574a; stroke-width: 1; stroke-linecap: round; }
+.isle3 .hand { animation: typing .5s ease-in-out infinite; }
+@keyframes typing { 50% { transform: translateY(-1.2px); } }
