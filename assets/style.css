@@ -947,3 +947,10 @@ p { margin: 0 0 1em; }
 .isle-mini .m-obs { fill: var(--teal); stroke: #fff; stroke-width: 1; }
 .isle-mini .m-t { stroke: #fff; stroke-width: 1; } .isle-mini .t1 { fill: var(--blue); } .isle-mini .t2 { fill: var(--amber); } .isle-mini .t3 { fill: var(--coral); }
 @media (max-width: 560px) { .isle-banner svg { width: 84px; } }
+/* 研究島背景浮水印：概念性梅雨鋒面雷達回波 */
+.isle3 .wx { opacity: .26; pointer-events: none; }
+.isle3 .wx-g { fill: #3fae5a; } .isle3 .wx-y { fill: #f2d23a; } .isle3 .wx-o { fill: #f08a24; } .isle3 .wx-r { fill: #d8343a; }
+.isle3 .wx-ring { fill: none; stroke: #fff; stroke-width: 1; opacity: .5; stroke-dasharray: 2 8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .isle3 .wx { opacity: .18; } }
+:root[data-theme="dark"] .isle3 .wx { opacity: .18; }
+.isle-wx-note { position: absolute; right: 10px; top: 8px; margin: 0; font-size: 11px; color: color-mix(in srgb, var(--navy) 60%, transparent); pointer-events: none; }
