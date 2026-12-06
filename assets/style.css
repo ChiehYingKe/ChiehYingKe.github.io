@@ -812,3 +812,54 @@ p { margin: 0 0 1em; }
 .isle-banner b { display: block; font-size: 18px; } .isle-banner small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
 .isle-banner .go { font-weight: 700; color: var(--teal); white-space: nowrap; }
 @media (max-width: 560px) { .isle-banner { grid-template-columns: 72px 1fr; padding: 14px; gap: 12px; } .isle-banner svg { width: 72px; } .isle-banner .go { display: none; } }
+
+/* ---------- 研究島：立體（等角）版，配色與網站一致 ---------- */
+.isle3 .sea-a { stop-color: color-mix(in srgb, var(--blue) 14%, var(--bg)); }
+.isle3 .sea-b { stop-color: color-mix(in srgb, var(--teal) 22%, var(--bg)); }
+.isle3 .ripple { fill: none; stroke: color-mix(in srgb, #fff 70%, transparent); stroke-width: 1.4; }
+.isle3 .ripple.r1 { opacity: .6; } .isle3 .ripple.r2 { opacity: .35; }
+.isle3 .i-shadow { fill: var(--navy); opacity: .22; }
+.isle3 .i-cliff { fill: color-mix(in srgb, var(--navy) 55%, #7a6a4c); }
+.isle3 .i-cliff2 { fill: color-mix(in srgb, #c9a96e 80%, var(--navy)); }
+.isle3 .i-sand { fill: #ecdcb2; }
+.isle3 .gr-a { stop-color: color-mix(in srgb, var(--green) 55%, #e9f2dc); }
+.isle3 .gr-b { stop-color: color-mix(in srgb, var(--teal) 45%, #dcebd8); }
+.isle3 .i-grass { fill: url(#i3-grass); }
+.isle3 .i-plateau { fill: color-mix(in srgb, var(--green) 62%, #e4efd6); }
+.isle3 .i-plateau-s { fill: color-mix(in srgb, var(--green) 70%, var(--navy)); opacity: .55; }
+.isle3 .i-river { fill: none; stroke: color-mix(in srgb, var(--blue) 45%, #fff); stroke-width: 7; stroke-linecap: round; }
+.isle3 .i-trail { fill: none; stroke: #fffdf3; stroke-width: 3; stroke-dasharray: 1 8; stroke-linecap: round; opacity: .9; }
+.isle3 .tr-l { fill: color-mix(in srgb, var(--green) 85%, #fff); } .isle3 .tr-r { fill: color-mix(in srgb, var(--green) 70%, var(--navy)); }
+.isle3 .lm-shadow { fill: var(--navy); opacity: .16; }
+.isle3 .blk .f-t, .isle3 .blk.f-t, .isle3 .lm > .f-t { fill: color-mix(in srgb, var(--c) 35%, #fff); }
+.isle3 .blk .f-l, .isle3 .lm > .f-l { fill: color-mix(in srgb, var(--c) 80%, #fff); }
+.isle3 .blk .f-r, .isle3 .lm > .f-r { fill: color-mix(in srgb, var(--c) 78%, var(--navy)); }
+.isle3 .dock .f-t { fill: #d8b98a; } .isle3 .dock .f-l { fill: #b8925f; } .isle3 .dock .f-r { fill: #94714a; }
+.isle3 .rf-l { fill: var(--coral); } .isle3 .rf-r { fill: color-mix(in srgb, var(--coral) 75%, var(--navy)); }
+.isle3 .pole { stroke: var(--navy); stroke-width: 2; } .isle3 .flag { fill: var(--teal); }
+.isle3 .dome { fill: url(#i3-dome); stroke: color-mix(in srgb, var(--c) 40%, #fff); }
+.isle3 .dome-l { fill: color-mix(in srgb, var(--c) 60%, var(--navy)); }
+.isle3 .scope { fill: var(--navy); }
+.isle3 .radome { fill: url(#i3-dome); stroke: #9fb0c0; stroke-width: 1; filter: url(#i3-soft); }
+.isle3 .beam { animation: isle-spin 4s linear infinite; transform-origin: 0 -62px; transform-box: view-box; }
+.isle3 .beam-p { fill: color-mix(in srgb, var(--green) 40%, transparent); }
+.isle3 .band { fill: color-mix(in srgb, var(--coral) 85%, #fff); }
+.isle3 .gal { fill: var(--navy); } .isle3 .lamp { fill: #ffe08a; stroke: var(--navy); stroke-width: 1.2; } .isle3 .lamp-roof { fill: var(--coral); }
+.isle3 .light { animation: isle-light 3s ease-in-out infinite; transform-origin: 0 -76px; transform-box: view-box; }
+.isle3 .light-p { fill: #ffe08a; opacity: .35; }
+.isle3 .hull { fill: var(--navy); } .isle3 .sail { fill: #fff; stroke: #9fb0c0; }
+.isle3 .boat { animation: isle-bob 3.2s ease-in-out infinite; }
+.isle3 .bell { fill: var(--amber); }
+.isle3 .cup { fill: var(--amber); stroke: color-mix(in srgb, var(--amber) 70%, var(--navy)); stroke-width: 1; }
+.isle3 .slot { stroke: var(--navy); stroke-width: 2; stroke-linecap: round; }
+.isle3 .ice-l { fill: #e8f4fb; } .isle3 .ice-r { fill: #c4def0; } .isle3 .ice-t { fill: #fff; } .isle3 .ice-w { fill: #fff; opacity: .45; }
+.isle3 .pill-bg { fill: var(--surface); stroke: color-mix(in srgb, var(--c) 45%, var(--line)); stroke-width: 1.2; filter: url(#i3-soft); }
+.isle3 .pill-dot { fill: var(--c); }
+.isle3 .pill-t { font-family: var(--sans); font-size: 12.5px; font-weight: 700; fill: var(--text); }
+.isle3 .lm { cursor: pointer; outline: none; }
+.isle3 .lm > :not(.pill):not(.lm-shadow) { transition: transform .2s ease; }
+.isle3 .lm:hover > :not(.pill):not(.lm-shadow), .isle3 .lm:focus-visible > :not(.pill):not(.lm-shadow), .isle3 .lm.on > :not(.pill):not(.lm-shadow) { transform: translateY(-5px); }
+.isle3 .lm.on .pill-bg, .isle3 .lm:hover .pill-bg { fill: var(--c); stroke: var(--c); }
+.isle3 .lm.on .pill-t, .isle3 .lm:hover .pill-t { fill: #fff; }
+.isle3 .lm.on .pill-dot, .isle3 .lm:hover .pill-dot { fill: #fff; }
+@media (max-width: 760px) { .isle3 .pill-t { font-size: 14px; } }

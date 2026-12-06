@@ -11,90 +11,49 @@
     <div class="isle-wrap" id="isle">
      <div class="isle-map">
       <div class="isle-stage" id="isleStage">
-        <svg class="isle-svg" viewBox="0 0 1000 640" role="img" aria-label="{% if en %}Interactive research island{% else %}互動研究島{% endif %}">
+        <svg class="isle-svg isle3" viewBox="0 0 1000 640" role="img" aria-label="{% if en %}Interactive research island{% else %}互動研究島{% endif %}">
           <defs>
-            <radialGradient id="ig-sea" cx="50%" cy="50%" r="70%">
-              <stop offset="0" class="sea-a"/><stop offset="1" class="sea-b"/>
-            </radialGradient>
-            <linearGradient id="ig-land" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" class="land-a"/><stop offset="1" class="land-b"/>
-            </linearGradient>
-            <pattern id="ig-wave" width="60" height="22" patternUnits="userSpaceOnUse">
-              <path d="M0 11 q15 -8 30 0 t30 0" class="wave-line"/>
-            </pattern>
+            <linearGradient id="i3-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea-a"/><stop offset="1" class="sea-b"/></linearGradient>
+            <linearGradient id="i3-grass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="gr-a"/><stop offset="1" class="gr-b"/></linearGradient>
+            <linearGradient id="i3-cliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cl-a"/><stop offset="1" class="cl-b"/></linearGradient>
+            <radialGradient id="i3-dome" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d4df"/></radialGradient>
+            <filter id="i3-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+            <filter id="i3-soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2545" flood-opacity=".18"/></filter>
           </defs>
           <g id="isleWorld">
-            <rect x="-600" y="-500" width="2200" height="1640" fill="url(#ig-sea)"/>
-            <rect x="-600" y="-500" width="2200" height="1640" fill="url(#ig-wave)" class="waves"/>
-
-            <!-- 海岸淺灘與島嶼 -->
-            <path class="shoal" d="M150 330 C150 190 300 110 470 105 C640 100 820 150 870 270 C910 370 850 500 700 545 C560 588 380 590 260 530 C175 488 150 420 150 330Z"/>
-            <path class="land" d="M185 330 C190 210 320 140 470 138 C625 136 790 180 832 280 C866 365 815 470 690 510 C560 552 395 553 285 500 C210 465 182 405 185 330Z"/>
-            <path class="hill" d="M420 210 C450 150 560 140 600 200 C620 230 590 250 540 250 C490 252 410 245 420 210Z"/>
-            <path class="hill h2" d="M610 230 C630 195 700 195 712 235 C718 255 690 262 660 262 C630 262 602 252 610 230Z"/>
-            <path class="river" d="M520 250 C515 300 470 330 480 380 C490 430 545 450 560 500"/>
-            <g class="trees">
-              <circle cx="300" cy="300" r="14"/><circle cx="322" cy="290" r="11"/><circle cx="740" cy="380" r="13"/><circle cx="760" cy="395" r="10"/>
-              <circle cx="400" cy="420" r="12"/><circle cx="640" cy="440" r="11"/><circle cx="350" cy="250" r="10"/><circle cx="700" cy="300" r="9"/>
-            </g>
-            <!-- 小路 -->
-            <path class="trail" d="M285 380 C350 360 420 350 490 345 C560 340 600 300 640 260 M490 345 C520 300 520 260 520 220 M490 345 C520 400 550 430 575 470 M490 345 C600 340 700 320 770 305 M285 380 C300 430 320 460 335 490"/>
-
-            <!-- 北極冰山（離島） -->
-            <g class="lm" data-k="arctic" transform="translate(905 120)" tabindex="0" role="button">
-              <path class="ice" d="M-40 20 L-22 -18 L-5 -6 L8 -32 L30 -2 L44 20 Z"/><path class="ice-b" d="M-40 20 L44 20 L30 32 L-28 32 Z"/>
-              <text class="lm-t" y="52">{% if en %}Arctic{% else %}北極大氣{% endif %}</text>
-            </g>
-            <!-- 雷達站（野外觀測） -->
-            <g class="lm" data-k="camp" transform="translate(522 170)" tabindex="0" role="button">
-              <rect x="-10" y="0" width="20" height="34" class="bld"/><circle r="22" cy="-6" class="dome"/>
-              <g class="beam"><path d="M0 -6 L70 -46 A80 80 0 0 1 78 -20 Z" class="beam-p"/></g>
-              <text class="lm-t" y="54">{% if en %}Radar Station{% else %}雷達站{% endif %}</text>
-            </g>
-            <!-- 觀測站（研究專長） -->
-            <g class="lm" data-k="research" transform="translate(380 255)" tabindex="0" role="button">
-              <rect x="-24" y="-6" width="48" height="30" class="bld"/><path d="M-24 -6 A24 24 0 0 1 24 -6 Z" class="roof"/><rect x="-3" y="-30" width="6" height="16" class="bld" transform="rotate(30)"/>
-              <text class="lm-t" y="44">{% if en %}Observatory{% else %}研究觀測所{% endif %}</text>
-            </g>
-            <!-- 小屋（關於我） -->
-            <g class="lm" data-k="about" transform="translate(488 330)" tabindex="0" role="button">
-              <rect x="-22" y="-4" width="44" height="30" class="bld"/><path d="M-28 -4 L0 -28 L28 -4 Z" class="roof"/><rect x="-6" y="10" width="12" height="16" class="door"/>
-              <line x1="24" y1="-4" x2="24" y2="-44" class="pole"/><path d="M24 -44 L46 -38 L24 -32 Z" class="flag"/>
-              <text class="lm-t" y="46">{% if en %}Home Base{% else %}研究基地{% endif %}</text>
-            </g>
-            <!-- 燈塔（著作） -->
-            <g class="lm" data-k="pubs" transform="translate(800 300)" tabindex="0" role="button">
-              <path d="M-12 30 L-8 -30 L8 -30 L12 30 Z" class="tower"/><path d="M-8 -12 L8 -12 L9 -4 L-9 -4 Z M-10 10 L10 10 L11 18 L-11 18 Z" class="stripe"/>
-              <rect x="-9" y="-42" width="18" height="12" class="lamp"/><path d="M-11 -42 L0 -52 L11 -42 Z" class="roof"/>
-              <g class="light"><path d="M0 -36 L-90 -66 L-90 -6 Z" class="light-p"/></g>
-              <text class="lm-t" y="48">{% if en %}Lighthouse{% else %}論文燈塔{% endif %}</text>
-            </g>
-            <!-- 港口（研討會） -->
-            <g class="lm" data-k="conf" transform="translate(585 482)" tabindex="0" role="button">
-              <rect x="-40" y="-6" width="80" height="10" class="dock"/><rect x="-30" y="-30" width="34" height="24" class="bld"/><path d="M-34 -30 L-13 -46 L8 -30 Z" class="roof"/>
-              <g class="boat b1"><path d="M30 18 L70 18 L62 30 L38 30 Z" class="hull"/><path d="M50 18 L50 -6 L66 14 Z" class="sail"/></g>
-              <text class="lm-t" y="50">{% if en %}Conference Harbor{% else %}研討會港口{% endif %}</text>
-            </g>
-            <!-- 學堂（教學） -->
-            <g class="lm" data-k="teach" transform="translate(270 375)" tabindex="0" role="button">
-              <rect x="-26" y="-6" width="52" height="30" class="bld"/><path d="M-32 -6 L0 -30 L32 -6 Z" class="roof"/><circle cy="-14" r="5" class="bell"/>
-              <rect x="-16" y="4" width="9" height="9" class="win"/><rect x="7" y="4" width="9" height="9" class="win"/>
-              <text class="lm-t" y="46">{% if en %}Schoolhouse{% else %}教學學堂{% endif %}</text>
-            </g>
-            <!-- 獎盃丘（獲獎） -->
-            <g class="lm" data-k="awards" transform="translate(662 228)" tabindex="0" role="button">
-              <path d="M-12 -18 L12 -18 L10 -4 C8 4 -8 4 -10 -4 Z" class="cup"/><rect x="-3" y="2" width="6" height="8" class="cup"/><rect x="-10" y="10" width="20" height="5" class="cup"/>
-              <text class="lm-t" y="32">{% if en %}Awards Hill{% else %}獲獎山丘{% endif %}</text>
-            </g>
-            <!-- 碼頭郵筒（相關連結） -->
-            <g class="lm" data-k="links" transform="translate(338 500)" tabindex="0" role="button">
-              <rect x="-30" y="0" width="60" height="8" class="dock"/><rect x="-8" y="-26" width="16" height="22" rx="4" class="post"/><rect x="-1" y="-4" width="2" height="6" class="pole"/>
-              <text class="lm-t" y="30">{% if en %}Post Pier{% else %}郵筒碼頭{% endif %}</text>
-            </g>
-            <!-- 雲 -->
-            <g class="clouds"><path class="cloud c1" d="M120 120 a22 22 0 0 1 40 -10 a26 26 0 0 1 46 12 a16 16 0 0 1 -6 30 h-74 a16 16 0 0 1 -6 -32Z"/>
-              <path class="cloud c2" d="M700 560 a18 18 0 0 1 34 -8 a22 22 0 0 1 38 10 a13 13 0 0 1 -5 25 h-62 a13 13 0 0 1 -5 -27Z"/></g>
-          </g>
+            <rect x="-600" y="-500" width="2200" height="1640" fill="url(#i3-sea)"/>
+            <ellipse class="ripple r0" cx="512" cy="370" rx="400" ry="245"/>
+            <ellipse class="ripple r1" cx="512" cy="370" rx="460" ry="285"/>
+            <ellipse class="ripple r2" cx="512" cy="370" rx="530" ry="330"/>
+            <ellipse class="i-shadow" cx="515" cy="420" rx="345" ry="150" filter="url(#i3-blur)"/>
+            <path class="i-cliff" d="M180 376 C175 276 300 206 470 198 C640 191 800 231 845 321 C880 396 830 496 700 538 C565 581 380 581 270 536 C205 508 182 446 180 376Z"/>
+            <path class="i-cliff2" d="M180 354 C175 254 300 184 470 176 C640 169 800 209 845 299 C880 374 830 474 700 516 C565 559 380 559 270 514 C205 486 182 424 180 354Z"/>
+            <path class="i-sand" d="M180 330 C175 230 300 160 470 152 C640 145 800 185 845 275 C880 350 830 450 700 492 C565 535 380 535 270 490 C205 462 182 400 180 330Z"/>
+            <path class="i-grass" d="M205 328 C203 240 315 178 472 171 C632 165 785 200 822 280 C852 345 808 432 690 470 C565 510 392 510 288 470 C228 446 207 390 205 328Z"/>
+            <path class="i-plateau" d="M410 235 C430 200 520 190 585 205 C640 218 655 250 620 268 C580 288 470 290 430 272 C405 262 400 250 410 235Z"/>
+            <path class="i-plateau-s" d="M430 272 C470 290 580 288 620 268 L620 282 C580 302 470 304 430 286Z"/>
+            <path class="i-river" d="M535 285 C520 320 470 345 478 385 C486 425 545 445 560 485"/>
+            <path class="i-trail" d="M282 385 C350 368 420 356 490 350 C560 344 610 300 650 262 M490 350 C520 320 525 290 528 270 M490 350 C520 400 552 432 578 466 M490 350 C600 344 700 325 780 312 M282 385 C298 430 318 458 335 488"/>
+            <g class="tree"><path class="tr-l" d="M300 271 L289 305 L300 310Z"/><path class="tr-r" d="M300 271 L300 310 L311 305Z"/></g>
+            <g class="tree"><path class="tr-l" d="M322 264.8 L313.2 292 L322 296.0Z"/><path class="tr-r" d="M322 264.8 L322 296.0 L330.8 292Z"/></g>
+            <g class="tree"><path class="tr-l" d="M750 356 L739 390 L750 395Z"/><path class="tr-r" d="M750 356 L750 395 L761 390Z"/></g>
+            <g class="tree"><path class="tr-l" d="M772 376.8 L763.2 404 L772 408.0Z"/><path class="tr-r" d="M772 376.8 L772 408.0 L780.8 404Z"/></g>
+            <g class="tree"><path class="tr-l" d="M405 399.4 L395.1 430 L405 434.5Z"/><path class="tr-r" d="M405 399.4 L405 434.5 L414.9 430Z"/></g>
+            <g class="tree"><path class="tr-l" d="M655 414.4 L645.1 445 L655 449.5Z"/><path class="tr-r" d="M655 414.4 L655 449.5 L664.9 445Z"/></g>
+            <g class="tree"><path class="tr-l" d="M350 220.8 L341.2 248 L350 252.0Z"/><path class="tr-r" d="M350 220.8 L350 252.0 L358.8 248Z"/></g>
+            <g class="tree"><path class="tr-l" d="M712 272.8 L703.2 300 L712 304.0Z"/><path class="tr-r" d="M712 272.8 L712 304.0 L720.8 300Z"/></g>
+            <g class="tree"><path class="tr-l" d="M232 336.2 L224.3 360 L232 363.5Z"/><path class="tr-r" d="M232 336.2 L232 363.5 L239.7 360Z"/></g>
+            <g class="tree"><path class="tr-l" d="M800 336.2 L792.3 360 L800 363.5Z"/><path class="tr-r" d="M800 336.2 L800 363.5 L807.7 360Z"/></g>
+            <g class="lm" data-k="arctic" transform="translate(905 140)" tabindex="0" role="button" style="--c: var(--teal)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><path class="ice-l" d="M-44 14 L-20 -26 L-2 -8 L0 24Z"/><path class="ice-r" d="M-2 -8 L10 -40 L38 0 L46 16 L0 24Z"/><path class="ice-t" d="M-20 -26 L-2 -8 L10 -40 L4 -42Z"/><ellipse class="ice-w" cx="0" cy="24" rx="52" ry="9"/><g class="pill" transform="translate(0 52)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Arctic{% else %}北極冰山{% endif %}</text></g></g>
+            <g class="lm" data-k="camp" transform="translate(522 250)" tabindex="0" role="button" style="--c: var(--green)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><g class="blk"><path class="f-l" d="M-10 -40 L0 -35.0 L0 5.0 L-10 0Z"/><path class="f-r" d="M0 -35.0 L10 -40 L10 0 L0 5.0Z"/><path class="f-t" d="M0 -45.0 L10 -40 L0 -35.0 L-10 -40Z"/></g><circle class="radome" cx="0" cy="-62" r="22"/><g class="beam"><path class="beam-p" d="M0 -62 L80 -100 A90 90 0 0 1 88 -72Z"/></g><g class="pill" transform="translate(0 34)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Radar Station{% else %}雷達站{% endif %}</text></g></g>
+            <g class="lm" data-k="research" transform="translate(375 270)" tabindex="0" role="button" style="--c: var(--teal)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><g class="blk"><path class="f-l" d="M-24 -22 L0 -10.0 L0 12.0 L-24 0Z"/><path class="f-r" d="M0 -10.0 L24 -22 L24 0 L0 12.0Z"/><path class="f-t" d="M0 -34.0 L24 -22 L0 -10.0 L-24 -22Z"/></g><path class="dome-l" d="M-20 -24 A20 14 0 0 1 20 -24 L20 -22 A20 10 0 0 1 -20 -22Z"/><ellipse class="dome" cx="0" cy="-26" rx="19" ry="16"/><rect class="scope" x="-3" y="-52" width="6" height="22" transform="rotate(32 0 -30)"/><g class="pill" transform="translate(0 40)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Observatory{% else %}研究觀測所{% endif %}</text></g></g>
+            <g class="lm" data-k="awards" transform="translate(668 255)" tabindex="0" role="button" style="--c: var(--amber)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><g class="blk"><path class="f-l" d="M-16 -14 L0 -6.0 L0 8.0 L-16 0Z"/><path class="f-r" d="M0 -6.0 L16 -14 L16 0 L0 8.0Z"/><path class="f-t" d="M0 -22.0 L16 -14 L0 -6.0 L-16 -14Z"/></g><path class="cup" d="M-12 -40 L12 -40 L10 -26 C8 -18 -8 -18 -10 -26Z"/><rect class="cup" x="-3" y="-20" width="6" height="6"/><g class="pill" transform="translate(0 32)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Awards Hill{% else %}獲獎山丘{% endif %}</text></g></g>
+            <g class="lm" data-k="about" transform="translate(478 372)" tabindex="0" role="button" style="--c: var(--blue)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><g class="blk"><path class="f-l" d="M-26 -26 L0 -13.0 L0 13.0 L-26 0Z"/><path class="f-r" d="M0 -13.0 L26 -26 L26 0 L0 13.0Z"/><path class="f-t" d="M0 -39.0 L26 -26 L0 -13.0 L-26 -26Z"/></g><path class="rf-l" d="M-26 -26 L0 -13.0 L0 -48Z"/><path class="rf-r" d="M0 -13.0 L26 -26 L0 -48Z"/><line class="pole" x1="-20" y1="-30" x2="-20" y2="-62"/><path class="flag" d="M-20 -62 L-40 -56 L-20 -50Z"/><g class="pill" transform="translate(0 40)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Home Base{% else %}研究基地{% endif %}</text></g></g>
+            <g class="lm" data-k="pubs" transform="translate(790 320)" tabindex="0" role="button" style="--c: var(--amber)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><path class="f-l" d="M-12 -66 L0 -66 L0 6.0 A12 6.0 0 0 1 -12 0Z"/><path class="f-r" d="M0 -66 L12 -66 L12 0 A12 6.0 0 0 1 0 6.0Z"/><ellipse class="f-t" cx="0" cy="-66" rx="12" ry="6.0"/><path class="band" d="M-12 -24 L12 -24 L12 -16 L-12 -16Z M-12 -48 L12 -48 L12 -40 L-12 -40Z"/><ellipse class="gal" cx="0" cy="-66" rx="16" ry="8"/><rect class="lamp" x="-8" y="-84" width="16" height="16" rx="2"/><path class="lamp-roof" d="M-11 -84 L0 -96 L11 -84Z"/><g class="light"><path class="light-p" d="M0 -76 L-110 -112 L-110 -44Z"/></g><g class="pill" transform="translate(0 34)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Lighthouse{% else %}論文燈塔{% endif %}</text></g></g>
+            <g class="lm" data-k="teach" transform="translate(270 392)" tabindex="0" role="button" style="--c: var(--navy)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><g class="blk"><path class="f-l" d="M-30 -24 L0 -9.0 L0 15.0 L-30 0Z"/><path class="f-r" d="M0 -9.0 L30 -24 L30 0 L0 15.0Z"/><path class="f-t" d="M0 -39.0 L30 -24 L0 -9.0 L-30 -24Z"/></g><path class="rf-l" d="M-30 -24 L0 -9.0 L0 -44Z"/><path class="rf-r" d="M0 -9.0 L30 -24 L0 -44Z"/><circle class="bell" cx="0" cy="-50" r="5"/><g class="pill" transform="translate(0 40)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Schoolhouse{% else %}教學學堂{% endif %}</text></g></g>
+            <g class="lm" data-k="links" transform="translate(338 492)" tabindex="0" role="button" style="--c: var(--coral)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><g class="dock"><path class="f-l" d="M-30 1 L0 16.0 L0 21.0 L-30 6Z"/><path class="f-r" d="M0 16.0 L30 1 L30 6 L0 21.0Z"/><path class="f-t" d="M0 -14.0 L30 1 L0 16.0 L-30 1Z"/></g><g class="blk"><path class="f-l" d="M-8 -22 L0 -18.0 L0 4.0 L-8 0Z"/><path class="f-r" d="M0 -18.0 L8 -22 L8 0 L0 4.0Z"/><path class="f-t" d="M0 -26.0 L8 -22 L0 -18.0 L-8 -22Z"/></g><path class="slot" d="M-5 -16 L5 -16"/><g class="pill" transform="translate(0 34)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Post Pier{% else %}郵筒碼頭{% endif %}</text></g></g>
+            <g class="lm" data-k="conf" transform="translate(590 470)" tabindex="0" role="button" style="--c: var(--coral)"><ellipse class="lm-shadow" cx="0" cy="6" rx="34" ry="11"/><g class="dock"><path class="f-l" d="M-44 0 L0 22.0 L0 28.0 L-44 6Z"/><path class="f-r" d="M0 22.0 L44 0 L44 6 L0 28.0Z"/><path class="f-t" d="M0 -22.0 L44 0 L0 22.0 L-44 0Z"/></g><g class="blk"><path class="f-l" d="M-30 -24 L-12 -15.0 L-12 7.0 L-30 -2Z"/><path class="f-r" d="M-12 -15.0 L6 -24 L6 -2 L-12 7.0Z"/><path class="f-t" d="M-12 -33.0 L6 -24 L-12 -15.0 L-30 -24Z"/></g><path class="rf-l" d="M-30 -24 L-12 -15.0 L-12 -40Z"/><path class="rf-r" d="M-12 -15.0 L6 -24 L-12 -40Z"/><g class="boat"><path class="hull" d="M30 14 L72 14 L64 28 L38 28Z"/><path class="sail" d="M52 14 L52 -20 L70 10Z"/></g><g class="pill" transform="translate(0 44)"><rect class="pill-bg" x="-40" y="-11" width="80" height="22" rx="11"/><circle class="pill-dot" cx="-30" cy="0" r="4"/><text class="pill-t" x="4" y="4.5">{% if en %}Harbor{% else %}研討會港口{% endif %}</text></g></g>
+                      </g>
         </svg>
       </div>
       <div class="isle-ctrl">
@@ -230,6 +189,12 @@
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(g.dataset.k, g); } });
   });
   card.querySelector('.isle-x').addEventListener('click', function () { open('about', wrap.querySelector('.lm[data-k="about"]')); return; wrap.querySelectorAll('.lm.on').forEach(function (x) { x.classList.remove('on'); }); });
+  // 標籤膠囊依文字寬度調整
+  wrap.querySelectorAll('.pill').forEach(function (g) {
+    var t = g.querySelector('text'), w = t.getComputedTextLength(), W = w + 30;
+    var r = g.querySelector('rect'); r.setAttribute('x', -W / 2); r.setAttribute('width', W);
+    g.querySelector('circle').setAttribute('cx', -W / 2 + 11); t.setAttribute('x', -W / 2 + 20);
+  });
   apply();
   open('about', wrap.querySelector('.lm[data-k="about"]'));
 })();
