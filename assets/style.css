@@ -893,3 +893,7 @@ p { margin: 0 0 1em; }
 .isle3 .led { fill: #4ee0c4; animation: led 1.2s steps(2) infinite; }
 .isle3 .led.l1, .isle3 .led.l4, .isle3 .led.l7 { animation-delay: .4s; } .isle3 .led.l2, .isle3 .led.l5, .isle3 .led.l8 { animation-delay: .8s; fill: #ffd36a; }
 @keyframes led { 50% { opacity: .25; } }
+/* 研究島：六個研究主題小島 */
+.isle3 .tlink { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-dasharray: 4 7; stroke-linecap: round; opacity: .85; animation: br-flow 1.8s linear infinite; }
+.isle3 .t-orb { fill: color-mix(in srgb, var(--c) 55%, #fff); stroke: var(--c); stroke-width: 1.5; filter: url(#i3-soft); }
+.isle3 .islet .i-shadow { opacity: .14; }
