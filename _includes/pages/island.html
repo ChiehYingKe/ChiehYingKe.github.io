@@ -28,7 +28,7 @@
             <ellipse class="ripple r0" cx="505" cy="340" rx="430" ry="260"/>
             <ellipse class="ripple r1" cx="505" cy="340" rx="500" ry="305"/>
             <ellipse class="ripple r2" cx="505" cy="340" rx="580" ry="350"/>
-            <image class="wx-img" href="{{ '/images/meiyu-radar.webp' | relative_url }}" x="-60" y="-250" width="1120" height="1113" preserveAspectRatio="xMidYMid meet"/>
+            <image class="wx-img" href="{{ '/images/meiyu-radar.webp' | relative_url }}" x="-150" y="-330" width="1300" height="1292" preserveAspectRatio="xMidYMid meet"/>
             <ellipse class="i-shadow" cx="528" cy="393" rx="365" ry="204" filter="url(#i3-blur)"/>
             <ellipse class="i-cliff" cx="520" cy="375" rx="335" ry="182"/><rect class="i-cliff" x="185" y="345" width="670" height="30"/>
             <ellipse class="i-cliff2" cx="520" cy="360" rx="335" ry="182"/><rect class="i-cliff2" x="185" y="345" width="670" height="15"/>
@@ -214,10 +214,21 @@
   function apply() { world.setAttribute('transform', 'translate(' + tx + ' ' + ty + ') scale(' + s + ')'); }
   function toSvg(cx, cy) { var r = svg.getBoundingClientRect(); return [(cx - r.left) / r.width * 1000, (cy - r.top) / r.height * 640]; }
   function zoomAt(f, px, py) {
-    var ns = Math.max(MIN, Math.min(MAX, s * f)); f = ns / s;
+    clamp(); var ns = Math.max(MIN, Math.min(MAX, s * f)); f = ns / s;
     tx = px - (px - tx) * f; ty = py - (py - ty) * f; s = ns; clamp(); apply();
   }
-  function clamp() { var m = 400 * s; tx = Math.max(-m - 1000 * (s - 1), Math.min(m, tx)); ty = Math.max(-m - 640 * (s - 1), Math.min(m, ty)); }
+  // 拖移／縮放限制在背景雷達圖範圍內（不露出邊界）
+  var BX0 = -150, BX1 = 1150, BY0 = -330, BY1 = 962;
+  function ext() { var r = svg.getBoundingClientRect(), ar = r.height / r.width, vw = 1000, vh = 640;
+    if (ar > 0.64) vh = 1000 * ar; else vw = 640 / ar; return [vw, vh]; }
+  function clamp() {
+    var v = ext(), vw = v[0], vh = v[1];
+    var minS = Math.max(vw / (BX1 - BX0), vh / (BY1 - BY0)); MIN = minS;
+    if (s < minS) s = minS;
+    var xa = (1000 - vw) / 2, xb = (1000 + vw) / 2, ya = (640 - vh) / 2, yb = (640 + vh) / 2;
+    tx = Math.min(xa - BX0 * s, Math.max(xb - BX1 * s, tx));
+    ty = Math.min(ya - BY0 * s, Math.max(yb - BY1 * s, ty));
+  }
   // 拖曳與雙指縮放
   var pts = {}, last = null, moved = 0, pinch = null;
   var downLm = null;
@@ -241,7 +252,7 @@
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', function (e) { e.preventDefault(); var c = toSvg(e.clientX, e.clientY); zoomAt(e.deltaY < 0 ? 1.15 : 0.87, c[0], c[1]); }, { passive: false });
   wrap.querySelectorAll('.isle-ctrl button').forEach(function (b) {
-    b.addEventListener('click', function () { var z = +b.dataset.z; if (!z) { s = S0; tx = 500 - 520 * S0; ty = 320 - 300 * S0; apply(); } else zoomAt(z, 500, 320); });
+    b.addEventListener('click', function () { var z = +b.dataset.z; if (!z) { s = S0; tx = 500 - 520 * S0; ty = 320 - 300 * S0; clamp(); apply(); } else zoomAt(z, 500, 320); });
   });
   // 地標
   function open(k, g) {
@@ -261,7 +272,8 @@
     var r = g.querySelector('rect'); r.setAttribute('x', -W / 2); r.setAttribute('width', W);
     g.querySelector('circle').setAttribute('cx', -W / 2 + 11); t.setAttribute('x', -W / 2 + 20);
   });
-  apply();
+  clamp(); apply();
+  window.addEventListener('resize', function () { clamp(); apply(); });
   open('about', wrap.querySelector('.lm[data-k="about"]'));
 })();
 </script>
