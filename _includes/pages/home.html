@@ -92,9 +92,20 @@
       </a>
     </div>
     <a class="isle-banner" href="{{ prefix | append: '/island/' | relative_url }}">
-      <svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="52" rx="56" ry="14" class="b-sea"/><path d="M18 50 C22 30 45 22 62 24 C82 26 100 34 102 50 Z" class="b-land"/><circle cx="62" cy="22" r="7" class="b-dome"/><path d="M62 22 L80 10" class="b-beam"/></svg>
+      <svg viewBox="0 0 140 84" aria-hidden="true" class="isle-mini">
+        <ellipse class="m-shadow" cx="72" cy="62" rx="54" ry="14"/>
+        <ellipse class="m-cliff" cx="70" cy="56" rx="50" ry="22"/><rect class="m-cliff" x="20" y="48" width="100" height="8"/>
+        <ellipse class="m-sand" cx="70" cy="48" rx="50" ry="22"/><ellipse class="m-grass" cx="70" cy="47.5" rx="45" ry="19"/>
+        <ellipse class="m-ring" cx="70" cy="47.5" rx="30" ry="12.5"/><ellipse class="m-ring" cx="70" cy="47.5" rx="15" ry="6.3"/>
+        <path class="m-beam" d="M70 47.5 L112 38 L113 46Z"/>
+        <path class="m-l" d="M60 44 L70 49 L70 58 L60 53Z"/><path class="m-r" d="M70 49 L80 44 L80 53 L70 58Z"/><path class="m-roof1" d="M60 44 L70 49 L70 35Z"/><path class="m-roof2" d="M70 49 L80 44 L70 35Z"/>
+        <circle class="m-dome" cx="40" cy="38" r="6"/><rect class="m-twr" x="38" y="38" width="4" height="9"/>
+        <path class="m-link" d="M88 38 L96 18 M88 38 L108 24 M88 38 L118 34"/>
+        <circle class="m-t t1" cx="96" cy="16" r="5"/><circle class="m-t t2" cx="109" cy="22" r="5"/><circle class="m-t t3" cx="120" cy="33" r="5"/>
+        <circle class="m-obs" cx="88" cy="38" r="4"/>
+      </svg>
       <span><b>{% if lang == 'en' %}Explore the Research Island{% else %}探索研究島{% endif %}</b>
-        <small>{% if lang == 'en' %}An interactive map of my research, publications, field campaigns and teaching{% else %}用一座可拖曳、縮放的互動小島，瀏覽我的研究、論文、野外觀測與教學{% endif %}</small></span>
+        <small>{% if lang == 'en' %}An interactive radar island: from observation to supercomputer modelling to research integration{% else %}一座雷達造型的互動小島：從觀測、超級電腦模式模擬到研究整合{% endif %}</small></span>
       <span class="go">{{ L.enter }}</span>
     </a>
   </div>

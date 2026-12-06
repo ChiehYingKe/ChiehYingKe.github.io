@@ -806,7 +806,7 @@ p { margin: 0 0 1em; }
 .isle-banner { margin-top: 22px; display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 18px; padding: 16px 22px;
   border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(120deg, color-mix(in srgb, var(--teal) 10%, var(--surface)), var(--surface)); color: var(--text); }
 .isle-banner:hover { text-decoration: none; border-color: var(--teal); box-shadow: 0 10px 26px color-mix(in srgb, var(--teal) 18%, transparent); }
-.isle-banner svg { width: 110px; height: auto; }
+.isle-banner svg { width: 120px; height: auto; overflow: visible; }
 .isle-banner .b-sea { fill: color-mix(in srgb, var(--blue) 25%, var(--bg)); } .isle-banner .b-land { fill: color-mix(in srgb, var(--green) 45%, #f2ead3); }
 .isle-banner .b-dome { fill: #fff; stroke: #8a96a3; } .isle-banner .b-beam { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
 .isle-banner b { display: block; font-size: 18px; } .isle-banner small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
@@ -933,3 +933,17 @@ p { margin: 0 0 1em; }
 .isle3 .bolt { fill: none; stroke: var(--amber); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .isle3 .cb { animation: cb-move 3s ease-in-out infinite; }
 @keyframes cb-move { 50% { transform: translate(3px, -2px); } }
+
+.isle-mini .m-shadow { fill: var(--navy); opacity: .12; }
+.isle-mini .m-cliff { fill: color-mix(in srgb, var(--navy) 55%, #7a6a4c); }
+.isle-mini .m-sand { fill: #ecdcb2; }
+.isle-mini .m-grass { fill: color-mix(in srgb, var(--green) 55%, #e9f2dc); }
+.isle-mini .m-ring { fill: none; stroke: #fff; stroke-width: .9; opacity: .7; }
+.isle-mini .m-beam { fill: color-mix(in srgb, var(--teal) 40%, transparent); transform-origin: 70px 47.5px; animation: isle-spin 6s linear infinite; }
+.isle-mini .m-l { fill: color-mix(in srgb, var(--blue) 80%, #fff); } .isle-mini .m-r { fill: color-mix(in srgb, var(--blue) 78%, var(--navy)); }
+.isle-mini .m-roof1 { fill: var(--coral); } .isle-mini .m-roof2 { fill: color-mix(in srgb, var(--coral) 75%, var(--navy)); }
+.isle-mini .m-dome { fill: #fff; stroke: #9fb0c0; stroke-width: .8; } .isle-mini .m-twr { fill: var(--green); }
+.isle-mini .m-link { stroke: var(--teal); stroke-width: 1.2; stroke-dasharray: 2 2; fill: none; }
+.isle-mini .m-obs { fill: var(--teal); stroke: #fff; stroke-width: 1; }
+.isle-mini .m-t { stroke: #fff; stroke-width: 1; } .isle-mini .t1 { fill: var(--blue); } .isle-mini .t2 { fill: var(--amber); } .isle-mini .t3 { fill: var(--coral); }
+@media (max-width: 560px) { .isle-banner svg { width: 84px; } }
