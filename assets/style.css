@@ -884,3 +884,12 @@ p { margin: 0 0 1em; }
 .isle3 .core-ring { fill: none; stroke: #fff; stroke-width: 1.6; }
 .isle3 .core-beam { fill: color-mix(in srgb, var(--teal) 30%, transparent); transform-origin: 500px 328px; animation: isle-spin 8s linear infinite; }
 .isle3 .region { font-family: var(--sans); font-size: 15px; font-weight: 800; letter-spacing: 3px; fill: color-mix(in srgb, var(--navy) 62%, transparent); paint-order: stroke; stroke: color-mix(in srgb, #fff 60%, transparent); stroke-width: 3px; }
+/* 研究島：資料流與超級電腦 */
+.isle3 .core-beam { transform-origin: 725px 330px; }
+.isle3 .flow-bg { fill: none; stroke: color-mix(in srgb, var(--teal) 28%, transparent); stroke-width: 16; stroke-linecap: round; }
+.isle3 .flow-dash { fill: none; stroke: var(--teal); stroke-width: 3.2; stroke-dasharray: 8 9; stroke-linecap: round; animation: br-flow 1.4s linear infinite; }
+.isle3 .arrow { fill: var(--teal); }
+.isle3 .region.step { font-size: 14px; letter-spacing: 1.5px; fill: var(--navy); stroke: #fff; stroke-width: 4px; }
+.isle3 .led { fill: #4ee0c4; animation: led 1.2s steps(2) infinite; }
+.isle3 .led.l1, .isle3 .led.l4, .isle3 .led.l7 { animation-delay: .4s; } .isle3 .led.l2, .isle3 .led.l5, .isle3 .led.l8 { animation-delay: .8s; fill: #ffd36a; }
+@keyframes led { 50% { opacity: .25; } }
