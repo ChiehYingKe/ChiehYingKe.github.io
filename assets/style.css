@@ -956,3 +956,9 @@ p { margin: 0 0 1em; }
 .isle3 .wx-img { opacity: .32; pointer-events: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .isle3 .wx-img { opacity: .2; } }
 :root[data-theme="dark"] .isle3 .wx-img { opacity: .2; }
+/* 研究島：研討會機場 */
+.isle3 .rw { fill: #5b6878; } .isle3 .rw-l { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.isle3 .tw { stroke: var(--navy); stroke-width: 3; } .isle3 .tw-c { fill: color-mix(in srgb, var(--blue) 50%, #fff); stroke: var(--navy); stroke-width: 1.2; }
+.isle3 .pl-b { fill: #fff; stroke: #9fb0c0; stroke-width: 1; } .isle3 .pl-w { fill: var(--coral); }
+.isle3 .plane { animation: plane-taxi 4s ease-in-out infinite; }
+@keyframes plane-taxi { 50% { transform: translate(-10px, 5px); } }
