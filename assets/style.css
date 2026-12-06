@@ -953,4 +953,6 @@ p { margin: 0 0 1em; }
 .isle3 .wx-ring { fill: none; stroke: #fff; stroke-width: 1; opacity: .5; stroke-dasharray: 2 8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .isle3 .wx { opacity: .18; } }
 :root[data-theme="dark"] .isle3 .wx { opacity: .18; }
-.isle-wx-note { position: absolute; right: 10px; top: 8px; margin: 0; font-size: 11px; color: color-mix(in srgb, var(--navy) 60%, transparent); pointer-events: none; }
+.isle3 .wx-img { opacity: .32; pointer-events: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .isle3 .wx-img { opacity: .2; } }
+:root[data-theme="dark"] .isle3 .wx-img { opacity: .2; }
