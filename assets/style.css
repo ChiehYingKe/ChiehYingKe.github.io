@@ -902,3 +902,15 @@ p { margin: 0 0 1em; }
 .isle3 .tick-m { stroke: color-mix(in srgb, var(--navy) 45%, #fff); stroke-width: 2; }
 .isle3 .spoke-m { stroke: #fff; stroke-width: 1.2; opacity: .45; stroke-dasharray: 3 6; }
 .isle3 .tnode { fill: var(--c); stroke: #fff; stroke-width: 1.5; }
+/* 研究島：研究主題小島（收合在研究觀測所旁，點開觀測所時展開放大） */
+.isle3 .islet { transform: translate(var(--cx), var(--cy)) scale(.5); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.isle3.topics-open .islet { transform: translate(var(--ex), var(--ey)) scale(1.25); }
+.isle3 .islet .pill { opacity: 0; transition: opacity .3s; }
+.isle3.topics-open .islet .pill { opacity: 1; transition-delay: .35s; }
+.isle3 .islet .i-shadow { opacity: .12; }
+.isle3 .tl-c, .isle3 .tl-e { transition: opacity .5s; }
+.isle3 .tl-e { opacity: 0; }
+.isle3.topics-open .tl-c { opacity: 0; }
+.isle3.topics-open .tl-e { opacity: .85; }
+.isle3 .islet:not(.on):hover > :not(.pill):not(.lm-shadow) { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .isle3 .islet { transition: none; } }
