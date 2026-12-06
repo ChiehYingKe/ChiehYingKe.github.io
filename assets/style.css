@@ -774,7 +774,7 @@ p { margin: 0 0 1em; }
 .isle-svg .lm-t { font-family: var(--sans); font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--navy);
   paint-order: stroke; stroke: #fffdf5; stroke-width: 4px; stroke-linejoin: round; }
 .isle-svg .lm.on .lm-t, .isle-svg .lm:hover .lm-t { fill: var(--coral); }
-.isle-ctrl { position: absolute; left: 12px; top: 12px; display: grid; gap: 6px; }
+.isle-ctrl { position: absolute; left: 12px; bottom: 36px; display: grid; gap: 6px; }
 .isle-ctrl button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
   font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
 .isle-ctrl button:hover { border-color: var(--teal); color: var(--teal); }
@@ -874,3 +874,4 @@ p { margin: 0 0 1em; }
 .isle3 .p2 circle { fill: color-mix(in srgb, var(--coral) 70%, var(--navy)); }
 .isle3 .tt-ball { fill: #fff; stroke: #f0a030; stroke-width: 1; animation: tt-rally 1.6s ease-in-out infinite; }
 @keyframes tt-rally { 0% { transform: translate(-30px, -6px); } 25% { transform: translate(-12px, -24px); } 50% { transform: translate(30px, 12px); } 75% { transform: translate(12px, -18px); } 100% { transform: translate(-30px, -6px); } }
+@media (max-width: 760px) { .isle-ctrl { bottom: 46px; grid-auto-flow: column; } .isle-ctrl button { width: 30px; height: 30px; font-size: 16px; } }
