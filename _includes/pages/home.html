@@ -91,5 +91,11 @@
         <h3>{% if lang == 'en' %}{{ site.nav[6].title_en }}{% else %}{{ site.nav[6].title }}{% endif %}</h3><p>{{ d_contact }}</p><span class="go">{{ L.enter }}</span>
       </a>
     </div>
+    <a class="isle-banner" href="{{ prefix | append: '/island/' | relative_url }}">
+      <svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="52" rx="56" ry="14" class="b-sea"/><path d="M18 50 C22 30 45 22 62 24 C82 26 100 34 102 50 Z" class="b-land"/><circle cx="62" cy="22" r="7" class="b-dome"/><path d="M62 22 L80 10" class="b-beam"/></svg>
+      <span><b>{% if lang == 'en' %}Explore the Research Island{% else %}探索研究島{% endif %}</b>
+        <small>{% if lang == 'en' %}An interactive map of my research, publications, field campaigns and teaching{% else %}用一座可拖曳、縮放的互動小島，瀏覽我的研究、論文、野外觀測與教學{% endif %}</small></span>
+      <span class="go">{{ L.enter }}</span>
+    </a>
   </div>
 </section>

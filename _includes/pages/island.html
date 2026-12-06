@@ -1,0 +1,236 @@
+{% include lang-setup.html %}
+{% include stats.html %}
+{%- comment -%}
+互動研究島：可拖曳／縮放的插畫島嶼，每個地標代表網站一個區塊，點擊後在資訊卡顯示重點並可前往該頁。
+內容（數字、最新論文、最近觀測等）皆由 _data 自動帶入。
+{%- endcomment -%}
+{% assign en = false %}{% if lang == 'en' %}{% assign en = true %}{% endif %}
+
+<section class="section island-sec">
+  <div class="container">
+    <div class="isle-wrap" id="isle">
+     <div class="isle-map">
+      <div class="isle-stage" id="isleStage">
+        <svg class="isle-svg" viewBox="0 0 1000 640" role="img" aria-label="{% if en %}Interactive research island{% else %}互動研究島{% endif %}">
+          <defs>
+            <radialGradient id="ig-sea" cx="50%" cy="50%" r="70%">
+              <stop offset="0" class="sea-a"/><stop offset="1" class="sea-b"/>
+            </radialGradient>
+            <linearGradient id="ig-land" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="land-a"/><stop offset="1" class="land-b"/>
+            </linearGradient>
+            <pattern id="ig-wave" width="60" height="22" patternUnits="userSpaceOnUse">
+              <path d="M0 11 q15 -8 30 0 t30 0" class="wave-line"/>
+            </pattern>
+          </defs>
+          <g id="isleWorld">
+            <rect x="-600" y="-500" width="2200" height="1640" fill="url(#ig-sea)"/>
+            <rect x="-600" y="-500" width="2200" height="1640" fill="url(#ig-wave)" class="waves"/>
+
+            <!-- 海岸淺灘與島嶼 -->
+            <path class="shoal" d="M150 330 C150 190 300 110 470 105 C640 100 820 150 870 270 C910 370 850 500 700 545 C560 588 380 590 260 530 C175 488 150 420 150 330Z"/>
+            <path class="land" d="M185 330 C190 210 320 140 470 138 C625 136 790 180 832 280 C866 365 815 470 690 510 C560 552 395 553 285 500 C210 465 182 405 185 330Z"/>
+            <path class="hill" d="M420 210 C450 150 560 140 600 200 C620 230 590 250 540 250 C490 252 410 245 420 210Z"/>
+            <path class="hill h2" d="M610 230 C630 195 700 195 712 235 C718 255 690 262 660 262 C630 262 602 252 610 230Z"/>
+            <path class="river" d="M520 250 C515 300 470 330 480 380 C490 430 545 450 560 500"/>
+            <g class="trees">
+              <circle cx="300" cy="300" r="14"/><circle cx="322" cy="290" r="11"/><circle cx="740" cy="380" r="13"/><circle cx="760" cy="395" r="10"/>
+              <circle cx="400" cy="420" r="12"/><circle cx="640" cy="440" r="11"/><circle cx="350" cy="250" r="10"/><circle cx="700" cy="300" r="9"/>
+            </g>
+            <!-- 小路 -->
+            <path class="trail" d="M285 380 C350 360 420 350 490 345 C560 340 600 300 640 260 M490 345 C520 300 520 260 520 220 M490 345 C520 400 550 430 575 470 M490 345 C600 340 700 320 770 305 M285 380 C300 430 320 460 335 490"/>
+
+            <!-- 北極冰山（離島） -->
+            <g class="lm" data-k="arctic" transform="translate(905 120)" tabindex="0" role="button">
+              <path class="ice" d="M-40 20 L-22 -18 L-5 -6 L8 -32 L30 -2 L44 20 Z"/><path class="ice-b" d="M-40 20 L44 20 L30 32 L-28 32 Z"/>
+              <text class="lm-t" y="52">{% if en %}Arctic{% else %}北極大氣{% endif %}</text>
+            </g>
+            <!-- 雷達站（野外觀測） -->
+            <g class="lm" data-k="camp" transform="translate(522 170)" tabindex="0" role="button">
+              <rect x="-10" y="0" width="20" height="34" class="bld"/><circle r="22" cy="-6" class="dome"/>
+              <g class="beam"><path d="M0 -6 L70 -46 A80 80 0 0 1 78 -20 Z" class="beam-p"/></g>
+              <text class="lm-t" y="54">{% if en %}Radar Station{% else %}雷達站{% endif %}</text>
+            </g>
+            <!-- 觀測站（研究專長） -->
+            <g class="lm" data-k="research" transform="translate(380 255)" tabindex="0" role="button">
+              <rect x="-24" y="-6" width="48" height="30" class="bld"/><path d="M-24 -6 A24 24 0 0 1 24 -6 Z" class="roof"/><rect x="-3" y="-30" width="6" height="16" class="bld" transform="rotate(30)"/>
+              <text class="lm-t" y="44">{% if en %}Observatory{% else %}研究觀測所{% endif %}</text>
+            </g>
+            <!-- 小屋（關於我） -->
+            <g class="lm" data-k="about" transform="translate(488 330)" tabindex="0" role="button">
+              <rect x="-22" y="-4" width="44" height="30" class="bld"/><path d="M-28 -4 L0 -28 L28 -4 Z" class="roof"/><rect x="-6" y="10" width="12" height="16" class="door"/>
+              <line x1="24" y1="-4" x2="24" y2="-44" class="pole"/><path d="M24 -44 L46 -38 L24 -32 Z" class="flag"/>
+              <text class="lm-t" y="46">{% if en %}Home Base{% else %}研究基地{% endif %}</text>
+            </g>
+            <!-- 燈塔（著作） -->
+            <g class="lm" data-k="pubs" transform="translate(800 300)" tabindex="0" role="button">
+              <path d="M-12 30 L-8 -30 L8 -30 L12 30 Z" class="tower"/><path d="M-8 -12 L8 -12 L9 -4 L-9 -4 Z M-10 10 L10 10 L11 18 L-11 18 Z" class="stripe"/>
+              <rect x="-9" y="-42" width="18" height="12" class="lamp"/><path d="M-11 -42 L0 -52 L11 -42 Z" class="roof"/>
+              <g class="light"><path d="M0 -36 L-90 -66 L-90 -6 Z" class="light-p"/></g>
+              <text class="lm-t" y="48">{% if en %}Lighthouse{% else %}論文燈塔{% endif %}</text>
+            </g>
+            <!-- 港口（研討會） -->
+            <g class="lm" data-k="conf" transform="translate(585 482)" tabindex="0" role="button">
+              <rect x="-40" y="-6" width="80" height="10" class="dock"/><rect x="-30" y="-30" width="34" height="24" class="bld"/><path d="M-34 -30 L-13 -46 L8 -30 Z" class="roof"/>
+              <g class="boat b1"><path d="M30 18 L70 18 L62 30 L38 30 Z" class="hull"/><path d="M50 18 L50 -6 L66 14 Z" class="sail"/></g>
+              <text class="lm-t" y="50">{% if en %}Conference Harbor{% else %}研討會港口{% endif %}</text>
+            </g>
+            <!-- 學堂（教學） -->
+            <g class="lm" data-k="teach" transform="translate(270 375)" tabindex="0" role="button">
+              <rect x="-26" y="-6" width="52" height="30" class="bld"/><path d="M-32 -6 L0 -30 L32 -6 Z" class="roof"/><circle cy="-14" r="5" class="bell"/>
+              <rect x="-16" y="4" width="9" height="9" class="win"/><rect x="7" y="4" width="9" height="9" class="win"/>
+              <text class="lm-t" y="46">{% if en %}Schoolhouse{% else %}教學學堂{% endif %}</text>
+            </g>
+            <!-- 獎盃丘（獲獎） -->
+            <g class="lm" data-k="awards" transform="translate(662 228)" tabindex="0" role="button">
+              <path d="M-12 -18 L12 -18 L10 -4 C8 4 -8 4 -10 -4 Z" class="cup"/><rect x="-3" y="2" width="6" height="8" class="cup"/><rect x="-10" y="10" width="20" height="5" class="cup"/>
+              <text class="lm-t" y="32">{% if en %}Awards Hill{% else %}獲獎山丘{% endif %}</text>
+            </g>
+            <!-- 碼頭郵筒（相關連結） -->
+            <g class="lm" data-k="links" transform="translate(338 500)" tabindex="0" role="button">
+              <rect x="-30" y="0" width="60" height="8" class="dock"/><rect x="-8" y="-26" width="16" height="22" rx="4" class="post"/><rect x="-1" y="-4" width="2" height="6" class="pole"/>
+              <text class="lm-t" y="30">{% if en %}Post Pier{% else %}郵筒碼頭{% endif %}</text>
+            </g>
+            <!-- 雲 -->
+            <g class="clouds"><path class="cloud c1" d="M120 120 a22 22 0 0 1 40 -10 a26 26 0 0 1 46 12 a16 16 0 0 1 -6 30 h-74 a16 16 0 0 1 -6 -32Z"/>
+              <path class="cloud c2" d="M700 560 a18 18 0 0 1 34 -8 a22 22 0 0 1 38 10 a13 13 0 0 1 -5 25 h-62 a13 13 0 0 1 -5 -27Z"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="isle-ctrl">
+        <button type="button" data-z="1.25" aria-label="zoom in">＋</button>
+        <button type="button" data-z="0.8" aria-label="zoom out">－</button>
+        <button type="button" data-z="0" aria-label="reset">⟲</button>
+      </div>
+      <p class="isle-hint">{% if en %}Drag to move · scroll or pinch to zoom · tap a landmark{% else %}拖曳移動・滾輪或雙指縮放・點選地標探索{% endif %}</p>
+     </div>
+
+      <aside class="isle-card" id="isleCard">
+        <button type="button" class="isle-x" aria-label="close">×</button>
+        <div id="isleBody"></div>
+      </aside>
+    </div>
+
+    <!-- 地標內容（由資料產生；JS 依點選的地標顯示） -->
+    <div class="isle-src" hidden>
+      <div data-k="about" style="--c: var(--blue)">
+        <p class="ic-k">{% if en %}Home Base · About{% else %}研究基地・關於我{% endif %}</p>
+        <h3>{% if en %}Chieh-Ying Ke{% else %}柯緁盈 Chieh-Ying Ke{% endif %}</h3>
+        <p>{% if en %}Postdoctoral Research Fellow, Radar Meteorology Laboratory, National Central University (NCU). From field observation to forecasting: radar retrieval, data assimilation and heavy-rainfall prediction.{% else %}國立中央大學雷達氣象實驗室博士後研究員。從野外觀測、雷達反演到資料同化，致力提升豪雨預報。{% endif %}</p>
+        <ul class="ic-stats"><li><b>{{ n_proj }}</b>{% if en %}projects{% else %}研究計畫{% endif %}</li><li><b>{{ n_invited }}</b>{% if en %}invited talks{% else %}受邀演講{% endif %}</li></ul>
+        <a class="ic-go" href="{{ prefix | append: '/about/' | relative_url }}">{% if en %}Visit About →{% else %}前往關於我 →{% endif %}</a>
+      </div>
+      <div data-k="research" style="--c: var(--teal)">
+        <p class="ic-k">{% if en %}Observatory · Research{% else %}研究觀測所・研究專長{% endif %}</p>
+        <h3>{% if en %}Six research topics{% else %}六大研究主題{% endif %}</h3>
+        <ul class="ic-tags">{% for r in site.data.research %}<li class="c-{{ r.color }}"><a href="{{ prefix | append: '/research/' | relative_url }}#{{ r.topic }}">#{% if en %}{{ r.label_en }}{% else %}{{ r.label }}{% endif %}</a></li>{% endfor %}</ul>
+        <a class="ic-go" href="{{ prefix | append: '/research/' | relative_url }}">{% if en %}Explore research →{% else %}前往研究專長 →{% endif %}</a>
+      </div>
+      <div data-k="pubs" style="--c: var(--amber)">
+        <p class="ic-k">{% if en %}Lighthouse · Publications{% else %}論文燈塔・著作發表{% endif %}</p>
+        <h3>{{ n_journal }} {% if en %}journal papers{% else %}篇期刊論文{% endif %}{% if n_review > 0 %}<small>{% if en %}+{{ n_review }} under review{% else %}另 {{ n_review }} 篇審查中{% endif %}</small>{% endif %}</h3>
+        <ol class="ic-list">{% assign shown = 0 %}{% for p in site.data.publications %}{% if p.type == 'journal' and shown < 3 %}{% assign shown = shown | plus: 1 %}<li><b>{{ p.year }}</b> {{ p.title }}</li>{% endif %}{% endfor %}</ol>
+        <a class="ic-go" href="{{ prefix | append: '/publications/' | relative_url }}">{% if en %}All publications →{% else %}前往著作發表 →{% endif %}</a>
+      </div>
+      <div data-k="conf" style="--c: var(--coral)">
+        <p class="ic-k">{% if en %}Harbor · Conferences{% else %}研討會港口{% endif %}</p>
+        <h3>{{ n_conf }} {% if en %}presentations{% else %}篇研討會發表{% endif %}<small>{% if en %}{{ n_intl }} international · {{ n_countries }} countries{% else %}國際 {{ n_intl }} 篇・{{ n_countries }} 個國家{% endif %}</small></h3>
+        <ol class="ic-list">{% assign shown = 0 %}{% for y in site.data.conferences %}{% for it in y.items %}{% if it.intl and shown < 3 %}{% assign shown = shown | plus: 1 %}{%- if en and it.text_en %}{% assign txt = it.text_en %}{% else %}{% assign txt = it.text %}{% endif -%}{%- assign venue = txt | split: '<em>' | last | split: '</em>' | first -%}<li><b>{{ y.year }}</b> {{ venue | strip_html }}</li>{% endif %}{% endfor %}{% endfor %}</ol>
+        <a class="ic-go" href="{{ prefix | append: '/conferences/' | relative_url }}">{% if en %}Conference map →{% else %}前往研討會 →{% endif %}</a>
+      </div>
+      <div data-k="camp" style="--c: var(--green)">
+        <p class="ic-k">{% if en %}Radar Station · Field Campaigns{% else %}雷達站・野外觀測{% endif %}</p>
+        <h3>{{ n_camp }} {% if en %}field deployments{% else %}次野外觀測{% endif %}<small>{% if en %}TEAM-R mobile radar · incl. {{ n_intl_camp }} international{% else %}TEAM-R 移動式雷達・含國際實驗 {{ n_intl_camp }} 次{% endif %}</small></h3>
+        <ol class="ic-list">{% for c in site.data.campaigns limit: 3 %}<li><b>{{ c.when | slice: 0, 4 }}</b> {% if en %}{{ c.title_en }}{% else %}{{ c.title }}{% endif %}</li>{% endfor %}</ol>
+        <a class="ic-go" href="{{ prefix | append: '/campaigns/' | relative_url }}">{% if en %}Campaign timeline →{% else %}前往野外觀測 →{% endif %}</a>
+      </div>
+      <div data-k="teach" style="--c: var(--blue)">
+        <p class="ic-k">{% if en %}Schoolhouse · Teaching{% else %}教學學堂{% endif %}</p>
+        <h3>{% if en %}Teaching, training &amp; mentoring{% else %}教學、訓練與研究指導{% endif %}</h3>
+        <ul class="ic-list plain">
+          <li>{% if en %}WRF model lectures, Numerical Simulation course (partly in English){% else %}「數值模擬」課程 WRF 模式教學（含英語授課）{% endif %}</li>
+          <li>{% if en %}Instructor, radar training courses since 2014{% else %}2014 年起擔任雷達訓練課程講師{% endif %}</li>
+          <li>{% if en %}Teaching assistant for five courses; co-mentored an M.S. student{% else %}五門課程助教；協助指導碩士生{% endif %}</li>
+        </ul>
+        <a class="ic-go" href="{{ prefix | append: '/about/' | relative_url }}#teaching">{% if en %}Teaching details →{% else %}前往教學經歷 →{% endif %}</a>
+      </div>
+      <div data-k="awards" style="--c: var(--amber)">
+        <p class="ic-k">{% if en %}Awards Hill{% else %}獲獎山丘{% endif %}</p>
+        <h3>{% if en %}Awards &amp; honors{% else %}獲獎紀錄{% endif %}</h3>
+        <ol class="ic-list">{% for a in site.data.awards %}<li><b>{% if en %}{{ a.when }}{% else %}{{ a.when_zh }}{% endif %}</b> {% if en %}{{ a.title_en }}{% else %}{{ a.title }}{% endif %}</li>{% endfor %}</ol>
+        <a class="ic-go" href="{{ prefix | append: '/about/' | relative_url }}">{% if en %}More on About →{% else %}前往關於我 →{% endif %}</a>
+      </div>
+      <div data-k="links" style="--c: var(--navy)">
+        <p class="ic-k">{% if en %}Post Pier · Links{% else %}郵筒碼頭・相關連結{% endif %}</p>
+        <h3>{% if en %}CV, profiles &amp; contact{% else %}履歷、學術檔案與聯絡{% endif %}</h3>
+        <ul class="ic-list plain">
+          {% assign cvzh = '/assets/cv/Chieh-Ying_Ke_CV_zh.pdf' | relative_url %}{% assign cven = '/assets/cv/Chieh-Ying_Ke_CV.pdf' | relative_url %}
+          <li><a href="{% if en %}{{ cven }}{% else %}{{ cvzh }}{% endif %}" target="_blank" rel="noopener">{% if en %}Download CV (PDF){% else %}下載履歷（PDF）{% endif %}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><a href="https://scholar.google.com/citations?user=pxloPuUAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0001-8232-6407" target="_blank" rel="noopener">ORCID</a></li>
+        </ul>
+        <a class="ic-go" href="{{ prefix | append: '/links/' | relative_url }}">{% if en %}All links →{% else %}前往相關連結 →{% endif %}</a>
+      </div>
+      <div data-k="arctic" style="--c: var(--teal)">
+        <p class="ic-k">{% if en %}Iceberg · Arctic{% else %}冰山・北極研究{% endif %}</p>
+        <h3>{% if en %}Arctic atmosphere{% else %}北極大氣研究{% endif %}</h3>
+        <p>{% if en %}NSTC joint Arctic research with the Taiwan Polar Institute: Arctic–Taiwan teleconnections and vertical atmospheric coupling, including on-site instrument deployment in the Arctic.{% else %}與中央大學台灣極地研究中心合作的國科會北極研究聯合助攻計畫：北極與台灣的遙相關與大氣垂直耦合，並曾赴北極架設觀測儀器。{% endif %}</p>
+        <a class="ic-go" href="{{ prefix | append: '/research/' | relative_url }}#arctic">{% if en %}Arctic research →{% else %}前往北極研究 →{% endif %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var wrap = document.getElementById('isle'), stage = document.getElementById('isleStage');
+  var svg = stage.querySelector('svg'), world = document.getElementById('isleWorld');
+  var card = document.getElementById('isleCard'), body = document.getElementById('isleBody');
+  var s = 1, tx = 0, ty = 0, MIN = 0.8, MAX = 3;
+  function apply() { world.setAttribute('transform', 'translate(' + tx + ' ' + ty + ') scale(' + s + ')'); }
+  function toSvg(cx, cy) { var r = svg.getBoundingClientRect(); return [(cx - r.left) / r.width * 1000, (cy - r.top) / r.height * 640]; }
+  function zoomAt(f, px, py) {
+    var ns = Math.max(MIN, Math.min(MAX, s * f)); f = ns / s;
+    tx = px - (px - tx) * f; ty = py - (py - ty) * f; s = ns; clamp(); apply();
+  }
+  function clamp() { var m = 400 * s; tx = Math.max(-m - 1000 * (s - 1), Math.min(m, tx)); ty = Math.max(-m - 640 * (s - 1), Math.min(m, ty)); }
+  // 拖曳與雙指縮放
+  var pts = {}, last = null, moved = 0, pinch = null;
+  var downLm = null;
+  stage.addEventListener('pointerdown', function (e) { downLm = e.target.closest && e.target.closest('.lm'); pts[e.pointerId] = [e.clientX, e.clientY]; moved = 0; last = [e.clientX, e.clientY]; });
+  stage.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = [e.clientX, e.clientY];
+    var ids = Object.keys(pts);
+    if (ids.length === 2) {
+      var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      var c = toSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      if (pinch) zoomAt(d / pinch, c[0], c[1]);
+      pinch = d; moved = 99; return;
+    }
+    var r = svg.getBoundingClientRect(), k = 1000 / r.width;
+    if (moved > 4 && !stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+    tx += (e.clientX - last[0]) * k; ty += (e.clientY - last[1]) * k; moved += Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]);
+    last = [e.clientX, e.clientY]; clamp(); apply();
+  });
+  function up(e) { if (e.type === 'pointerup' && downLm && moved < 6 && Object.keys(pts).length === 1) open(downLm.dataset.k, downLm); downLm = null; delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = null; var k = Object.keys(pts)[0]; if (k) last = pts[k]; }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', function (e) { e.preventDefault(); var c = toSvg(e.clientX, e.clientY); zoomAt(e.deltaY < 0 ? 1.15 : 0.87, c[0], c[1]); }, { passive: false });
+  wrap.querySelectorAll('.isle-ctrl button').forEach(function (b) {
+    b.addEventListener('click', function () { var z = +b.dataset.z; if (!z) { s = 1; tx = 0; ty = 0; apply(); } else zoomAt(z, 500, 320); });
+  });
+  // 地標
+  function open(k, g) {
+    var src = document.querySelector('.isle-src [data-k="' + k + '"]'); if (!src) return;
+    body.innerHTML = src.innerHTML; card.style.setProperty('--c', src.style.getPropertyValue('--c'));
+    card.hidden = false;
+    wrap.querySelectorAll('.lm').forEach(function (x) { x.classList.toggle('on', x === g); });
+  }
+  wrap.querySelectorAll('.lm').forEach(function (g) {
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(g.dataset.k, g); } });
+  });
+  card.querySelector('.isle-x').addEventListener('click', function () { open('about', wrap.querySelector('.lm[data-k="about"]')); return; wrap.querySelectorAll('.lm.on').forEach(function (x) { x.classList.remove('on'); }); });
+  apply();
+  open('about', wrap.querySelector('.lm[data-k="about"]'));
+})();
+</script>

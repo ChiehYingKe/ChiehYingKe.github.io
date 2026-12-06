@@ -716,3 +716,99 @@ p { margin: 0 0 1em; }
 }
 
 .nw { white-space: nowrap; }
+
+/* =========================================================
+   互動研究島（/island/）
+   ========================================================= */
+.island-sec { padding-top: 32px; }
+.isle-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--navy) 10%, transparent); }
+.isle-map { position: relative; min-width: 0; }
+.isle-stage { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.isle-stage:active { cursor: grabbing; }
+.isle-svg { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 640; max-height: 78vh; }
+.isle-svg .sea-a { stop-color: color-mix(in srgb, var(--teal) 22%, var(--bg)); }
+.isle-svg .sea-b { stop-color: color-mix(in srgb, var(--blue) 30%, var(--bg)); }
+.isle-svg .wave-line { fill: none; stroke: color-mix(in srgb, #fff 55%, transparent); stroke-width: 1.2; stroke-linecap: round; }
+.isle-svg .waves { animation: isle-wave 14s linear infinite; opacity: .6; }
+@keyframes isle-wave { to { transform: translateX(60px); } }
+.isle-svg .shoal { fill: color-mix(in srgb, var(--teal) 30%, #fff); opacity: .55; }
+.isle-svg .land { fill: color-mix(in srgb, var(--green) 38%, #f2ead3); stroke: #e6d9b0; stroke-width: 8; }
+.isle-svg .hill { fill: color-mix(in srgb, var(--green) 55%, #e8e2c8); }
+.isle-svg .hill.h2 { fill: color-mix(in srgb, var(--green) 48%, #e8e2c8); }
+.isle-svg .river { fill: none; stroke: color-mix(in srgb, var(--blue) 45%, #fff); stroke-width: 6; stroke-linecap: round; opacity: .8; }
+.isle-svg .trees circle { fill: color-mix(in srgb, var(--green) 80%, #1a3); }
+.isle-svg .trail { fill: none; stroke: #f8f1dc; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
+.isle-svg .bld { fill: #fffaf0; stroke: #8a7a5a; stroke-width: 1.5; }
+.isle-svg .roof { fill: var(--coral); }
+.isle-svg .door, .isle-svg .win { fill: color-mix(in srgb, var(--blue) 60%, #fff); }
+.isle-svg .pole { stroke: #6b5b3e; stroke-width: 2; }
+.isle-svg .flag { fill: var(--teal); }
+.isle-svg .dome { fill: #fff; stroke: #8a96a3; stroke-width: 1.5; }
+.isle-svg .beam { animation: isle-spin 4s linear infinite; transform-origin: 0 -6px; }
+.isle-svg .beam-p { fill: color-mix(in srgb, var(--green) 45%, transparent); }
+@keyframes isle-spin { to { transform: rotate(360deg); } }
+.isle-svg .tower { fill: #fff; stroke: #8a7a5a; stroke-width: 1.5; }
+.isle-svg .stripe { fill: var(--coral); }
+.isle-svg .lamp { fill: #ffe08a; stroke: #8a7a5a; stroke-width: 1.2; }
+.isle-svg .light { animation: isle-light 3s ease-in-out infinite; transform-origin: 0 -36px; }
+.isle-svg .light-p { fill: #ffe08a; opacity: .35; }
+@keyframes isle-light { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-25deg); } }
+.isle-svg .dock { fill: #b88c5a; }
+.isle-svg .hull { fill: var(--navy); }
+.isle-svg .sail { fill: #fff; stroke: #8a96a3; }
+.isle-svg .boat { animation: isle-bob 3.2s ease-in-out infinite; }
+@keyframes isle-bob { 50% { transform: translateY(3px) rotate(-2deg); } }
+.isle-svg .bell { fill: var(--amber); }
+.isle-svg .cup { fill: var(--amber); stroke: #a06a00; stroke-width: 1; }
+.isle-svg .post { fill: var(--coral); }
+.isle-svg .ice { fill: #f4fbff; stroke: #9cc7dd; stroke-width: 1.5; }
+.isle-svg .ice-b { fill: #cfe7f3; opacity: .7; }
+.isle-svg .cloud { fill: #fff; opacity: .75; }
+.isle-svg .c1 { animation: isle-cloud 40s linear infinite; }
+.isle-svg .c2 { animation: isle-cloud 55s linear infinite reverse; }
+@keyframes isle-cloud { 50% { transform: translateX(120px); } }
+.isle-svg .lm { cursor: pointer; outline: none; }
+.isle-svg .lm > :not(text) { transition: transform .2s; }
+.isle-svg .lm:hover > :not(text), .isle-svg .lm:focus-visible > :not(text), .isle-svg .lm.on > :not(text) { transform: translateY(-3px); }
+.isle-svg .lm-t { font-family: var(--sans); font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--navy);
+  paint-order: stroke; stroke: #fffdf5; stroke-width: 4px; stroke-linejoin: round; }
+.isle-svg .lm.on .lm-t, .isle-svg .lm:hover .lm-t { fill: var(--coral); }
+.isle-ctrl { position: absolute; left: 12px; top: 12px; display: grid; gap: 6px; }
+.isle-ctrl button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.isle-ctrl button:hover { border-color: var(--teal); color: var(--teal); }
+.isle-hint { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: 12px; color: var(--navy);
+  pointer-events: none; text-shadow: 0 0 4px #fff, 0 0 8px #fff; }
+.isle-card { position: relative; overflow: auto; max-height: 78vh; background: var(--surface); border-left: 1px solid var(--line);
+  border-top: 4px solid var(--c, var(--teal)); padding: 18px 20px 16px; }
+.isle-x { position: absolute; right: 8px; top: 6px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+.isle-card .ic-k { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: var(--c, var(--teal)); }
+.isle-card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; padding-right: 18px; }
+.isle-card h3 small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.isle-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.ic-list { margin: 0 0 12px; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; }
+.ic-list li b { color: var(--c, var(--teal)); margin-right: 4px; }
+.ic-list.plain li { padding-left: 14px; position: relative; }
+.ic-list.plain li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--c, var(--teal)); }
+.ic-tags { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ic-tags a { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+.ic-stats { list-style: none; padding: 0; margin: 0 0 12px; display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+.ic-stats b { display: block; font-size: 22px; color: var(--c, var(--teal)); }
+.ic-go { display: inline-block; font-weight: 700; font-size: 14px; color: var(--c, var(--teal)); }
+@media (max-width: 900px) { .isle-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .isle-svg { max-height: none; aspect-ratio: 1000 / 760; }
+  .isle-card { max-height: none; border-left: 0; }
+  .isle-hint { position: static; padding: 6px 0; background: var(--bg-alt); }
+  .isle-svg .lm-t { font-size: 15px; }
+}
+.isle-banner { margin-top: 22px; display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 18px; padding: 16px 22px;
+  border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(120deg, color-mix(in srgb, var(--teal) 10%, var(--surface)), var(--surface)); color: var(--text); }
+.isle-banner:hover { text-decoration: none; border-color: var(--teal); box-shadow: 0 10px 26px color-mix(in srgb, var(--teal) 18%, transparent); }
+.isle-banner svg { width: 110px; height: auto; }
+.isle-banner .b-sea { fill: color-mix(in srgb, var(--blue) 25%, var(--bg)); } .isle-banner .b-land { fill: color-mix(in srgb, var(--green) 45%, #f2ead3); }
+.isle-banner .b-dome { fill: #fff; stroke: #8a96a3; } .isle-banner .b-beam { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.isle-banner b { display: block; font-size: 18px; } .isle-banner small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.isle-banner .go { font-weight: 700; color: var(--teal); white-space: nowrap; }
+@media (max-width: 560px) { .isle-banner { grid-template-columns: 72px 1fr; padding: 14px; gap: 12px; } .isle-banner svg { width: 72px; } .isle-banner .go { display: none; } }

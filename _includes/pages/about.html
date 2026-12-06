@@ -162,7 +162,7 @@
       {% endfor %}
     </ol>
 
-    <h2 class="awards-h">{% if lang == 'en' %}Teaching, Mentoring &amp; Academic Visits{% else %}教學、指導與學術交流{% endif %}</h2>
+    <h2 class="awards-h" id="teaching">{% if lang == 'en' %}Teaching, Mentoring &amp; Academic Visits{% else %}教學、指導與學術交流{% endif %}</h2>
     <ol class="projects teaching">
       {% assign tgroups = site.data.teaching | group_by: "kind" %}
       {% for g in tgroups %}{% assign t0 = g.items | first %}
