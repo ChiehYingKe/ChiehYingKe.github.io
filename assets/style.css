@@ -914,3 +914,22 @@ p { margin: 0 0 1em; }
 .isle3.topics-open .tl-e { opacity: .85; }
 .isle3 .islet:not(.on):hover > :not(.pill):not(.lm-shadow) { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) { .isle3 .islet { transition: none; } }
+/* 研究主題小島圖示 */
+.isle3 .islet .radome { fill: url(#i3-dome); stroke: #9fb0c0; stroke-width: 1; }
+.isle3 .t-beam { transform-origin: 0 -34px; transform-box: view-box; animation: isle-spin 3s linear infinite; }
+.isle3 .sock { fill: color-mix(in srgb, var(--c) 70%, #fff); stroke: var(--c); stroke-width: 1; }
+.isle3 .sock-s { stroke: #fff; stroke-width: 2.4; }
+.isle3 .wind path { fill: none; stroke: var(--c); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.isle3 .wind { animation: wind-drift 2.4s ease-in-out infinite; }
+@keyframes wind-drift { 50% { transform: translateX(4px); } }
+.isle3 .da-in { fill: none; stroke-width: 2.6; stroke-dasharray: 4 4; stroke-linecap: round; animation: br-flow 1s linear infinite; }
+.isle3 .da-in.a1 { stroke: var(--blue); } .isle3 .da-in.a2 { stroke: var(--coral); }
+.isle3 .d1 { fill: var(--blue); } .isle3 .d2 { fill: var(--coral); }
+.isle3 .da-core { fill: #fff; stroke: var(--c); stroke-width: 2; }
+.isle3 .cl { stroke: #fff; stroke-width: 1.2; } .isle3 .cl.c1 { fill: var(--coral); } .isle3 .cl.c2 { fill: var(--amber); } .isle3 .cl.c3 { fill: var(--blue); }
+.isle3 .trk { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-dasharray: 3 4; }
+.isle3 .trk-p { fill: var(--c); opacity: .55; } .isle3 .trk-f { fill: none; stroke: var(--coral); stroke-width: 2; stroke-dasharray: 2 2; }
+.isle3 .cb path:first-child { fill: #fff; stroke: color-mix(in srgb, var(--c) 60%, #fff); stroke-width: 1.4; }
+.isle3 .bolt { fill: none; stroke: var(--amber); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.isle3 .cb { animation: cb-move 3s ease-in-out infinite; }
+@keyframes cb-move { 50% { transform: translate(3px, -2px); } }
