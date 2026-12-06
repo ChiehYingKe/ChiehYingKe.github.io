@@ -897,3 +897,8 @@ p { margin: 0 0 1em; }
 .isle3 .tlink { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-dasharray: 4 7; stroke-linecap: round; opacity: .85; animation: br-flow 1.8s linear infinite; }
 .isle3 .t-orb { fill: color-mix(in srgb, var(--c) 55%, #fff); stroke: var(--c); stroke-width: 1.5; filter: url(#i3-soft); }
 .isle3 .islet .i-shadow { opacity: .14; }
+/* 研究島：雷達造型主島 */
+.isle3 .core-beam { transform-origin: 520px 345px; animation-duration: 10s; }
+.isle3 .tick-m { stroke: color-mix(in srgb, var(--navy) 45%, #fff); stroke-width: 2; }
+.isle3 .spoke-m { stroke: #fff; stroke-width: 1.2; opacity: .45; stroke-dasharray: 3 6; }
+.isle3 .tnode { fill: var(--c); stroke: #fff; stroke-width: 1.5; }
