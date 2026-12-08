@@ -53,8 +53,8 @@
   funder_en: NSTC
   title: 「Innovative Approaches in Statistics for Climate Change and Extreme Events」之 Topic 3「Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events」
   title_en: "Topic 3: Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events, of “Innovative Approaches in Statistics for Climate Change and Extreme Events”"
-  role: 研究執行、計畫期中報告
-  role_en: Research and interim report
+  role: 計畫起始規劃、研究執行、計畫期中報告
+  role_en: Initial project design; Research and interim report
 
 - block: nstc
   years: "2025"
@@ -62,8 +62,8 @@
   funder_en: NSTC
   title: 「北極研究聯合助攻：北極加速暖化之機制與環境衝擊跨域整合研究」之「子計畫二：氣候變遷下北極與台灣地區之遙相關—大氣垂直耦合之觀測與模擬分析：極區觀測儀器之建置與監測」
   title_en: "Subproject 2 — Arctic–Taiwan Teleconnections under Climate Change: Observation and Simulation of Vertical Atmospheric Coupling (Deployment and Monitoring of Polar Instruments), of the joint Arctic research project on the mechanisms and environmental impacts of accelerated Arctic warming"
-  role: 極地野外儀器架設、研究執行與計畫期中報告
-  role_en: Polar field instrument deployment, research and interim report
+  role: 計畫起始規劃、極地野外儀器架設、研究執行與計畫期中報告
+  role_en: Initial project design; Polar field instrument deployment, research and interim report
 
 - block: nstc
   years: "2024"
@@ -71,8 +71,8 @@
   funder_en: NSTC
   title: 「Innovative Approaches in Statistics for Climate Change and Extreme Events」之 Topic 3「Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events」
   title_en: "Topic 3: Integrating Statistical Clustering Algorithms and Atmospheric Analysis to Predict and Interpret Extreme Weather Events, of “Innovative Approaches in Statistics for Climate Change and Extreme Events”"
-  role: 研究執行、計畫期中報告
-  role_en: Research and interim report
+  role: 計畫起始規劃、研究執行、計畫期中報告
+  role_en: Initial project design; Research and interim report
 
 - block: nstc
   years: "2024"
@@ -80,8 +80,8 @@
   funder_en: NSTC
   title: 「北極研究聯合助攻：北極加速暖化之機制與環境衝擊跨域整合研究」之「子計畫二：氣候變遷下北極與台灣地區之遙相關—大氣垂直耦合之觀測與模擬分析：極區觀測儀器之建置與監測」
   title_en: "Subproject 2 — Arctic–Taiwan Teleconnections under Climate Change: Observation and Simulation of Vertical Atmospheric Coupling (Deployment and Monitoring of Polar Instruments), of the joint Arctic research project on the mechanisms and environmental impacts of accelerated Arctic warming"
-  role: 極地野外儀器架設、研究執行與計畫期中報告
-  role_en: Polar field instrument deployment, research and interim report
+  role: 計畫起始規劃、極地野外儀器架設、研究執行與計畫期中報告
+  role_en: Initial project design; Polar field instrument deployment, research and interim report
 
 - block: cwb2
   years: "2023"
@@ -107,8 +107,8 @@
   funder_en: Central Weather Bureau (contract)
   title: 大氣邊界層觀測設施建置與效益評估（1/2）
   title_en: Construction and Benefit Evaluation of Atmospheric Boundary Layer Observation Facilities (1/2)
-  role: 研究執行、計畫期末報告
-  role_en: Research and final report
+  role: 計畫起始規劃、研究執行、計畫期末報告
+  role_en: Initial project design; Research and final report
 
 - block: ncsist
   years: "2021"
@@ -126,8 +126,8 @@
   funder_en: Central Weather Bureau (contract)
   title: 改善臺灣地區對流胞路徑預報與冰雹事件特性分析
   title_en: Improving Convective-Cell Track Forecasts and Characterising Hail Events in Taiwan
-  role: 研究執行、計畫期末報告
-  role_en: Research and final report
+  role: 計畫起始規劃、研究執行、計畫期末報告
+  role_en: Initial project design; Research and final report
 
 - block: cwb1
   years: "2019"
@@ -135,8 +135,8 @@
   funder_en: Central Weather Bureau (contract)
   title: 臺灣地區對流胞致災預報技術開發與特性分析
   title_en: Development of Forecasting Techniques and Characteristics Analysis of Hazardous Convective Cells in Taiwan
-  role: 研究執行、計畫期末報告
-  role_en: Research and final report
+  role: 計畫起始規劃、研究執行、計畫期末報告
+  role_en: Initial project design; Research and final report
 
 - block: cwb1
   years: "2018"
@@ -144,8 +144,8 @@
   funder_en: Central Weather Bureau (contract)
   title: 臺灣地區對流胞即時預報路徑誤差校驗開發
   title_en: Development of Track-Error Verification for Real-Time Convective-Cell Nowcasting in Taiwan
-  role: 研究執行、計畫期末報告
-  role_en: Research and final report
+  role: 計畫起始規劃、研究執行、計畫期末報告
+  role_en: Initial project design; Research and final report
 
 - block: moe
   years: 2009–10
