@@ -7,10 +7,11 @@
       <ul class="link-list">
         {% for it in g.items %}
         <li>
-          <a href="{{ it.url }}{% if it.url contains '/assets/cv/' %}?v={{ site.time | date: '%s' }}{% endif %}"{% unless it.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>
+          {% assign href = it.url %}{% assign shown = it.url %}{% if it.url contains '/assets/cv/' %}{% assign href = it.url | relative_url %}{% assign shown = site.url | append: href %}{% endif %}
+          <a href="{{ href }}{% if it.url contains '/assets/cv/' %}?v={{ site.time | date: '%s' }}{% endif %}"{% unless it.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>
             <span class="link-title">{% if lang == 'en' %}{{ it.title_en }}{% else %}{{ it.title }}{% endif %}</span>
             {% if it.desc %}<span class="link-desc">{% if lang == 'en' %}{{ it.desc_en }}{% else %}{{ it.desc }}{% endif %}</span>{% endif %}
-            <span class="link-url">{{ it.url | remove: 'mailto:' | remove: 'https://' | remove: 'http://' }}</span>
+            <span class="link-url">{{ shown | remove: 'mailto:' | remove: 'https://' | remove: 'http://' }}</span>
           </a>
         </li>
         {% endfor %}

@@ -10,10 +10,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'tools', 'card')
 os.makedirs(OUT, exist_ok=True)
 
-SITE = 'https://ru389ru389.github.io/ChiehYingKe/'
+import yaml
+_cfg = yaml.safe_load(open(os.path.join(ROOT, '_config.yml'), encoding='utf-8'))
+SITE = (str(_cfg.get('url', '')) + str(_cfg.get('baseurl') or '')).rstrip('/') + '/'
 INFO = {
     'email': 'cyke812@g.ncu.edu.tw',
-    'web': 'ru389ru389.github.io/ChiehYingKe',
+    'web': SITE.replace('https://', '').rstrip('/'),
     'orcid': '0000-0001-8232-6407',
 }
 

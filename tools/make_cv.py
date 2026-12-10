@@ -134,9 +134,11 @@ def camp_map_svg(lang):
     out = re.sub(r"\{% if page.lang == 'en' %\}(.*?)\{% else %\}(.*?)\{% endif %\}", lambda m: m.group(1) if lang == 'en' else m.group(2), out)
     return out.replace('class="rmap tw home-cmap"', 'class="cmap"')
 
+_cfg = yaml.safe_load(open(os.path.join(ROOT, '_config.yml'), encoding='utf-8'))
+SITE_WEB = (str(_cfg.get('url', '')) + str(_cfg.get('baseurl') or '')).replace('https://', '').replace('http://', '').rstrip('/')
 CONTACT = {
     'email': 'cyke812@g.ncu.edu.tw',
-    'web': 'ru389ru389.github.io/ChiehYingKe',
+    'web': SITE_WEB,
     'orcid': '0000-0001-8232-6407',
     'wos': 'AAA-3895-2021',
     'scholar': 'scholar.google.com/citations?user=pxloPuUAAAAJ',

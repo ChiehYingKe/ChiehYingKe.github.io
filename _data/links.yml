@@ -8,22 +8,22 @@
       title_en: CV in Chinese (PDF)
       desc: 中文版學術履歷，可下載
       desc_en: Academic CV in Traditional Chinese, downloadable
-      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV_zh.pdf
+      url: /assets/cv/Chieh-Ying_Ke_CV_zh.pdf
     - title: 英文履歷 CV（PDF）
       title_en: CV in English (PDF)
       desc: 英文版學術履歷，可下載
       desc_en: Academic CV in English
-      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV.pdf
+      url: /assets/cv/Chieh-Ying_Ke_CV.pdf
     - title: 一頁版中文履歷（PDF）
       title_en: One-page CV in Chinese (PDF)
       desc: 精簡一頁摘要版
       desc_en: Concise one-page summary in Traditional Chinese
-      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV_zh_1page.pdf
+      url: /assets/cv/Chieh-Ying_Ke_CV_zh_1page.pdf
     - title: 一頁版英文履歷（PDF）
       title_en: One-page CV in English (PDF)
       desc: 精簡一頁摘要版（英文）
       desc_en: Concise one-page summary
-      url: https://ru389ru389.github.io/ChiehYingKe/assets/cv/Chieh-Ying_Ke_CV_1page.pdf
+      url: /assets/cv/Chieh-Ying_Ke_CV_1page.pdf
 
 - group: 學術單位
   group_en: Affiliations
