@@ -26,7 +26,7 @@ def build(lang):
 
     # ---------- 抬頭與統計 ----------
     contact = (f'<span><b>Email</b> {C["email"]}</span><span><b>{"網站" if zh else "Web"}</b> {C["web"]}</span>'
-               f'<span><b>ORCID</b> {C["orcid"]}</span>')
+               f'<span><b>LinkedIn</b> {C["linkedin"]}</span><span><b>ORCID</b> {C["orcid"]}</span>')
     metrics = ''.join(f'<div class="m"><b>{n}</b><span>{e(a)}</span><small>{e(b)}</small></div>' for n, a, b in T['metrics'])
 
     # ---------- 簡介（精簡版） ----------
