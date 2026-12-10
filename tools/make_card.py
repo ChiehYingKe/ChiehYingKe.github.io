@@ -19,7 +19,7 @@ INFO = {
     'tel_zh': '03-4227151 #65505',
     'tel_en': '+886-3-4227151 #65505',
     'addr_zh': '320317 桃園市中壢區中大路 300 號 科學二館',
-    'addr_en': 'Science Bldg. II, 300 Zhongda Rd., Zhongli Dist.,<br>Taoyuan City 320317, Taiwan',
+    'addr_en': 'Room S1-825, 300 Zhongda Rd., Zhongli Dist.,<br>Taoyuan City 320317, Taiwan',
     'web': SITE.replace('https://', '').rstrip('/'),
     'linkedin': 'linkedin.com/in/chieh-ying-ke',
     'orcid': '0000-0001-8232-6407',
