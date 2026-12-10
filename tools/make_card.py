@@ -16,6 +16,7 @@ SITE = (str(_cfg.get('url', '')) + str(_cfg.get('baseurl') or '')).rstrip('/') +
 INFO = {
     'email': 'cyke812@g.ncu.edu.tw',
     'web': SITE.replace('https://', '').rstrip('/'),
+    'linkedin': 'linkedin.com/in/chieh-ying-ke',
     'orcid': '0000-0001-8232-6407',
 }
 
@@ -33,6 +34,7 @@ RINGS = ('<svg class="rings" viewBox="0 0 100 100" aria-hidden="true">'
 ICON = {
     'email': '<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
     'web': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+    'linkedin': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/>',
     'orcid': '<circle cx="12" cy="12" r="9"/><path d="M9 10v6M9 7.5v.01M12.5 10h1.5a3 3 0 0 1 0 6h-1.5z"/>',
 }
 
@@ -51,6 +53,7 @@ def side(lang):
     tag = ('雷達氣象 · 資料同化 · 豪雨預報' if zh
            else 'Radar Meteorology · Data Assimilation · Heavy-Rainfall Forecasting')
     rows = (row('email', 'Email', INFO['email']) + row('web', '網站' if zh else 'Web', INFO['web'])
+            + row('linkedin', 'LinkedIn', INFO['linkedin'])
             + row('orcid', 'ORCID', INFO['orcid']))
     url = SITE if zh else SITE + 'en/'
     scan = '掃描看個人網站' if zh else 'Scan for website'
