@@ -14,13 +14,14 @@
   <meta property="og:title" content="{{ site.title }} | Radar Meteorology · Data Assimilation · Heavy-Rainfall Forecasting">
   <meta property="og:description" content="{{ desc }}">
   <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/profile.jpg">
-  <link rel="canonical" href="{{ site.url }}{{ page.url | relative_url }}">
+  {%- assign canon = site.canonical_base | default: site.url | append: site.baseurl -%}
+  <link rel="canonical" href="{{ canon }}{{ page.url }}">
   <meta property="og:type" content="profile">
-  <meta property="og:url" content="{{ site.url }}{{ page.url | relative_url }}">
+  <meta property="og:url" content="{{ canon }}{{ page.url }}">
   <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | relative_url }}">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Chieh-Ying Ke","alternateName":"柯緁盈",
-   "jobTitle":"Postdoctoral Research Fellow","url":"{{ site.url }}{{ site.baseurl }}/",
+   "jobTitle":"Postdoctoral Research Fellow","url":"{{ canon }}/",
    "image":"{{ site.url }}{{ site.baseurl }}/images/profile.jpg","email":"mailto:{{ site.email }}",
    "affiliation":{"@type":"Organization","name":"Radar Meteorology Laboratory, Department of Atmospheric Sciences, National Central University (NCU)"},
    "knowsAbout":["Radar meteorology","Radar data assimilation","Doppler wind retrieval","Numerical weather prediction","Heavy rainfall"],
