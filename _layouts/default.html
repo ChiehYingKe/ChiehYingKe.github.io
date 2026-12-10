@@ -8,7 +8,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.url != home_url %}{{ page.title }} | {% endif %}{{ site.title }}{% if lang == 'zh' %} {{ site.title_zh }}{% endif %}</title>
+  <title>{% if page.url != home_url %}{{ page.title }} | {{ site.title }}{% if lang == 'zh' %} {{ site.title_zh }}{% endif %}{% else %}{% if lang == 'zh' %}柯緁盈 Chieh-Ying Ke｜雷達氣象・資料同化｜國立中央大學{% else %}Chieh-Ying Ke 柯緁盈 | Radar Meteorology &amp; Data Assimilation | NCU{% endif %}{% endif %}</title>
   <meta name="description" content="{{ desc }}">
   <meta name="google-site-verification" content="X8cCj3P6tzIp6R3QAr6_u1N1Qm6dE3tyXoGBKHdVt2s" />
   <meta property="og:title" content="{{ site.title }} | Radar Meteorology · Data Assimilation · Heavy-Rainfall Forecasting">
