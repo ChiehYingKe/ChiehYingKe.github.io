@@ -15,6 +15,11 @@ _cfg = yaml.safe_load(open(os.path.join(ROOT, '_config.yml'), encoding='utf-8'))
 SITE = (str(_cfg.get('url', '')) + str(_cfg.get('baseurl') or '')).rstrip('/') + '/'
 INFO = {
     'email': 'cyke812@g.ncu.edu.tw',
+    'gmail': 'cyke812@gmail.com',
+    'tel_zh': '03-4227151 #65505',
+    'tel_en': '+886-3-4227151 #65505',
+    'addr_zh': '320317 桃園市中壢區中大路 300 號 科學二館',
+    'addr_en': 'Science Bldg. II, 300 Zhongda Rd., Zhongli Dist.,<br>Taoyuan City 320317, Taiwan',
     'web': SITE.replace('https://', '').rstrip('/'),
     'linkedin': 'linkedin.com/in/chieh-ying-ke',
     'orcid': '0000-0001-8232-6407',
@@ -33,14 +38,17 @@ RINGS = ('<svg class="rings" viewBox="0 0 100 100" aria-hidden="true">'
 
 ICON = {
     'email': '<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
+    'gmail': '<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
+    'tel': '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    'addr': '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     'web': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
     'linkedin': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/>',
     'orcid': '<circle cx="12" cy="12" r="9"/><path d="M9 10v6M9 7.5v.01M12.5 10h1.5a3 3 0 0 1 0 6h-1.5z"/>',
 }
 
 
-def row(k, label, val):
-    return (f'<div class="row"><svg viewBox="0 0 24 24">{ICON[k]}</svg>'
+def row(k, label, val, cls=''):
+    return (f'<div class="row{cls}"><svg viewBox="0 0 24 24">{ICON[k]}</svg>'
             f'<span class="lab">{label}</span><span class="val">{val}</span></div>')
 
 
@@ -52,9 +60,13 @@ def side(lang):
             else 'Radar Meteorology Laboratory<br>Dept. of Atmospheric Sciences<br>National Central University (NCU), Taiwan')
     tag = ('雷達氣象 · 資料同化 · 豪雨預報' if zh
            else 'Radar Meteorology · Data Assimilation · Heavy-Rainfall Forecasting')
-    rows = (row('email', 'Email', INFO['email']) + row('web', '網站' if zh else 'Web', INFO['web'])
+    rows = (row('tel', '電話' if zh else 'Tel', INFO['tel_zh' if zh else 'tel_en'])
+            + row('web', '網站' if zh else 'Web', INFO['web'])
+            + row('email', 'Email', INFO['email'])
             + row('linkedin', 'LinkedIn', INFO['linkedin'])
-            + row('orcid', 'ORCID', INFO['orcid']))
+            + row('gmail', 'Email', INFO['gmail'])
+            + row('orcid', 'ORCID', INFO['orcid'])
+            + row('addr', '地址' if zh else 'Address', INFO['addr_zh' if zh else 'addr_en'], ' wide'))
     url = SITE if zh else SITE + 'en/'
     scan = '掃描看個人網站' if zh else 'Scan for website'
     return f'''<section class="card {lang}">
@@ -93,9 +105,13 @@ h1 small { font-size: 8.5pt; font-weight: 500; color: #5b6878; margin-left: 2.2m
   color: #1f6fb2; padding-top: 1.2mm; border-top: .25mm solid #dbe3ec; }
 .zh .tag { letter-spacing: 1px; }
 .bottom { position: absolute; left: 9mm; right: 8mm; bottom: 6.6mm; display: flex; align-items: flex-end; justify-content: space-between; gap: 3mm; }
-.rows { display: grid; gap: .9mm; }
-.row { display: flex; align-items: center; gap: 1.6mm; font-size: 6.9pt; white-space: nowrap; }
-.row svg { width: 3mm; height: 3mm; fill: none; stroke: #0f9b8e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rows { display: grid; grid-template-columns: auto auto; column-gap: 2.6mm; row-gap: .75mm; }
+.en .rows { column-gap: 2mm; }
+.en .row { font-size: 5.5pt; }
+.row.wide { grid-column: 1 / -1; align-items: flex-start; }
+.row.wide .val { line-height: 1.35; }
+.row { display: flex; align-items: center; gap: 1.2mm; font-size: 6pt; white-space: nowrap; }
+.row svg { width: 2.6mm; height: 2.6mm; fill: none; stroke: #0f9b8e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .row .lab { display: none; }
 .row .val { color: #1a2433; }
 .qr { margin: 0; text-align: center; }
