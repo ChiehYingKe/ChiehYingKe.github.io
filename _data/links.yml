@@ -50,9 +50,12 @@
   group_en: Personal & Academic Profiles
   color: teal
   items:
-    - title: Email
-      title_en: Email
+    - title: Email（學校）
+      title_en: Email (university)
       url: mailto:cyke812@g.ncu.edu.tw
+    - title: Email（私人）
+      title_en: Email (personal)
+      url: mailto:cyke812@gmail.com
     - title: Google Scholar
       title_en: Google Scholar
       desc: 論文列表與引用次數

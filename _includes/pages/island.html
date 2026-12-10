@@ -162,7 +162,7 @@
         <ul class="ic-list plain">
           {% assign cvzh = '/assets/cv/Chieh-Ying_Ke_CV_zh.pdf' | relative_url %}{% assign cven = '/assets/cv/Chieh-Ying_Ke_CV.pdf' | relative_url %}
           <li><a href="{% if en %}{{ cven }}{% else %}{{ cvzh }}{% endif %}" target="_blank" rel="noopener">{% if en %}Download CV (PDF){% else %}下載履歷（PDF）{% endif %}</a></li>
-          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="mailto:{{ site.email_personal }}">{{ site.email_personal }}</a></li>
           <li><a href="https://scholar.google.com/citations?user=pxloPuUAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0001-8232-6407" target="_blank" rel="noopener">ORCID</a></li>
         </ul>
         <a class="ic-go" href="{{ prefix | append: '/links/' | relative_url }}">{% if en %}All links →{% else %}前往相關連結 →{% endif %}</a>
