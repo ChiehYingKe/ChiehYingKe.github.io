@@ -2,8 +2,8 @@ title: Chieh-Ying Ke
 title_zh: 柯緁盈
 description: 柯緁盈（Chieh-Ying Ke）個人網站：國立中央大學大氣科學系雷達氣象實驗室博士後研究員，專長為氣象雷達觀測、風場反演、雷達資料同化與豪雨預報。
 description_en: Chieh-Ying Ke (柯緁盈) — Postdoctoral Research Fellow at the Radar Meteorology Laboratory, National Central University (NCU), Taiwan, specializing in weather radar observation, wind retrieval, radar data assimilation and heavy-rainfall forecasting.
-url: https://ru389ru389.github.io
-baseurl: /ChiehYingKe
+url: https://chiehyingke.github.io
+baseurl: ""
 email: cyke812@g.ncu.edu.tw
 github: ru389ru389
 
@@ -12,9 +12,7 @@ google_verification:
   - X8cCj3P6tzIp6R3QAr6_u1N1Qm6dE3tyXoGBKHdVt2s
   - 6dcz0QvGB147c-K2lx0nw7whRz9wJmzCO_7ZTyKXO5k
 
-# 主要網站已搬到 chiehyingke.github.io；此（舊）網址的每一頁都會自動轉過去。
-redirect_to: https://chiehyingke.github.io
-canonical_base: https://chiehyingke.github.io
+# 這裡是主要網站（chiehyingke.github.io）。舊網址 ru389ru389.github.io/ChiehYingKe 會自動轉到這裡。
 
 markdown: kramdown
 exclude:
