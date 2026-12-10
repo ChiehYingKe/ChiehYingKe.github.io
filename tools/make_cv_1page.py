@@ -25,7 +25,8 @@ def build(lang):
     C = M.CONTACT
 
     # ---------- 抬頭與統計 ----------
-    contact = (f'<span><b>Email</b> {C["email"]}</span><span><b>{"網站" if zh else "Web"}</b> {C["web"]}</span>'
+    contact = (f'<span><b>Email</b> {C["email"]} · {C["gmail"]}</span>'
+               f'<span><b>{"電話" if zh else "Phone"}</b> {C["tel_" + lang]}</span><span><b>{"網站" if zh else "Web"}</b> {C["web"]}</span>'
                f'<span><b>LinkedIn</b> {C["linkedin"]}</span><span><b>ORCID</b> {C["orcid"]}</span>')
     metrics = ''.join(f'<div class="m"><b>{n}</b><span>{e(a)}</span><small>{e(b)}</small></div>' for n, a, b in T['metrics'])
 
@@ -161,7 +162,7 @@ def build(lang):
 @page {{ size: A4; margin: 8mm 10mm 7mm 10mm; }}
 * {{ box-sizing: border-box; }}
 :root {{ --navy: #0b2545; --teal: #0f9b8e; --blue: #1f6fb2; --coral: #e0573a; --amber: #d98e04; --muted: #5b6878; --line: #dbe3ec; --soft: #f1f6f9; }}
-body {{ font-family: {fonts}; color: #1a2433; font-size: {fs}; line-height: {'1.42' if zh else '1.34'}; margin: 0; }}
+body {{ font-family: {fonts}; color: #1a2433; font-size: {fs}; line-height: {'1.42' if zh else '1.32'}; margin: 0; }}
 header {{ position: relative; padding: 9px 12px 8px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(180deg, #f4f9fb, #fff); overflow: hidden; }}
 header::before {{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3.5px;
   background: linear-gradient(90deg, var(--blue), var(--teal) 35%, #3a9d5d 55%, var(--amber) 78%, var(--coral)); }}

@@ -138,6 +138,9 @@ _cfg = yaml.safe_load(open(os.path.join(ROOT, '_config.yml'), encoding='utf-8'))
 SITE_WEB = (str(_cfg.get('url', '')) + str(_cfg.get('baseurl') or '')).replace('https://', '').replace('http://', '').rstrip('/')
 CONTACT = {
     'email': 'cyke812@g.ncu.edu.tw',
+    'gmail': 'cyke812@gmail.com',
+    'tel_zh': '03-4227151 #65505',
+    'tel_en': '+886-3-4227151 #65505',
     'web': SITE_WEB,
     'orcid': '0000-0001-8232-6407',
     'wos': 'AAA-3895-2021',
@@ -156,7 +159,7 @@ TEXT = {
         'name': 'Chieh-Ying Ke', 'name_sub': '柯緁盈',
         'title': 'Postdoctoral Research Fellow · Radar Meteorology',
         'unit': 'Radar Meteorology Laboratory, Department of Atmospheric Sciences, National Central University (NCU), Taoyuan, Taiwan',
-        'labels': {'email': 'Email', 'web': 'Web', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar', 'linkedin': 'LinkedIn'},
+        'labels': {'email': 'Email', 'tel': 'Phone', 'web': 'Web', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar', 'linkedin': 'LinkedIn'},
         'metrics': [
             (S['published'], 'Journal papers', f"{S['first']} first-author · {N_MWR} in MWR"),
             (S['conf'], 'Conference talks', f"{S['intl']} intl. · {S['countries'] + 1} countries"),
@@ -219,7 +222,7 @@ TEXT = {
         'name': '柯緁盈', 'name_sub': 'Chieh-Ying Ke',
         'title': '博士後研究員 · 雷達氣象',
         'unit': '國立中央大學 大氣科學學系 雷達氣象實驗室（桃園市中壢區）',
-        'labels': {'email': 'Email', 'web': '網站', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar', 'linkedin': 'LinkedIn'},
+        'labels': {'email': 'Email', 'tel': '電話', 'web': '網站', 'orcid': 'ORCID', 'wos': 'ResearcherID', 'scholar': 'Scholar', 'linkedin': 'LinkedIn'},
         'metrics': [
             (S['published'], '期刊論文', f"第一作者 {S['first']} 篇 · MWR {N_MWR} 篇"),
             (S['conf'], '研討會發表', f"國際 {S['intl']} 篇 · {S['countries'] + 1} 個國家"),
@@ -409,7 +412,8 @@ def build(lang):
 
     # header
     lab = T['labels']
-    contact = ''.join(f'<div><b>{lab[k]}</b><span>{CONTACT[k]}</span></div>' for k in ['email', 'web', 'linkedin', 'orcid', 'wos', 'scholar'])
+    cval = dict(CONTACT, email=f"{CONTACT['email']} · {CONTACT['gmail']}", tel=CONTACT['tel_' + lang])
+    contact = ''.join(f'<div><b>{lab[k]}</b><span>{cval[k]}</span></div>' for k in ['email', 'tel', 'web', 'linkedin', 'orcid', 'wos', 'scholar'])
     photo = '<img class="photo" src="cv_photo.jpg" alt="">' if SHOW_PHOTO else ''
     metrics = ''.join(f'<div class="m"><b>{n}</b><span>{e(a)}</span><small>{e(b)}</small></div>' for n, a, b in T['metrics'])
 
