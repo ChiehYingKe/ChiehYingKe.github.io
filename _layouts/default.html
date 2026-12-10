@@ -6,15 +6,22 @@
 <!doctype html>
 <html lang="{{ L.html_lang }}">
 <head>
+  {%- if site.redirect_to %}
+  {%- comment -%} 舊網址：自動轉到新的主要網站對應頁面 {%- endcomment -%}
+  <meta http-equiv="refresh" content="0; url={{ site.redirect_to }}{{ page.url }}">
+  <script>location.replace({{ site.redirect_to | jsonify }} + {{ page.url | jsonify }} + location.search + location.hash);</script>
+  {%- endif %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.url != home_url %}{{ page.title }} | {{ site.title }}{% if lang == 'zh' %} {{ site.title_zh }}{% endif %}{% else %}{% if lang == 'zh' %}柯緁盈 Chieh-Ying Ke｜雷達氣象・資料同化｜國立中央大學{% else %}Chieh-Ying Ke 柯緁盈 | Radar Meteorology &amp; Data Assimilation | NCU{% endif %}{% endif %}</title>
   <meta name="description" content="{{ desc }}">
-  <meta name="google-site-verification" content="X8cCj3P6tzIp6R3QAr6_u1N1Qm6dE3tyXoGBKHdVt2s" />
+  {%- for v in site.google_verification %}
+  <meta name="google-site-verification" content="{{ v }}" />
+  {%- endfor %}
   <meta property="og:title" content="{{ site.title }} | Radar Meteorology · Data Assimilation · Heavy-Rainfall Forecasting">
   <meta property="og:description" content="{{ desc }}">
   <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/profile.jpg">
-  {%- assign canon = site.canonical_base | default: site.url | append: site.baseurl -%}
+  {%- if site.canonical_base -%}{%- assign canon = site.canonical_base -%}{%- else -%}{%- assign canon = site.url | append: site.baseurl -%}{%- endif -%}
   <link rel="canonical" href="{{ canon }}{{ page.url }}">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="{{ canon }}{{ page.url }}">
