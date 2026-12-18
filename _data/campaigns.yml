@@ -13,6 +13,17 @@
   note: 協助規劃實驗、參與儀器場勘協調、資料蒐集分析、施放微型探空。
   note_en: Experiment planning, instrument site-survey coordination, data collection and analysis, and mini-radiosonde launches.
 
+- when: 2026.03.12、03.13、03.19
+  type: training
+  title: "中央氣象署雲雷達訓練課程與實地觀測"
+  title_en: "CWA Cloud Radar Training Course and Field Observation"
+  where: "新竹 港南風景區"
+  where_en: "Gangnan Scenic Area, Hsinchu"
+  lat: 24.84
+  lng: 120.92
+  note: 參加中央氣象署雲雷達訓練課程，並於現場實地操作觀測。
+  note_en: Attended the Central Weather Administration (CWA) cloud radar training course, with hands-on field observation on site.
+
 - when: 2025.07.17 — 08.06
   type: convection
   title: "2025 嘉義全大氣觀測與模擬實驗（FAOSE）"

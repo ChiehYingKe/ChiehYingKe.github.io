@@ -449,7 +449,10 @@ def build(lang):
     rows = [r[:5] for r in rows]
     precip = ('2022', 'PRECIP 2022 — U.S. NCAR S-Pol radar operation shifts',
               'PRECIP 2022 美國 NCAR S-Pol 雷達觀測值班', 'heavyrain', NOTES['PRECIP'])
-    others = [r for r in rows if r[1].startswith('CITEWARM')] + [precip]
+    cwa = ('2026', 'CWA cloud radar training course and field observation',
+           '中央氣象署雲雷達訓練課程與實地觀測', 'training',
+           ('新竹港南風景區（3/12、3/13、3/19）', 'Gangnan Scenic Area, Hsinchu (Mar 12, 13 & 19)'))
+    others = [r for r in rows if r[1].startswith('CITEWARM')] + [cwa, precip]
     rows = [r for r in rows if not r[1].startswith('CITEWARM')]
     def note_html(nt):
         return f'<br><span class="muted fnote">{e(nt[0] if lang == "zh" else nt[1])}</span>' if nt else ''
@@ -547,10 +550,19 @@ def build(lang):
                          f'<h3>{H["intl"].format(n=len(intl))}</h3>' + conf_list(intl, 'C') +
                          f'<h3>{H["dom"].format(n=len(domestic))}</h3>' + conf_list(domestic, 'D')))
 
-    camp_rows = ''.join(f'<li><span class="yr">{e(c["when"][:7].strip())}</span>'
-                        f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
-                        for c in camps)
-    parts.append(section('field', H['camps_all'].format(n=S['camps']), f'<ol class="list small camps2">{camp_rows}</ol>'))
+    camp_li = [f'<li><span class="yr">{e(c["when"][:7].strip())}</span>'
+               f'<div>{e(pick(c, "title", lang))} <span class="muted">{T["dash"]}{e(pick(c, "where", lang))}</span></div></li>'
+               for c in camps]
+    # 手動分成左右兩欄（依文字長度估計行數平均分配），避免瀏覽器多欄排版跨頁時排錯
+    _w = [1 + len(pick(c, 'title', lang) + pick(c, 'where', lang)) // (34 if lang == 'zh' else 58) for c in camps]
+    _cut, _acc = len(camps), 0
+    for i, w in enumerate(_w):
+        _acc += w
+        if _acc * 2 > sum(_w):
+            _cut = i
+            break
+    camp_rows = (f'</ol><ol class="list small camps2">'.join([''.join(camp_li[:_cut]), ''.join(camp_li[_cut:])]))
+    parts.append(section('field', H['camps_all'].format(n=S['camps']), f'<div class="camps2g"><ol class="list small camps2">{camp_rows}</ol></div>'))
 
     fonts = ('"Noto Sans TC", "Noto Sans CJK TC", "Inter", Arial, sans-serif' if lang == 'zh'
              else '"Inter", "Noto Sans TC", "Noto Sans CJK TC", Arial, sans-serif')
@@ -596,7 +608,7 @@ section.keep {{ break-inside: avoid; }}
 .cmap .sea {{ fill: #eef4f8; }} .cmap .land {{ fill: #d5dbe2; stroke: #fff; stroke-width: .8; }}
 .cmap .inset-frame {{ fill: #f3f7fa; stroke: #b8c2cd; stroke-width: .8; }} .cmap .inset-text {{ font-size: 7px; font-weight: 700; fill: #5b6878; }}
 .list.fieldl .yr {{ white-space: nowrap; }} .list.fieldl li {{ grid-template-columns: {'72px 86px' if lang == 'zh' else '72px 84px'} 1fr; gap: 6px; align-items: baseline; }} .list.fieldl .tchip {{ justify-self: start; margin-right: 0; }}
-.camps2 {{ columns: 2; column-gap: 52px; column-rule: 0.6px solid var(--line); }} .list.small.camps2 li {{ grid-template-columns: 70px 1fr; gap: 4px; font-size: 7.9pt; line-height: 1.3; margin-bottom: 1px; }}
+.camps2g {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }} .camps2g > ol + ol {{ border-left: 0.6px solid var(--line); padding-left: 18px; margin-left: -0.3px; }} .list.small.camps2 li {{ grid-template-columns: 52px 1fr; gap: 4px; font-size: 7.5pt; line-height: 1.18; margin-bottom: 1.5px; }}
 h2 {{ break-after: avoid; }}
 .two {{ display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; align-items: center; }}
 .radar {{ margin: 11px 0 0; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 8px 6px 6px; break-inside: avoid; }}
