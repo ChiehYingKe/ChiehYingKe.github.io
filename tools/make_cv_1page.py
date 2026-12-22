@@ -89,11 +89,13 @@ def build(lang):
         field = [('2017', '<b>ICE-POP 2018</b> 平昌冬奧國際觀測（韓國）：TEAM-R 值班，冰雪觀測'),
                  ('2022', '<b>TAHOPE / PRECIP</b> 台美日聯合豪雨觀測：TEAM-R 與美國 NCAR S-Pol 雷達值班'),
                  ('2015–25', '<b>TEAM-R</b> 台灣觀測實驗：YESRain、TASSE、FAOSE、西南氣流、颱風、雷達站支援等；編修 TEAM-R SOP 手冊'),
+                 ('2026', '<b>氣象署雲雷達訓練</b>：課程與新竹港南實地觀測'),
                  ('2026', '<b>CITEWARM</b> 嘉南平原對流肇始實驗：實驗規劃、場勘協調、施放微型探空')]
     else:
         field = [('2017', '<b>ICE-POP 2018</b> (Korea): TEAM-R shifts, snow and ice observations'),
                  ('2022', '<b>TAHOPE / PRECIP</b>: Taiwan–U.S.–Japan campaign; TEAM-R and NCAR S-Pol radar shifts'),
                  ('2015–25', '<b>TEAM-R</b> campaigns in Taiwan: YESRain, TASSE, FAOSE, monsoon, typhoons, radar-station support; edited TEAM-R SOP manuals'),
+                 ('2026', '<b>CWA cloud radar training</b>: course and field observation, Gangnan, Hsinchu'),
                  ('2026', '<b>CITEWARM</b>: experiment planning, site-survey coordination, mini-radiosonde launches')]
     field_html = ''.join(f'<li><span class="yr">{a}</span><div>{b}</div></li>' for a, b in field)
 
@@ -162,7 +164,7 @@ def build(lang):
 @page {{ size: A4; margin: 8mm 10mm 7mm 10mm; }}
 * {{ box-sizing: border-box; }}
 :root {{ --navy: #0b2545; --teal: #0f9b8e; --blue: #1f6fb2; --coral: #e0573a; --amber: #d98e04; --muted: #5b6878; --line: #dbe3ec; --soft: #f1f6f9; }}
-body {{ font-family: {fonts}; color: #1a2433; font-size: {fs}; line-height: {'1.42' if zh else '1.32'}; margin: 0; }}
+body {{ font-family: {fonts}; color: #1a2433; font-size: {fs}; line-height: {'1.40' if zh else '1.32'}; margin: 0; }}
 header {{ position: relative; padding: 9px 12px 8px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(180deg, #f4f9fb, #fff); overflow: hidden; }}
 header::before {{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3.5px;
   background: linear-gradient(90deg, var(--blue), var(--teal) 35%, #3a9d5d 55%, var(--amber) 78%, var(--coral)); }}
