@@ -1,0 +1,30 @@
+# 由 tools/fetch_citations.py 自動產生（資料來源：OpenAlex），請勿手動修改。
+source: OpenAlex
+updated: '2026-12-22'
+total: 60
+h_index: 4
+works:
+  10.1007/s44195-026-00144-x:
+    count: 0
+    openalex: W7203452479
+  10.1016/j.atmosres.2025.108548:
+    count: 2
+    openalex: W4414946289
+  10.1175/MWR-D-24-0142.1:
+    count: 4
+    openalex: W4408405027
+  10.1016/j.atmosres.2024.107804:
+    count: 3
+    openalex: W4404454127
+  10.1175/MWR-D-22-0128.1:
+    count: 5
+    openalex: W4298140436
+  10.1175/MWR-D-21-0292.1:
+    count: 15
+    openalex: W4283370950
+  10.1080/16000870.2019.1571369:
+    count: 31
+    openalex: W2915771815
+  10.1007/978-3-031-40567-9_9:
+    count: 0
+    openalex: W4388817792

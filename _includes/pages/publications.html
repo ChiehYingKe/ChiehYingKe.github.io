@@ -2,6 +2,13 @@
 {% assign types = "journal,preprint,book,thesis" | split: "," %}
 <section class="section">
   <div class="container">
+    {% assign C = site.data.citations %}{% if C %}
+    <div class="cite-summary">
+      <div class="cs-num"><b>{{ C.total }}</b><span>{% if lang == 'en' %}Total citations{% else %}總引用次數{% endif %}</span></div>
+      <div class="cs-num"><b>{{ C.h_index }}</b><span>h-index</span></div>
+      <p class="cs-note">{% if lang == 'en' %}Citation counts from <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>, updated weekly (last {{ C.updated }}). Counts may differ from <a href="https://scholar.google.com/citations?user=pxloPuUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.{% else %}引用次數來自 <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>，每週自動更新（最近：{{ C.updated }}）。數字可能與 <a href="https://scholar.google.com/citations?user=pxloPuUAAAAJ" target="_blank" rel="noopener">Google Scholar</a> 不同。{% endif %}</p>
+    </div>
+    {% endif %}
     <div class="filter-row">
       <div class="filter" role="tablist" data-key="type">
         <button class="on" data-f="all">{{ L.all }}</button>

@@ -1000,3 +1000,13 @@ p { margin: 0 0 1em; }
 .isle3 .hb .hb-kbd{fill:#22252b}.isle3 .hb .hb-ch-leg{stroke:#2a2e35;stroke-width:2;stroke-linecap:round}.isle3 .hb .hb-ch-wh{fill:#15181d}.isle3 .hb .hb-ch-lift{stroke:#9aa3ad;stroke-width:2}.isle3 .hb .hb-seat .hb-f-t{fill:#3a3f48}.isle3 .hb .hb-seat .hb-f-l{fill:#2a2e35}.isle3 .hb .hb-seat .hb-f-r{fill:#1f2228}.isle3 .hb .hb-mouse{fill:#fff;stroke:#9fb0c0;stroke-width:.5}
 .isle3 .hb .hb-cup{fill:#efe3cf;stroke:#cbb999;stroke-width:.6}.isle3 .hb .hb-straw{stroke:#cbb999;stroke-width:1}
 .isle3 .hb .hb-acer{fill:#15181d}.isle3 .hb .hb-imac{fill:#d9dde2;stroke:#aeb5be;stroke-width:.6}.isle3 .hb .hb-st,.isle3 .hb .hb-st2{stroke:#15181d;stroke-width:2.4}.isle3 .hb .hb-st2{stroke:#aeb5be}.isle3 .hb .hb-apple{fill:#9aa3ad}.isle3 .hb-hand,.isle3 .hb .hb-skin:last-child{animation:typing .5s ease-in-out infinite}
+
+/* 引用次數（OpenAlex，tools/fetch_citations.py 每週更新） */
+.cites { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font-size: 12px; font-weight: 700; padding: 0 8px 0 6px; border-radius: 4px; color: var(--teal); background: color-mix(in srgb, var(--teal) 12%, transparent); white-space: nowrap; }
+.cites svg { width: 12px; height: 12px; fill: currentColor; }
+.cites:hover { text-decoration: none; background: var(--teal); color: var(--on-accent); }
+.cite-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 22px; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 12px; background: var(--surface); }
+.cs-num { display: flex; align-items: baseline; gap: 8px; }
+.cs-num b { font-size: 26px; line-height: 1; color: var(--teal); font-variant-numeric: tabular-nums; }
+.cs-num span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.cs-note { flex: 1 1 260px; margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }

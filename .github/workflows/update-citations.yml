@@ -1,0 +1,40 @@
+# 每週一從 OpenAlex 抓各篇論文的被引用次數，更新 _data/citations.yml（著作頁的「被引用 N 次」、總引用數與 h-index）。
+name: Update citation counts
+
+on:
+  schedule:
+    - cron: "23 2 * * 1"   # 每週一 02:23 UTC（台灣時間 10:23）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-citations
+  cancel-in-progress: true
+
+jobs:
+  citations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+
+      - name: Fetch citation counts
+        run: python3 tools/fetch_citations.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/citations.yml
+          if git diff --cached --quiet; then
+            echo "Citation data unchanged"
+          else
+            git commit -m "Update citation counts from OpenAlex"
+            git push
+          fi
