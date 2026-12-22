@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 引用數有變動時觸發「Update CV PDFs」重新產生 CV
 
 concurrency:
   group: update-citations
@@ -37,4 +38,7 @@ jobs:
           else
             git commit -m "Update citation counts from OpenAlex"
             git push
+            gh workflow run update-cv.yml --ref "${GITHUB_REF_NAME}"
           fi
+        env:
+          GH_TOKEN: ${{ github.token }}

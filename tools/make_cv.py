@@ -30,6 +30,24 @@ def clean(s):
 
 
 pubs = load('publications.yml')
+try:  # 引用次數（tools/fetch_citations.py 由 OpenAlex 抓取，每週更新）
+    CIT = load('citations.yml') or {}
+except FileNotFoundError:
+    CIT = {}
+
+
+def cites(p):
+    """某篇著作的被引用次數（沒有資料或 0 次時回傳 0）。"""
+    return int(((CIT.get('works') or {}).get(str(p.get('doi') or ''), {}) or {}).get('count', 0))
+
+
+def cite_summary(lang):
+    """「被引用 60 次 · h-index 4（OpenAlex，2026-12-22）」一行；沒有資料時回傳空字串。"""
+    if not CIT.get('total'):
+        return ''
+    if lang == 'zh':
+        return f'總被引用 {CIT["total"]} 次 · h-index {CIT["h_index"]}（OpenAlex，{CIT["updated"]}）'
+    return f'Total citations {CIT["total"]} · h-index {CIT["h_index"]} (OpenAlex, {CIT["updated"]})'
 confs = load('conferences.yml')
 camps = load('campaigns.yml')
 places = load('places.yml')
@@ -400,6 +418,8 @@ def build(lang):
                 continue
             n += 1
             doi = f' <span class="doi">doi:{e(p["doi"])}</span>' if p.get('doi') else ''
+            if cites(p):
+                doi += f' <span class="cite">{"被引用 " + str(cites(p)) + " 次" if lang == "zh" else "Cited by " + str(cites(p))}</span>'
             first = ' first' if str(p['authors']).startswith('<b>') else ''
             rows.append(
                 f'<li class="pub{first}"><span class="tag">{prefix}{n}</span><span class="yr">{e(str(p["year"])) if str(p["year"]).isdigit() else "—"}</span><div>'
@@ -517,7 +537,10 @@ def build(lang):
     def plain_list(rows):
         return '<ol class="list">' + ''.join(f'<li><span class="yr">{e(str(a))}</span><div>{b}</div></li>' for a, b in rows) + '</ol>'
 
-    pub_body = f'<h3>{H["journal"]} <span class="note">{T["pub_note"]}</span></h3>' + pub_rows('journal', 'J')
+    pub_body = f'<h3>{H["journal"]} <span class="note">{T["pub_note"]}</span></h3>'
+    if cite_summary(lang):
+        pub_body += f'<p class="citesum">{cite_summary(lang)}</p>'
+    pub_body += pub_rows('journal', 'J')
     pub_body += f'<h3>{H["book"]}</h3>' + pub_rows('book', 'B')
     if any(p['type'] == 'preprint' for p in pubs):
         pub_body += f'<h3>{H["preprint"]}</h3>' + pub_rows('preprint', 'P')
@@ -649,6 +672,8 @@ h3 {{ font-size: 9.4pt; color: var(--blue); margin: 6px 0 4px; }}
 .role {{ margin: 0 0 5px; padding: 5px 9px; background: var(--soft); border-left: 3px solid var(--teal); border-radius: 4px; font-size: 8.8pt; }}
 .pill {{ display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 0 7px; border-radius: 999px; background: #e7f5f3; color: #0b5e57; margin-left: 4px; }}
 .doi {{ color: var(--muted); font-size: 8pt; }}
+.cite {{ display: inline-block; font-size: 7.6pt; font-weight: 700; color: var(--teal); background: #e7f5f3; border-radius: 3px; padding: 0 4px; white-space: nowrap; }}
+.citesum {{ margin: -2px 0 5px; font-size: 8.4pt; font-weight: 600; color: var(--teal); }}
 .skills {{ border-collapse: collapse; }} .skills tr {{ break-inside: avoid; }} .skills th {{ text-align: left; padding: 1px 12px 1px 0; color: var(--navy); width: 150px; vertical-align: top; }} .skills td {{ padding: 2px 0 4px; }} .skills th {{ padding-top: 2px !important; }} .sk-ev {{ font-size: 8pt; }}
 b {{ font-weight: 700; }}
 </style></head><body>

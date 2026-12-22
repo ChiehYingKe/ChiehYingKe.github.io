@@ -64,7 +64,8 @@ def build(lang):
         venue = clean(pick(p, 'venue', lang))
         venue = re.sub(r',\s*\d[\d\s,–\-]*\.?$', '', venue).rstrip('.')  # 只保留期刊名（去卷期頁）
         first = ' first' if str(p['authors']).startswith('<b>') else ''
-        pubs += (f'<li class="pub{first}"><span class="yr">{e(str(p["year"]))}</span><div>{clean(pick(p, "authors", lang))}: '
+        cy = (f'<span class="cite">{"引用 " + str(M.cites(p)) if zh else "cited " + str(M.cites(p))}</span>' if M.cites(p) else '')
+        pubs += (f'<li class="pub{first}"><span class="yr">{e(str(p["year"]))}{cy}</span><div>{clean(pick(p, "authors", lang))}: '
                  f'<span class="pt">{e(pick(p, "title", lang))}</span>. {venue}.</div></li>')
 
     # ---------- 研究計畫（依類別摘要） ----------
@@ -133,11 +134,12 @@ def build(lang):
               'Radar: TEAM-R, NCU C-POL, WISSDOM, TPTRS, Rakit | DA & modelling: WRF, EnKF, WRF-LETKF, VDRAS, OSSE | Statistics: ESA, k-means | '
               'Computing: Fortran, Python, MATLAB, NCL, Linux/HPC | Languages: Mandarin, Taiwanese, English')
 
-    H = (dict(profile='簡介', interests='研究專長', edu='學歷與經歷', pubs=f'期刊論文（{S["published"]} 篇已發表，另 {S["review"]} 篇審查中）',
+    H = (dict(profile='簡介', interests='研究專長', edu='學歷與經歷', pubs=f'期刊論文（{S["published"]} 篇已發表，另 {S["review"]} 篇審查中）' + (f' · 被引用 {M.CIT["total"]} 次' if M.CIT.get('total') else ''),
               proj=f'研究計畫（{M.N_PROJ} 項）', field='觀測經驗', talks=f'受邀演講（{M.N_INV} 場）', teach='教學與學術服務', awards='獲獎', skills='技術')
          if zh else
          dict(profile='Profile', interests='Research Interests', edu='Education & Positions',
-              pubs=f'Journal Papers ({S["published"]} published, {S["review"]} under review)', proj=f'Research Projects ({M.N_PROJ})',
+              pubs=(f'Journal Papers ({S["published"]} + {S["review"]} in review; {M.CIT["total"]} citations)' if M.CIT.get('total')
+                    else f'Journal Papers ({S["published"]} published, {S["review"]} under review)'), proj=f'Research Projects ({M.N_PROJ})',
               field='Observation Experience', talks=f'Invited Talks ({M.N_INV})', teach='Teaching & Service', awards='Awards', skills='Skills'))
 
     def sec(title, body, cls=''):
@@ -195,6 +197,8 @@ h2 {{ font-size: 8.8pt; text-transform: uppercase; letter-spacing: .6px; color: 
 .pubs li {{ grid-template-columns: 30px 1fr; }}
 .pub.first .yr {{ color: var(--coral); }}
 .pt {{ font-weight: 600; }}
+.cite {{ display: block; font-size: 6.4pt; font-weight: 600; color: var(--teal); white-space: nowrap; line-height: 1.2; }}
+.citesum {{ margin: -1px 0 3px; font-size: .95em; font-weight: 600; color: var(--teal); }}
 .muted {{ color: var(--muted); }}
 .chips {{ list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 3px; }}
 .chips li {{ padding: 1px 7px; border-radius: 999px; font-size: 7.2pt; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 10%, #fff); }}
