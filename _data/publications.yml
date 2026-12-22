@@ -16,7 +16,7 @@
 - type: journal
   year: 2026
   topics: [radar, tracking]
-  title: Statistical Characteristics of Convective Cells and Centroid-Based Probability Nowcasts by Tracking Error
+  title: Statistical Characteristics of Storm Cells and Centroid-Based Probability Nowcasts by Tracking Error
   authors: Chung, K.-S., T.-J. Lee, L.-P. Wang, B.-Z. Wang, <b>C.-Y. Ke</b>, Y.-H. Tsou, S.-G. Chen, P.-Y. Lin, and T.-S. Huang
   venue: <em>Atmospheric Research</em>, 329, 108548.
   doi: 10.1016/j.atmosres.2025.108548
